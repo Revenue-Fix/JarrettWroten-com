@@ -6,8 +6,8 @@ H.classList.add('js');
 var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
-var GN=4;/* gift r4: four gift beats sit before the demo; single closing consultation beat */
-var LEN=[0.3,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2]; /* scroll per beat, in screens */
+var GN=6;/* gift v2.8: six gift beats sit before the demo (hero, owner rules, texts, emails, past, owner notes); demo unchanged */
+var LEN=[0.3,1.7,1.7,2.2,1.8,2.2,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2]; /* scroll per beat, in screens */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -46,9 +46,11 @@ g.timeline({repeat:-1,delay:1}).set('.bg1 .g1,.bg1 .g3',{opacity:0,y:10}).set('.
  .to('.bg1 .msd:first-child',{opacity:1,duration:.5,ease:E},.2).to('.bg1 .g1',{opacity:1,y:0,duration:.7,ease:E},1.4)
  .to('.bg1 .g2',{opacity:1,duration:.5,ease:E},3.2).to('.bg1 .g3',{opacity:1,y:0,duration:.7,ease:E},4.2)
  .to('.bg1 .ph-in > *',{opacity:0,duration:.5,ease:'power2.in'},8).to({},{duration:.4});
-g.timeline({delay:.05}).from('.bg1 .ph',{y:40,opacity:0,duration:1,ease:E},.3).from('.bg1 .h2 .ln',{y:60,opacity:0,duration:.9,ease:E,stagger:.1}).from('.bg1 .sub',{y:20,opacity:0,duration:.8,ease:E},.4).from('.bg1 .cue',{opacity:0,duration:1,ease:E},.9);
+g.timeline({delay:.05}).from('.bg1 .ph',{y:40,opacity:0,duration:1,ease:E},.3).from('.bg1 .gprev',{y:12,opacity:0,duration:.8,ease:E},.55).from('.bg1 .h2 .ln',{y:60,opacity:0,duration:.9,ease:E,stagger:.1}).from('.bg1 .sub',{y:20,opacity:0,duration:.8,ease:E},.4).from('.bg1 .cue',{opacity:0,duration:1,ease:E},.9);
 T().to('.bg1 .h2',{y:-30,duration:1},0).to('.bg1 .sub',{y:-16,duration:1},0);
+T().from('.bg-rules .h2',{y:24,opacity:0,duration:.04},0).from('.bg-rules .gbody',{y:24,opacity:0,duration:.06},.01).to({},{duration:.75});
 ['.bg2','.bg3','.bg4'].forEach(function(b){T().from(b+' .h2',{y:24,opacity:0,duration:.04},0).from(b+' .gpk > *',{y:24,opacity:0,duration:.06,stagger:.01},.01).to({},{duration:.75});});
+T().from('.bg-notes .gbody',{y:24,opacity:0,duration:.06},0).to({},{duration:.75});
 /* 1 hook drifts on the way out */
 var phn=matchMedia('(max-width:760px)').matches;/* r34a16: on phones the headline drifts down, away from the floating header */
 T().to('.b1 .hook-copy',{y:phn?10:-30,duration:1},0).to('.b1 .srch',{y:phn?-6:-16,duration:1},0);

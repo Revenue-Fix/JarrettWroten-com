@@ -83,6 +83,17 @@ html.static .bg1 .ph-in > *,html:not(.js) .bg1 .ph-in > *,html.static .bg1 .h2,h
  .gpk.one > .gcol{gap:10px}
  .gsm{font-size:12px;margin-top:8px}
 }
+
+/* gift v2.8 owner-facing copy (Dec 3, 2026): Owner rules and owner notes each get their own gift beat so the page's fixed one-screen stage does not clip them. Demo beats unchanged. */
+.bg1 .ph-wrap{justify-self:end;width:min(360px,100%)}
+.bg1 .gprev{margin:12px 2px 0}
+html.static .bg1 .ph-wrap,html:not(.js) .bg1 .ph-wrap,html.static .bg1 .gprev,html:not(.js) .bg1 .gprev{opacity:1!important;transform:none!important}
+.bg-rules .stage,.bg-notes .stage{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.gbody{white-space:pre-line;font:500 clamp(16px,1.15vw,19px)/1.5 var(--sans);color:var(--fg);max-width:62ch;margin-top:clamp(18px,2.2vh,32px)}
+@media (max-width:760px){
+ .bg1 .ph-wrap{justify-self:auto;width:100%}
+ .gbody{font-size:15px;line-height:1.45;margin-top:14px}
+}
 </style>
 <style id="fe1122">.hdr-cta .cta-s{display:none}@media (max-width:760px){.hdr-cta .cta-l{display:none}.hdr-cta .cta-s{display:inline}}[data-trade]{transition:opacity .25s ease}[data-trade].tr-out{opacity:0}.is-shop{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.bub .is-shop{display:inline;white-space:normal}.vz-c{min-width:0}.vz-r.is-shop{display:block;line-height:1.1}</style>
 </head>
@@ -104,47 +115,67 @@ html.static .bg1 .ph-in > *,html:not(.js) .bg1 .ph-in > *,html.static .bg1 .h2,h
         <p class="sub">Eight messages written for your shop, and they&rsquo;re yours to copy and use.</p>
         <p class="gsm gown">If you&rsquo;re not the owner, please pass this along to them. Thank you!</p>
       </div>
+      <div class="ph-wrap">
       <figure class="ph" role="img" aria-label="Sample texts from Precision Window Tint: a missed call, Text 1 right away, and Text 2 the next day">
         <div class="ph-in">
           <div class="msd"><span class="msd-i"></span>Missed Call, 2:14 PM</div>
-          <div class="bub out g1">Hi, this is Precision Window Tint. Sorry we missed your call! How can we be of service to you?</div>
+          <div class="bub out g1">Hi, this is Precision Window Tint. Sorry we missed your call. Reply here with what you need and we'll get right back to you. Reply STOP to opt out.</div>
           <div class="msd g2"><span class="msd-i"></span>Next Day, 10:00 AM</div>
-          <div class="bub out g3">Hi, it&rsquo;s Precision Window Tint again. Still need help with window tint?</div>
+          <div class="bub out g3">Hi, it's Precision Window Tint. We're open Monday to Saturday, 9 to 5. You don't have to call back and start over. Just reply with what you need. Reply STOP to opt out.</div>
         </div>
         <figcaption class="smp">Sample texts</figcaption>
       </figure>
+      <p class="gsm gprev">The two samples at the top are shortened previews. Text 1, Text 2, and Text 3 are the full messages that go out.</p>
+      </div>
     </div>
     <div class="cue" aria-hidden="true"><span class="cue-l"></span>Scroll</div>
+  </div>
+</section>
+
+
+<section class="beat bg-rules" id="g-rules" aria-labelledby="h-grules">
+  <div class="stage">
+    <h2 class="h2" id="h-grules">Owner rules</h2>
+    <div class="gbody">Here are the texts and emails for your business. Anything in [brackets] you fill in from the real call, form, or customer record before you send.
+
+Fill the square brackets from the actual call, form, or customer record before sending. Those are the first name, what they asked for, and the last time you helped them.
+Do not guess the service. A missed call is not always the most common job.
+Only use an offer that is still on your own website.
+Never write "just checking in," "still need help," "should we close this out," "how can we be of service," "we'll get back to you soon," "this is our last text," "we don't want to keep bugging you," or "we have openings."
+Keep Reply STOP on every text.
+Send past-customer messages only to people who agreed to hear from you.
+The shop phone is the shop number already inside the copyable messages on this page. Never use the number in the page footer. The shop address is already filled on this page. These are not square brackets. Do not change them, do not look the phone up from somewhere else, and do not invent them.</div>
   </div>
 </section>
 
 <section class="beat bg2" id="g-calls" aria-labelledby="h-gcalls">
   <div class="stage">
     <h2 class="h2" id="h-gcalls">When You Miss <em class="gs">A Call.</em></h2>
-    <div class="gpk g3c"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 1</em></span><button class="cpy" type="button" data-c="gm1">Copy</button></span><span class="prc-t">Right Away</span><span class="prc-p" id="gm1">Hi, this is Precision Window Tint. Sorry we missed your call! How can we be of service to you? You can reply here and we&rsquo;ll get right back to you. What questions did you have for us? Reply STOP to opt out.</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 2</em></span><button class="cpy" type="button" data-c="gm2">Copy</button></span><span class="prc-t">Next Day, If No Reply</span><span class="prc-p" id="gm2">Hi, it&rsquo;s Precision Window Tint again. Just checking in. Still need help with window tint? Reply here or if you&rsquo;re ready, call us at (702) 466-6435. Reply STOP to opt out.</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 3</em></span><button class="cpy" type="button" data-c="gm3">Copy</button></span><span class="prc-t">4 Days After Text 2, If No Reply</span><span class="prc-p" id="gm3">Hi, it&rsquo;s Precision Window Tint. We don&rsquo;t want to keep bugging you, so this is our last text. If you still need window tint, just reply here or call us at (702) 466-6435. Thanks!</span></div></div>
+    <div class="gpk g3c"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 1</em></span><button class="cpy" type="button" data-c="gm1">Copy</button></span><span class="prc-t">Right Away</span><span class="prc-p" id="gm1">Hi, this is Precision Window Tint. Sorry we missed your call. Reply here with what you need and we'll get right back to you. You can also call us at (702) 466-6435 or use the quote form on our website. Reply STOP to opt out.</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 2</em></span><button class="cpy" type="button" data-c="gm2">Copy</button></span><span class="prc-t">Next Day, If No Reply</span><span class="prc-p" id="gm2">Hi, it's Precision Window Tint. We're open Monday to Saturday, 9 to 5. You don't have to call back and start over. Just reply with what you need, like tint, PPF (paint protection film), ceramic coating, or a wrap. Reply STOP to opt out.</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 3</em></span><button class="cpy" type="button" data-c="gm3">Copy</button></span><span class="prc-t">4 Days After Text 2, If No Reply</span><span class="prc-p" id="gm3">Hi, it's Precision Window Tint. Here's our number if you want it later: (702) 466-6435. Reply here anytime, or use the quote form on our website. Reply STOP to opt out.</span></div></div>
   </div>
 </section>
 
 <section class="beat bg3" id="g-forms" aria-labelledby="h-gforms">
   <div class="stage">
     <h2 class="h2" id="h-gforms">When A Web Form <em class="gs">Comes In.</em></h2>
-    <div class="gpk g3c"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email 1</em></span><button class="cpy" type="button" data-c="gm4">Copy</button></span><span class="prc-t">Right Away</span><span class="prc-p" id="gm4"><span class="sj">Subject: We got your message</span>Hi [first name],
+    <div class="gpk g3c"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email 1</em></span><button class="cpy" type="button" data-c="gm4">Copy</button></span><span class="prc-t">Right Away</span><span class="prc-p" id="gm4"><span class="sj">Subject: We got your message about [what they asked for]</span>
+Hi [first name],
 
-Thanks for reaching out to Precision Window Tint! We got your message about paint protection film for your truck.
+Thanks for reaching out to Precision Window Tint about [what they asked for].
 
-We&rsquo;ll get back to you soon. If you want to set a time now, you can call us at (702) 466-6435. What questions do you have for us?
+Reply to this email with a little more about what you need, or call us at (702) 466-6435. We're open Monday to Saturday, 9 to 5. You can also use the quote form on our website.
 
-Precision Window Tint</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email 2</em></span><button class="cpy" type="button" data-c="gm5">Copy</button></span><span class="prc-t">2 Days Later, If No Reply</span><span class="prc-p" id="gm5"><span class="sj">Subject: Still need help with paint protection film?</span>Hi [first name],
+Precision Window Tint</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email 2</em></span><button class="cpy" type="button" data-c="gm5">Copy</button></span><span class="prc-t">2 Days Later, If No Reply</span><span class="prc-p" id="gm5"><span class="sj">Subject: You can also text us</span>
+Hi [first name],
 
-Just checking in. Did you still want help with paint protection film? Reply to this email with a good time, or call us at (702) 466-6435.
+If a call isn't easy right now, you can also text us. Or reply here about [what they asked for].
 
-If you already found what you needed, no worries at all.
+You can also call us at (702) 466-6435.
 
-Precision Window Tint</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email 3</em></span><button class="cpy" type="button" data-c="gm6">Copy</button></span><span class="prc-t">5 Days After Email 2, If No Reply</span><span class="prc-p" id="gm6"><span class="sj">Subject: Should we close this out?</span>Hi [first name],
+Precision Window Tint</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email 3</em></span><button class="cpy" type="button" data-c="gm6">Copy</button></span><span class="prc-t">5 Days After Email 2, If No Reply</span><span class="prc-p" id="gm6"><span class="sj">Subject: Whenever you're ready</span>
+Hi [first name],
 
-We haven&rsquo;t heard back, so we&rsquo;ll close out your request for now. If you still want help with paint protection film, just reply to this email or call us at (702) 466-6435.
-
-We&rsquo;d be glad to help whenever you&rsquo;re ready.
+Whenever you want to talk about [what they asked for], reply to this email or call us at (702) 466-6435.
 
 Precision Window Tint</span></div></div>
   </div>
@@ -153,14 +184,29 @@ Precision Window Tint</span></div></div>
 <section class="beat bg4" id="g-past" aria-labelledby="h-gpast">
   <div class="stage">
     <h2 class="h2" id="h-gpast">When It&rsquo;s Been <em class="gs">A While.</em></h2>
-    <div class="gpk one"><div class="gcol"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email</em></span><button class="cpy" type="button" data-c="gm7">Copy</button></span><span class="prc-t">Past Customers</span><span class="prc-p" id="gm7"><span class="sj">Subject: It&rsquo;s been a while</span>Hi [first name],
+    <div class="gpk one"><div class="gcol"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Email</em></span><button class="cpy" type="button" data-c="gm7">Copy</button></span><span class="prc-t">Past Customers</span><span class="prc-p" id="gm7"><span class="sj">Subject: It's been a while</span>
+Hi [first name],
 
-It&rsquo;s Precision Window Tint. It&rsquo;s been a while since your last ceramic coating. We have openings this week if you&rsquo;d like to come back. Just reply and we&rsquo;ll set it up.
+It's Precision Window Tint. It's been a while since [last time we helped them, like your last ceramic coating].
+
+If you'd like us to take a look, reply and we'll set it up. We're open Monday to Saturday, 9 to 5.
 
 Precision Window Tint
 1600 Raiders Way, Henderson, NV 89052
 
-If you&rsquo;d rather not get these emails, just reply and let us know.</span></div><p class="gnote">Send this only to customers who agreed to hear from you.</p></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text</em></span><button class="cpy" type="button" data-c="gm8">Copy</button></span><span class="prc-t">Past Customers</span><span class="prc-p" id="gm8">Hi [first name], it&rsquo;s Precision Window Tint. It&rsquo;s been a while since your last ceramic coating. We have openings this week. Want us to save you a spot? Reply STOP to opt out.</span><span class="gsm">Only to customers who agreed to get texts</span></div></div>
+If you'd rather not get these emails, just reply and let us know.</span></div><p class="gnote">Send this only to customers who agreed to hear from you.</p></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text</em></span><button class="cpy" type="button" data-c="gm8">Copy</button></span><span class="prc-t">Past Customers</span><span class="prc-p" id="gm8">Hi [first name], it's Precision Window Tint. It's been a while since [last time we helped them, like your last ceramic coating]. Want us to take a look? Reply here and we'll set it up. Reply STOP to opt out.</span><span class="gsm">Only to customers who agreed to get texts.</span></div></div>
+  </div>
+</section>
+
+
+<section class="beat bg-notes" id="g-notes">
+  <div class="stage">
+    <div class="gbody">If they asked about ceramic or nano ceramic tint, you can add: Our ceramic and nano ceramic tints come with a LLumar lifetime warranty.
+Do not add that warranty to PPF (paint protection film), coating, wraps, or residential film. It is only for ceramic and nano ceramic auto tint.
+Do not say we are number one or the best.
+Do not write "for your truck" unless they asked about a truck.
+Email 1 does not copy Text 1. A form already told you they reached out, so it asks for a little more, then gives the hours and the quote form. The hours are what Text 1 did not already say.
+Text 3 repeats the quote form from Text 1. What is new is the number if they want it later, and that they can reply anytime.</div>
   </div>
 </section>
 
@@ -452,7 +498,7 @@ If you&rsquo;d rather not get these emails, just reply and let us know.</span></
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="site.js?v=g4"></script>
+<script src="site.js?v=g5"></script>
 <script src="comet.js?v=r2"></script>
 <script src="gift.js?v=g2"></script>
 <script>window.JW_SHOP={"name": "Precision Window Tint", "trade": "window tint shop", "slug": "precision-window-tint"};</script>
