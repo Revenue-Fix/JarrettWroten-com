@@ -236,7 +236,7 @@ T().from('.bt .h2',{y:40,opacity:0,duration:.12},0)
 var rect=$('.cta-r'),svg=$('.cta-svg'),btn=$('#cta'),rlen=1;
 function sizeCta(){var w=btn.offsetWidth+14,h=btn.offsetHeight+14;svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
  rect.setAttribute('x',.8);rect.setAttribute('y',.8);rect.setAttribute('width',w-1.6);rect.setAttribute('height',h-1.6);var rr=Math.min((h-1.6)/2,40);rect.setAttribute('rx',rr);rect.setAttribute('ry',rr);
- rlen=rect.getTotalLength?rect.getTotalLength():2*(w+h);rect.style.strokeDasharray=rlen;}
+ rlen=2*(w+h);try{if(rect.getTotalLength){var L=rect.getTotalLength();if(L>0)rlen=L;}}catch(e){}rect.style.strokeDasharray=rlen;}
 sizeCta();
 T().from('.b7 .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.06},0)
    .from('.b7 .sub',{opacity:0,y:20,duration:.12},.2)
