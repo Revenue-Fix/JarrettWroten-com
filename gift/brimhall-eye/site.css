@@ -583,7 +583,7 @@ html.static .gd i{visibility:hidden}
   html .stage,html .bs .stage{padding-top:calc(var(--hdrH,80px) + 12px);padding-bottom:72px}
   html .b7 .stage{padding-bottom:72px}
   html .b7 .ftr{position:static;margin-top:28px;right:auto;left:auto;bottom:auto}
-  html .stage{justify-content:safe center!important}
+  html .stage{justify-content:flex-start!important;justify-content:safe center!important}
   .stage > *{zoom:var(--fz,1)}
   .stage > .cta-wrap{zoom:1}
 }
