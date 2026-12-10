@@ -23,12 +23,16 @@
   if(!on()){sp.textContent=s;return}sp.textContent='';setTimeout(function step(){if(!on()){sp.textContent=s;return}i++;sp.textContent=s.slice(0,i);if(i<s.length)setTimeout(step,38+Math.random()*30)},700)}
  /* the rebuilt homepage scrolls inside its frame as the visitor scrolls the page */
  document.querySelectorAll('.built').forEach(function(w){var v=w.querySelector('.s-view'),pg=w.querySelector('.s-page'),sc=w.querySelectorAll('.s-screen'),tr=w.querySelector('.s-track b'),n=sc.length;
+  /* the frame pins under the bar while all its screens play, so every screen is seen whole */
+  var run=document.createElement('div');run.className='s-run';w.parentNode.insertBefore(run,w);run.appendChild(w);
+  function size(){var vh=innerHeight,b=document.getElementById('bar'),bh=b?b.offsetHeight:0,fh=w.offsetHeight;
+   run.style.setProperty('--stick',Math.min(bh+16,Math.max(0,vh-fh-8))+'px');run.style.setProperty('--run',(fh+(n-1)*vh*.85+vh*.25)+'px')}
   function onScroll(){if(!on()){pg.style.removeProperty('--sy');sc.forEach(function(s){s.classList.add('on')});return}
-   var r=w.getBoundingClientRect(),vh=innerHeight,h=v.clientHeight;
-   var p=Math.max(0,Math.min(1,(vh*.55-r.top)/(r.height*.95)));var t=p*(n-1),i0=Math.min(n-2,Math.floor(t)),f=Math.max(0,Math.min(1,(t-i0-.25)/.5));f=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;var k=i0+f;
+   var r=run.getBoundingClientRect(),vh=innerHeight,h=v.clientHeight,st=parseFloat(run.style.getPropertyValue('--stick'))||0,span=Math.max(1,run.offsetHeight-w.offsetHeight);
+   var p=Math.max(0,Math.min(1,(st-r.top)/span));var t=p*(n-1),i0=Math.min(n-2,Math.floor(t)),f=Math.max(0,Math.min(1,(t-i0-.35)/.3));f=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;var k=i0+f;
    pg.style.setProperty('--sy',(-k*h)+'px');if(tr)tr.style.setProperty('--ty',(p*199)+'%');
-   sc.forEach(function(s,i){if(r.top<vh*.8&&k>=i-.5&&!s.classList.contains('on')){s.classList.add('on');s.querySelectorAll('.s-type').forEach(typeLine)}})}
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+   sc.forEach(function(s,i){if(r.top<vh*.8&&k>=i-.9&&!s.classList.contains('on')){s.classList.add('on');s.querySelectorAll('.s-type').forEach(typeLine)}})}
+  size();addEventListener('load',function(){size();onScroll()});addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){size();onScroll()});onScroll();
  });
  /* header stays pinned so Pause is always in reach */
  var bar=document.getElementById('bar');
