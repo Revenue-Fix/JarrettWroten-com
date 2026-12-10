@@ -65,7 +65,7 @@ html.js:not(.static) #track{display:block}
 .src a{color:var(--fgm);text-decoration:underline;text-decoration-color:rgba(212,174,90,.6);text-underline-offset:3px;display:inline-block;padding:12px 0;margin:-12px 0}
 .src a:hover{color:var(--gold2)}
 .smp{position:absolute;right:16px;bottom:12px;font:500 13px/1 var(--sans);color:var(--fgd)}
-/* r4: the Get Found stepper visuals carry a visible Illustration only tag */
+/* r4: the Get Found stepper visuals carry a visible sample tag */
 .smp.ex{padding:6px 11px;border:1px solid rgba(212,174,90,.6);border-radius:999px;background:rgba(212,174,90,.1);font-weight:600;letter-spacing:.02em;color:var(--fg)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center;width:100%}
 .split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -559,7 +559,7 @@ html.static .vz-stock,html.static .vz-film,html.static .vz-stars,html.static .vz
   .vz-mob{border-radius:16px;padding:12px 8px 8px;gap:5px}.vz-mb{padding:5px;font-size:10px}
   .bsf .sp-v{height:128px}.vz-an .vz-r:nth-child(3){display:none}.bsf .h2{font-size:clamp(28px,8vw,40px)}.bsf .sub{font-size:13.5px;margin-top:8px}.bsf .pcs-r{margin-top:10px;font-size:14px}.sp-w{gap:14px!important}
 }
-@media (min-width:761px){.bsf .sp-w{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.bsf .h2{font-size:clamp(34px,3.7vw,66px);max-width:none}.bsf .sub{margin-top:14px;max-width:52ch;font-size:clamp(15px,1.2vw,19px)}.bsf .sp-l{margin-top:14px}.bsf .sp-i{padding:9px 0}}
+@media (min-width:761px){.bsf .sp-w{grid-template-columns:minmax(0,1fr)}.bsf .h2{font-size:clamp(34px,3.7vw,66px);max-width:none}.bsf .sub{margin-top:14px;max-width:52ch;font-size:clamp(15px,1.2vw,19px)}.bsf .sp-l{margin-top:14px}.bsf .sp-i{padding:9px 0}}
 @media (min-width:761px) and (max-height:800px){.bsp .sp-i{padding:7px 0}.bsf .sub{margin-top:10px}.bsf .sp-l{margin-top:10px}.bsf .pcs-r{margin-top:10px}.sp-p{padding-top:4px}}
 /* Volume Is Scale: coins break down into a dirt mound */
 .gd{position:relative;padding-bottom:clamp(54px,9vh,90px)}

@@ -169,7 +169,7 @@ sc.addEventListener('change',()=>{if(v.currentTime<v.duration-0.05){const p=v.pl
 t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;dispatchEvent(new Event('scroll'));if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%'},{passive:true})})();
 
 /* AI Search Visibility demo: a search and an AI question, then the business lands first.
-   Illustration only (no rankings, ratings or numbers). Final state is the default markup, so it
+   Sample only (no rankings, ratings or numbers). Final state is the default markup, so it
    reads complete with JS off or motion paused. */
 (function(){const d=document.getElementById('svDemo');if(!d)return;const root=document.documentElement;
 const T=[
