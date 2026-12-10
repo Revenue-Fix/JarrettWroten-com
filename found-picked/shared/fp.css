@@ -329,5 +329,5 @@ html{scroll-padding-top:80px}
 .book2 .btn{max-width:440px;text-wrap:balance}
 /* Jarrett, above the footer */
 .me{display:grid;justify-items:center;gap:22px;padding:72px var(--gutter) 64px;text-align:center}
-.me img{width:min(280px,64vw);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.me img{width:min(280px,64vw);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:20px}
 .me .lede{max-width:30ch;margin:0 auto}
