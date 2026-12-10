@@ -15,7 +15,7 @@
   const d=phone?`M${sx} ${sy} C ${sx+190} ${sy-10}, ${ex+150} ${ey-dy*.55}, ${ex} ${ey}`:`M${sx} ${sy} C ${sx+dx*.85} ${sy-40}, ${ex-20} ${sy+dy*.2}, ${ex} ${ey}`;
   p.setAttribute('d',d);L=p.getTotalLength();p.style.strokeDasharray=L;}
  layout();p.style.strokeDashoffset=L;
- addEventListener('resize',()=>{layout();p.style.strokeDashoffset=0});
+ addEventListener('resize',()=>{layout();p.style.strokeDashoffset=0});addEventListener('fitcta',()=>{layout();p.style.strokeDashoffset=0});
  g.to(p,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut',delay:.4});
  const st={t:0},put=()=>{const q=p.getPointAtLength(st.t*L);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y)};
  g.timeline({repeat:-1,delay:.6}).set(c,{opacity:1}).to(st,{t:1,duration:2.8,ease:'power2.inOut',onUpdate:put}).to(c,{opacity:0,duration:.5}).to(st,{t:0,duration:0,onComplete:put}).to({},{duration:1.4});

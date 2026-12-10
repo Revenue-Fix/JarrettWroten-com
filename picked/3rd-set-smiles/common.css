@@ -42,3 +42,6 @@ html.static *{animation-play-state:paused!important}
  .btn-gold{font-size:16px;padding:12px 24px;min-height:64px;width:100%}
  .tag{left:10px;bottom:10px;font-size:11px;padding:0 12px}.pause{right:10px;bottom:10px;font-size:12px;padding:0 14px}
 }
+
+/* Wide screens: the Preview tag sits just above Pause on the right, over the footage, so it never lands on the hero copy. */
+@media (min-width:761px){.tag{left:auto;right:16px;bottom:70px}}
