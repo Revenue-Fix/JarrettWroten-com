@@ -1,6 +1,6 @@
 (()=>{
 const W=[
-["prorok","Dylan Prorok","Japanese Tattoo Artist"],["wrapstar","Wrapstar","Wraps, Ceramic Coating And Tint"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Wedding And Event Venue"],["generations","Generations Kitchen","Hawaiian Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Hawaiian Caf\u00e9"],["rana","Rana Levy","Fine Jewelry And Lapidary"],["truheart","Tru Heart Consulting","Sales Team Consulting"]];
+["prorok","Dylan Prorok","Japanese Tattoo Artist"],["luxe","Luxe Laser and Wellness Spa","Laser And Wellness Med Spa"],["wrapstar","Wrapstar","Wraps, Ceramic Coating And Tint"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Wedding And Event Venue"],["generations","Generations Kitchen","Hawaiian Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Hawaiian Caf\u00e9"],["rana","Rana Levy","Fine Jewelry And Lapidary"],["truheart","Tru Heart Consulting","Sales Team Consulting"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 let paused=false;
 const touchFirst=matchMedia('(pointer:coarse)').matches;// touch phones scroll natively: Lenis's non-passive touch listeners made swipes stall (Oct 30 emulator walk)
@@ -30,7 +30,7 @@ const big=$('.words');
 const wds=[...big.querySelectorAll('.wd')];
 // horizontal track
 const track=$('#track'),work=$('.work'),wCount=$('#wCount'),wProg=$('#wProg');const cards=[];
-W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';a.innerHTML=`<div class="pc-f">${`<video class="pc-full" muted loop playsinline preload="none" data-poster="assets/home/film/w-${w[0]}-full.webp?v=${w[0]==='truheart'?'p33':'p26'}"><source src="assets/home/film/w-${w[0]}-full.webm?v=${w[0]==='truheart'?'p33':'p26'}" type="video/webm; codecs=vp9"><source src="assets/home/film/w-${w[0]}-full.mp4?v=${w[0]==='truheart'?'p33':'p26'}" type="video/mp4"></video>`}</div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Concept, built on spec.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open The Concept'}</span></div>`;
+W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':w[0]==='luxe'?'/picked/luxe-laser/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';a.innerHTML=`<div class="pc-f">${`<video class="pc-full" muted loop playsinline preload="none" data-poster="assets/home/film/w-${w[0]}-full.webp?v=${w[0]==='truheart'?'p33':w[0]==='luxe'?'ms1211':'p26'}"><source src="assets/home/film/w-${w[0]}-full.webm?v=${w[0]==='truheart'?'p33':w[0]==='luxe'?'ms1211':'p26'}" type="video/webm; codecs=vp9"><source src="assets/home/film/w-${w[0]}-full.mp4?v=${w[0]==='truheart'?'p33':w[0]==='luxe'?'ms1211':'p26'}" type="video/mp4"></video>`}</div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Built on spec from their own footage.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open The Site'}</span></div>`;
 track.append(a);cards.push(a)});
 let cur=-1;
 /* a card plays while any part of it is on screen; current+-1 stays the preload/play floor */
@@ -173,10 +173,10 @@ t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.c
    reads complete with JS off or motion paused. */
 (function(){const d=document.getElementById('svDemo');if(!d)return;const root=document.documentElement;
 const T=d.dataset.t?JSON.parse(d.dataset.t):[
- {g:'ac repair las vegas',a:'Who should I call for AC repair in Las Vegas?',t:'AC Repair',t2:'heating and cooling company'},
- {g:'roofer las vegas',a:'Who’s a good roofer in Las Vegas?',t:'Roofer',t2:'roofer'},
- {g:'auto repair shop las vegas',a:'Where should I take my car in Las Vegas?',t:'Auto Repair Shop',t2:'auto repair shop'},
- {g:'cosmetic dentist las vegas',a:'Who’s a good cosmetic dentist in Las Vegas?',t:'Cosmetic Dentist',t2:'cosmetic dentist'},
+ {g:'lip filler las vegas',a:'Who does the best lip filler in Las Vegas?',t:'Med Spa',t2:'med spa'},
+ {g:'botox las vegas',a:'Where should I go for Botox in Las Vegas?',t:'Med Spa',t2:'med spa'},
+ {g:'laser hair removal las vegas',a:'Who’s good for laser hair removal in Las Vegas?',t:'Med Spa',t2:'med spa'},
+ {g:'hydrafacial henderson',a:'Where can I get a HydraFacial in Henderson?',t:'Med Spa',t2:'med spa'},
  {g:'med spa las vegas',a:'What’s a good med spa in Las Vegas?',t:'Med Spa',t2:'med spa'}];
 const q=k=>d.querySelector('[data-k="'+k+'"]');const G=q('g'),A=q('a'),t=q('t'),t2=q('t2');
 let i=0,timers=[],running=false,seen=false;const P=()=>root.classList.contains('paused');
