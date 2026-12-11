@@ -72,6 +72,8 @@
 .gb-demo.anim.s0 [data-s="0"],.gb-demo.anim.s1 [data-s="1"],.gb-demo.anim.s2 [data-s="2"],.gb-demo.anim.s3 [data-s="3"],.gb-demo.anim.s4 [data-s="4"],.gb-demo.anim.s6 [data-s="6"],.gb-demo.anim.s7 [data-s="7"]{opacity:1;transform:none}
 .gb-demo.anim.s5 [data-s="5"]{opacity:1;transform:none;transition:opacity .5s var(--ease),transform 1.1s var(--ease)}
 .gb-demo.anim.s5 .gb-bk .sv-call{animation:svp 1.6s var(--ease) .6s 2}
+.gb-demo.anim .gb-miss{animation:msring 2.2s ease-out infinite}
+@keyframes msring{0%{box-shadow:0 0 0 0 rgba(212,174,90,.38)}70%,100%{box-shadow:0 0 0 12px rgba(212,174,90,0)}}
 .gb-demo.s-out [data-s]{opacity:0!important;transition:opacity .45s linear}
 .gb-demo.anim .gb-c [data-s]{opacity:.3;transform:none}
 .gb-demo.anim.s5 .gb-c [data-s="5"],.gb-demo.anim.s6 .gb-c [data-s="6"],.gb-demo.anim.s7 .gb-c [data-s="7"]{opacity:1}
@@ -88,6 +90,7 @@
 .paused .ms-glow{animation-play-state:paused}
 .ms-hero #gbDemo{margin:clamp(32px,5vh,64px) 0 0}
 .ms-hero #gbDemo .sv-pane{min-height:clamp(300px,24vw,360px)}
+@media (max-width:1099px){.ms-hero{padding-top:96px}.ms-hero #gbDemo{margin-top:22px}}
 @media (min-width:1100px){.ms-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:clamp(24px,3vw,56px)}.ms-hero .pg-c{padding-right:0}.ms-hero .pg-h-m{font-size:clamp(44px,4.6vw,88px)}.ms-hero #gbDemo{margin:0}}
 .ms-gift{margin-top:clamp(18px,2.4vw,28px)}
 .ms-hero .ms-sub{margin:12px 0 0;font-size:14px;line-height:1.4;color:rgba(238,232,221,.72);text-shadow:none}
