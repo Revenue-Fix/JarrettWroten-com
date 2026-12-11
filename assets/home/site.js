@@ -172,7 +172,7 @@ t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.c
    Sample only (no rankings, ratings or numbers). Final state is the default markup, so it
    reads complete with JS off or motion paused. */
 (function(){const d=document.getElementById('svDemo');if(!d)return;const root=document.documentElement;
-const T=[
+const T=d.dataset.t?JSON.parse(d.dataset.t):[
  {g:'ac repair las vegas',a:'Who should I call for AC repair in Las Vegas?',t:'AC Repair',t2:'heating and cooling company'},
  {g:'roofer las vegas',a:'Who’s a good roofer in Las Vegas?',t:'Roofer',t2:'roofer'},
  {g:'auto repair shop las vegas',a:'Where should I take my car in Las Vegas?',t:'Auto Repair Shop',t2:'auto repair shop'},
