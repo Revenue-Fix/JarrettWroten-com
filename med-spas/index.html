@@ -78,6 +78,14 @@
 @media (max-width:700px){.gb-b{max-width:90%;font-size:15.5px}.gb-days{gap:5px}.gb-d{padding:9px 2px 10px}.gb-d b{font-size:12.5px}.gb-miss,.gb-bk,.gb-f{padding:12px 14px;gap:12px}}
 @media (max-width:700px){.gb-bk .sv-name{font-size:min(18px,calc((100vw - 40px) / 20.5));white-space:nowrap}.gb-bk .sv-meta{white-space:nowrap;font-size:min(13.5px,calc((100vw - 40px) / 24))}.gb-bk .sv-call{padding:8px 13px;font-size:13px}.gb-bk{gap:10px}}
 @media (max-width:440px){.gb-bk .sv-pin{display:none}.gb-bk{padding:12px}.gb-bk .sv-call{padding:7px 11px;font-size:12.5px}}
+.ms-hero{justify-content:center;padding-top:clamp(110px,14vh,150px)}
+.ms-bg{background:#0b0b0a}
+.ms-glow{position:absolute;inset:-10%;background:radial-gradient(60% 55% at 78% 42%,rgba(212,174,90,.16),transparent 70%),radial-gradient(45% 50% at 12% 88%,rgba(212,174,90,.08),transparent 70%);transform:scale(var(--vs,1.06));animation:msg 14s ease-in-out infinite alternate}
+@keyframes msg{to{background-position:6% -4%,-5% 3%;filter:hue-rotate(-6deg)}}
+.paused .ms-glow{animation-play-state:paused}
+.ms-hero #gbDemo{margin:clamp(32px,5vh,64px) 0 0}
+.ms-hero #gbDemo .sv-pane{min-height:clamp(300px,24vw,360px)}
+@media (min-width:1100px){.ms-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:clamp(24px,3vw,56px)}.ms-hero .pg-c{padding-right:0}.ms-hero .pg-h-m{font-size:clamp(44px,4.6vw,88px)}.ms-hero #gbDemo{margin:0}}
 .ms-up{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--fgm,rgba(238,232,221,.64));margin:0 0 14px}
 </style>
 <style id="r30b">.pv-tog{display:none}@media (max-width:700px){.pv-nav .pv-tog{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 16px;border:1px solid rgba(238,232,221,.18);border-radius:12px;background:none;color:var(--bone,#f3eee4);font:inherit;font-size:16px;font-weight:600;cursor:pointer}.pv-tog::after{content:"+";font-size:22px;line-height:1;color:#d4ae5a}.pv-nav.open .pv-tog::after{content:"\2212"}.pv-nav:not(.open) a{display:none}.pv-nav.open .pv-tog{margin-bottom:10px}}</style><style id="r30">.gb4-lead{max-width:40em;margin-top:clamp(24px,4vh,40px);font-size:clamp(17px,1.3vw,21px);line-height:1.6;color:var(--mid,rgba(243,238,228,.72))}.gb4 .gb4-grid{grid-template-columns:repeat(4,1fr)}.gb4 .svc-ph,.r30-cards .svc-ph{margin:.4em 0 0;font-size:clamp(16px,1.2vw,19px);font-weight:500;letter-spacing:0;color:rgba(243,238,228,.8)}@media (max-width:1200px){.gb4 .gb4-grid{grid-template-columns:repeat(2,1fr)}}@media (max-width:700px){.gb4 .gb4-grid{grid-template-columns:1fr}}.pv-b .pv-n{font-size:clamp(30px,2.6vw,44px);line-height:1;margin:0 0 14px;color:inherit}.pv-b .pv-n em.gs{font-size:1em;padding:.1em .35em .3em;margin:-.1em -.35em -.3em}.pv-b .pv-out{font-size:clamp(20px,1.6vw,26px);line-height:1.35;font-weight:500;letter-spacing:-.01em;color:var(--bone,#f3eee4);max-width:30em}.pv-b .pv-tag{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border:1px solid rgba(212,174,90,.55);border-radius:999px;font-size:14px;font-weight:600;color:#d4ae5a}.pv-b .pv-flow{padding-top:16px;border-top:1px solid var(--rule,rgba(238,232,221,.12));color:var(--mid)}.pv-b .pv-flow strong{color:#d4ae5a;font-weight:600}.pv-b li strong{color:var(--bone,#f3eee4);font-weight:600}.cmp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);margin-top:18px;border-top:1px solid var(--rule,rgba(238,232,221,.12))}.cmp>*{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule,rgba(238,232,221,.12));font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--mid)}.cmp .cmp-h{font-weight:600;color:var(--bone,#f3eee4)}.cmp .cmp-us{color:var(--bone,#f3eee4)}.cmp .cmp-hd{font-weight:600;font-size:14px;color:rgba(243,238,228,.6)}.cmp .cmp-hd.cmp-us{color:#d4ae5a}@media (max-width:700px){.cmp{grid-template-columns:1fr 1fr}.cmp .cmp-h{grid-column:1/-1;padding-bottom:4px;border-bottom:0}.cmp .cmp-hd:first-child{display:none}}@media (forced-colors:active){.pv-b .pv-n em.gs{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}.gb4 .gb4-grid .svc{grid-column:auto!important}.cmp .cmp-h{padding-top:16px}@media (max-width:700px){.cmp>*{padding:8px 12px 8px 0;border-bottom:0}.cmp .cmp-h{padding-top:18px;border-top:1px solid var(--rule,rgba(238,232,221,.12))}.cmp .cmp-hd{padding-bottom:6px}}</style>
@@ -104,20 +112,13 @@
   <div class="menu-f"><a href="mailto:Jarrett@JarrettWroten.com">Jarrett@JarrettWroten.com</a></div>
 </div>
 <main id="main">
-<section class="pg pg-hero" aria-label="Booked, Picked and Found for Med Spas">
-  <div class="pg-bg" aria-hidden="true"><video class="pg-v" autoplay muted loop playsinline preload="auto" poster="https://jarrettwroten.com/assets/home/walk/corridor.jpg" style="object-position:50% 50%"><source src="https://jarrettwroten.com/assets/home/walk/corridor-entry-loop.mp4" type="video/mp4"></video></div>
+<section class="pg pg-hero ms-hero" aria-label="Booked, Picked and Found for Med Spas">
+  <div class="pg-bg ms-bg" aria-hidden="true"><div class="pg-v ms-glow"></div></div>
   <div class="pg-c">
   <h1 class="pg-h pg-h-m mask"><span class="ml"><span><em class="gs">Med Spas.</em></span></span><span class="ml"><span>More Clients, More Quickly &amp; More Consistently.</span></span></h1>
   <p class="pg-lede pl fade">Let&rsquo;s get every new client answered, even when you&rsquo;re mid-treatment.</p>
-  <p class="pg-lede fade">A new client calls, fills out a form or clicks an ad. If nobody replies until the next day, that wait is the leak. The calls you can&rsquo;t pick up get answered. Missed calls get a text back in seconds. Every form gets a fast reply, and every lead lands in one place.</p>
+  <p class="pg-lede fade">A new client calls, fills out a form or clicks an ad. If nobody replies until the next day, that wait is the leak. An AI voice answers the calls you can&rsquo;t pick up. Missed calls get a text back in seconds. Every form gets a fast reply, and every lead lands in one place.</p>
   <div class="hero-f"><a class="btn fade" href="/book/">Schedule My Free Booked, Picked and Found Consultation</a></div>
-  </div>
-</section>
-<section class="sv gb" id="booked" data-theme="dark" aria-labelledby="gbTitle">
-  <div class="grid sv-top">
-    <h3 class="fcb-h mask"><span class="ml"><span>Get Booked</span></span></h3>
-    <h2 class="vh" id="gbTitle">How A Missed Call Gets Booked</h2>
-    <p class="big sv-lead gb-lead fade">When you&rsquo;re mid-treatment and the phone rings, the next client still <em class="gs">Gets Booked.</em></p>
   </div>
   <div class="sv-demo gb-demo" id="gbDemo" aria-label="A missed call gets a text back in seconds, the client books a time, and it lands on your calendar with a reminder and a review request">
     <div class="sv-pane gb-t">
@@ -141,9 +142,9 @@
 </section>
 <section class="sp-more gb4" id="system" aria-labelledby="gb4Title">
   <h2 class="h2s mask" id="gb4Title"><span class="ml"><span>Let&rsquo;s Get You Booked.</span></span><span class="ml"><span>Get You Picked.</span></span><span class="ml"><span>And <em class="gs">Get You Found.</em></span></span></h2>
-  <p class="gb4-lead fade">Always solve in this order. Most agencies sell volume first. That&rsquo;s backwards. We start with speed, so every new client gets answered. Then your website becomes the easy pick. Then more people find you.</p>
+  <p class="gb4-lead fade">Always solve in this order. Most marketing sells you more leads. If your front desk can&rsquo;t answer the ones you already have, that&rsquo;s paying twice. We start with speed, so every new client gets answered. Then your website becomes the easy pick. Then more people find you.</p>
   <div class="sp-grid">
-    <a class="svc fade sp-card" href="#speed-to-lead"><p class="svc-n"><em class="gs">I</em></p><h3 class="svc-t">Get Booked</h3><p class="svc-ph">Every New Client Answered</p><p class="svc-p">The calls you can&rsquo;t pick up get answered, missed calls get a text back, and every form gets a fast reply.</p></a>
+    <a class="svc fade sp-card" href="#speed-to-lead"><p class="svc-n"><em class="gs">I</em></p><h3 class="svc-t">Get Booked</h3><p class="svc-ph">Every New Client Answered</p><p class="svc-p">An AI voice answers the calls you can&rsquo;t pick up, missed calls get a text back, and every form gets a fast reply.</p></a>
     <a class="svc fade sp-card" href="#picked"><p class="svc-n"><em class="gs">II</em></p><h3 class="svc-t">Get Picked</h3><p class="svc-ph">The Easy Pick</p><p class="svc-p">A Cinematic Website built from your own footage, with one clear way to book on every page.</p></a>
     <a class="svc fade sp-card" href="#found"><p class="svc-n"><em class="gs">III</em></p><h3 class="svc-t">Get Found</h3><p class="svc-ph">More People Looking</p><p class="svc-p">The questions your clients ask, asked on ChatGPT, Gemini, Perplexity and Google&rsquo;s AI, before and after the work.</p></a>
   </div>
@@ -177,9 +178,9 @@
     <h2 class="mask"><span class="ml"><span>Speed To Lead</span></span></h2>
     <div class="fade">
       <p class="pv-out">Win the client who would have gone to whoever answered first.</p>
-      <p>When someone reaches out, the business that answers first usually gets the job. So every call, text and form gets an answer right away. That holds even when you&rsquo;re mid-treatment and your front desk is with a client.</p>
+      <p>When someone reaches out, the business that answers first usually gets the client. So every call, text and form gets an answer right away. That holds even when you&rsquo;re mid-treatment and your front desk is with a client.</p>
       <ul>
-        <li>The calls you can&rsquo;t pick up get answered</li>
+        <li>An AI voice answers the calls you can&rsquo;t pick up</li>
         <li>Every missed call gets a text back in seconds</li>
         <li>Every web form and ad lead gets a fast reply</li>
         <li>Every lead lands in one place, so you can call them back while they still want you</li>
@@ -191,7 +192,7 @@
     <h2 class="mask"><span class="ml"><span>Nurture</span></span></h2>
     <div class="fade">
       <p class="pv-out">Close the ones who weren&rsquo;t ready yet.</p>
-      <p>Someone asked about a treatment but wasn&rsquo;t ready yet. They get daily text and email follow-up until they book or tell you no.</p>
+      <p>Someone asked about a treatment or a package but wasn&rsquo;t ready yet. They get daily text and email follow-up until they book or tell you no.</p>
       <p>The follow-up stays about scheduling only. It never asks for or repeats health details in a text or email.</p>
       <ul>
         <li>Works across every lead source: phone calls, web forms, ads, referrals and directories</li>
@@ -208,7 +209,7 @@
       <ul>
         <li>Missed callers who never got a call back</li>
         <li>Consultations that never booked</li>
-        <li>Past clients who are due again</li>
+        <li>Past clients due for their next tox or filler appointment</li>
       </ul>
     </div>
   </section>
@@ -276,7 +277,7 @@
 <section class="how sp-how" id="how" aria-label="How it starts">
   <h2 class="h2s mask"><span class="ml"><span>Your Consultation.</span></span><span class="ml"><span>The Fixes.</span></span><span class="ml"><span><em class="gs">Results.</em></span></span></h2>
   <div class="sp-steps">
-    <article class="svc fade"><p class="svc-n"><em class="gs">I</em></p><h3 class="svc-t">Free Booked, Picked and Found Consultation</h3><p class="svc-p">I show you how fast your leads get answered today, how well your site wins them over, where you show up on Google and in AI answers, and what to fix first.</p></article>
+    <article class="svc fade"><p class="svc-n"><em class="gs">I</em></p><h3 class="svc-t">Free Booked, Picked and Found Consultation</h3><p class="svc-p">I show you where new clients slip away today and what to fix first.</p></article>
     <article class="svc fade"><p class="svc-n"><em class="gs">II</em></p><h3 class="svc-t">The Fixes</h3><p class="svc-p">We start with speed, so the leads you already have get answered. Then your website becomes the easy pick, and then more people find you.</p></article>
     <article class="svc fade"><p class="svc-n"><em class="gs">III</em></p><h3 class="svc-t">Results</h3><p class="svc-p">You see it in your own numbers: the calls answered, the bookings made, and the before and after from the AI answers.</p></article>
   </div>
@@ -311,6 +312,7 @@
 </footer>
 <script src="/assets/vendor/lenis-1.1.13.min.js"></script>
 <script src="/assets/home/dock.js?v=hdr1"></script>
+<script>/* the hero glow stands in for the film page.js drives; give it the two calls page.js makes */(function(){const g=document.querySelector(".ms-glow");if(g){g.play=()=>Promise.resolve();g.pause=()=>{}}})();</script>
 <script src="https://jarrettwroten.com/preview-shared/page.js?v=4"></script>
 <script>/* Med spa page demo (Dec 10 2026), from the Get Booked demo (Nov 5 2026): missed call, instant text-back, booking, calendar, reminder and review request; same pattern and pause handling as the search demo */
 (function(){const d=document.getElementById('gbDemo');if(!d)return;const root=document.documentElement;
@@ -328,7 +330,7 @@ function run(){if(P()){final();running=false;return}running=true;clear();const c
  const S=[[250,'s0'],[1100,'s1'],[2600,'s2'],[3900,'s3'],[5300,'s4']];S.forEach(s=>at(s[0],()=>d.classList.add(s[1])));
  at(5900,()=>days[c.day].classList.add('on'));at(6300,()=>d.classList.add('s5'));at(7500,()=>d.classList.add('s6'));at(8500,()=>d.classList.add('s7'));
  at(12500,()=>{d.classList.add('s-out');at(600,()=>{i=(i+1)%T.length;run()})})}
-new IntersectionObserver(es=>{const e=es[0];if(e.isIntersecting){if(!running){seen=true;run()}}else if(running){final();running=false}},{threshold:.25}).observe(d);
+new IntersectionObserver(es=>{const e=es[0];if(e.isIntersecting){if(!running){seen=true;run()}}else if(running){final();running=false}},{threshold:0}).observe(d);
 const pp=document.getElementById('pp');if(pp)pp.addEventListener('click',()=>{if(P()){final();running=false}else if(seen){const r=d.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)run()}});
 final();})();</script>
 <script id="r30b">document.querySelectorAll(".pv-nav").forEach(function(n){var b=n.querySelector(".pv-tog");if(!b)return;function s(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false")}b.addEventListener("click",function(){s(!n.classList.contains("open"))});n.addEventListener("click",function(e){if(e.target.closest("a"))s(false)})});</script>
