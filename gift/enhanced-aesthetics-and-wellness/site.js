@@ -13,11 +13,7 @@ function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slic
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
 
 /* ---------- generated parts ---------- */
-var grid=$('.grid100'),onIdx=[];
-(function(){var order=[],i,seed=11;for(i=0;i<100;i++)order.push(i);function r(){seed=(seed*9301+49297)%233280;return seed/233280;}
- for(i=99;i>0;i--){var j=Math.floor(r()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
- onIdx=order.slice(0,54);for(i=0;i<100;i++)grid.appendChild(D.createElement('i'));})();
-var dots=$$('i',grid),onDots=onIdx.map(function(i){return dots[i];});
+
 
 
 /* gift r3 (Nov 22): outlier figure removed, no comparison visuals on gift pages */
@@ -58,10 +54,8 @@ T().to('.b1 .hook-copy',{y:phn?10:-30,duration:1},0).to('.b1 .srch',{y:phn?-6:-1
 /* r34a34 principles: Speed, then Quality, then Volume, with the gold line drawing between them */
 {T().from('.bpr .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bpr .prc:nth-of-type(1)',{y:36,opacity:0,duration:.14},.1)
-   .fromTo('.bpr .prn',{'--p':0},{'--p':.5,duration:.2,ease:'power1.inOut'},.2)
-   .from('.bpr .prc:nth-of-type(2)',{y:36,opacity:0,duration:.14},.34)
-   .to('.bpr .prn',{'--p':1,duration:.2,ease:'power1.inOut'},.44)
-   .from('.bpr .prc:nth-of-type(3)',{y:36,opacity:0,duration:.14},.58)
+   .fromTo('.bpr .prn',{'--p':0},{'--p':1,duration:.2,ease:'power1.inOut'},.2)
+   .from('.bpr .prc:nth-of-type(2)',{y:36,opacity:0,duration:.14},.4)
    .to({},{duration:.25});}
 /* pain: the ways leads slip away, one at a time */
 T().from('.bp .h2',{y:40,opacity:0,duration:.14},0)
@@ -79,22 +73,12 @@ T().from('.bs .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bs .sc',{y:50,opacity:0,duration:.14,stagger:.07},.2);
 cns.forEach(function(c,i){var to=+c.getAttribute('data-to'),o={v:0};tls[tls.length-1].to(o,{v:to,duration:.26,ease:'power1.out',onUpdate:function(){c.textContent=Math.round(o.v);}},.24+i*.07);});
 tls[tls.length-1].from('.bs .sc-s',{opacity:0,duration:.08,stagger:.05},.5).to({},{duration:.22});
-/* 2 proof: 54 of 100 light up gold */
-var nEl=$('#n54'),cnt={v:0};
-T().from('.b2 .big',{y:60,opacity:0,duration:.18},0)
-   .from(dots,{scale:0,opacity:0,duration:.16,stagger:{each:.0012,from:'start'}},0)
-   .to(cnt,{v:54,duration:.46,ease:'power1.inOut',onUpdate:function(){nEl.textContent=Math.round(cnt.v);}},.08)
-   .to(onDots,{backgroundColor:'#f3dc9a',boxShadow:'0 0 10px rgba(243,220,154,.35)',duration:.02,stagger:.44/54},.08)
-   .from('.b2 .h2',{y:40,opacity:0,duration:.18},.4)
-   .from('.b2 .sub',{y:24,opacity:0,duration:.14},.5)
-   .from('.b2 .src',{opacity:0,duration:.12},.58)
-   .to({},{duration:.3});
 /* outlier: the cluster settles near the average, one gold dot climbs clear of it */
 T().from('.bo .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bo .sub',{y:24,opacity:0,duration:.12},.24)
    .to({},{duration:.24});
 /* 6 order: the call line, one line at a time */
-var ors=$$('.b6 .or');function ost(){return ors.length>2?ors[1].offsetTop-ors[0].offsetTop:0;}
+var ors=$$('.b6 .or');function ost(){return ors.length>1?ors[1].offsetTop-ors[0].offsetTop:0;}
 function M(){return Math.min(40,Math.max(18,(ors[0]?ors[0].offsetWidth:300)*.07));}
 T().to({},{duration:1});
 /* one swap: the row moving up arcs left over the top, the row moving down arcs right underneath */
@@ -104,18 +88,15 @@ function sw(up,uy,dn,dy){var t=g.timeline();
    .to(dn,{y:dy,duration:.7,ease:'power2.inOut'},0).to(dn,{x:function(){return M();},opacity:.6,duration:.35,ease:'power1.out'},0).to(dn,{x:0,opacity:1,duration:.35,ease:'power1.in'},.35);
   return t;}
 var fx=[];function FX(i,t){fx.push({i:i,t:t,on:false});return t;}
-FX(6+GN,g.timeline({paused:true,defaults:{ease:'power2.out'}}))
+FX(5+GN,g.timeline({paused:true,defaults:{ease:'power2.out'}}))
    .fromTo('.b6 .h2 .ln:nth-child(1)',{y:50,opacity:0},{y:0,opacity:1,duration:.6},0)
    .fromTo('.b6 .h2 .ln:nth-child(2)',{y:50,opacity:0},{y:0,opacity:1,duration:.6},.25)
    .fromTo('.b6 .h2 .ln:nth-child(3)',{y:50,opacity:0},{y:0,opacity:0,duration:.01},0)
-   .fromTo('.b6 .ov',{opacity:0,x:30,y:function(){return -2*ost();}},{opacity:1,x:0,y:function(){return -2*ost();},duration:.5},.2)
-   .fromTo('.b6 .oq',{opacity:0,x:30},{opacity:1,x:0,duration:.5},.35)
-   .fromTo('.b6 .os',{opacity:0,x:30,y:function(){return 2*ost();},'--lit':0,'--pulse':0},{opacity:1,x:0,y:function(){return 2*ost();},'--lit':0,'--pulse':0,duration:.5},.5)
+   .fromTo('.b6 .ov',{opacity:0,x:30,y:function(){return -ost();}},{opacity:1,x:0,y:function(){return -ost();},duration:.5},.2)
+   .fromTo('.b6 .os',{opacity:0,x:30,y:function(){return ost();},'--lit':0,'--pulse':0},{opacity:1,x:0,y:function(){return ost();},'--lit':0,'--pulse':0,duration:.5},.5)
    /* hold the agency order, then one move at a time: Speed climbs two places, then Quality and Volume settle */
-   .add(sw('.b6 .os',function(){return ost();},'.b6 .oq',function(){return ost();}),1.3)
-   .add(sw('.b6 .os',0,'.b6 .ov',function(){return -ost();}),2.3)
+   .add(sw('.b6 .os',0,'.b6 .ov',0),1.6)
    .to('.b6 .h2 .ln:nth-child(3)',{y:0,opacity:1,duration:.6},2.75)
-   .add(sw('.b6 .oq',0,'.b6 .ov',0),3.3)
    /* selected: border lights, glow pulses once and settles, line fills */
    .to('.b6 .os',{'--lit':1,duration:.6,ease:'power2.out'},4.1)
    .to('.b6 .os',{'--pulse':1,duration:.35,ease:'power2.out'},4.15)
@@ -135,7 +116,7 @@ T().from('.bv .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
      .fromTo(set,{scale:0,opacity:0,'--glow':1},{scale:1,opacity:1,'--glow':1,duration:.4,stagger:.015,ease:'back.out(2.2)',immediateRender:true},at+.6)
      .to(set,{'--glow':0,duration:.6,ease:'power2.out'},at+.95);
     at+=1.2;n*=2;}
-})(FX(7+GN,g.timeline({paused:true,defaults:{ease:'power2.out'}})));
+})(FX(6+GN,g.timeline({paused:true,defaults:{ease:'power2.out'}})));
 
 /* 5 booked: the missed call turns into a booking, then a review */
 T().from('.b5 .h2',{y:40,opacity:0,duration:.12},0)
@@ -148,38 +129,10 @@ T().from('.b5 .h2',{y:40,opacity:0,duration:.12},0)
    .to('.b5 .t5',{opacity:1,duration:.07},.6)
    .from('.b5 .sub',{y:24,opacity:0,duration:.12},.24)
    .to({},{duration:.22});
-/* after speed, quality: the order moves to its second word */
-T().from('.bw .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
-   .from('.bw .lw',{y:16,opacity:0,duration:.08,stagger:.08},.3)
-   .from('.bw .chev path',{strokeDashoffset:24,duration:.08,stagger:.08},.36)
-   .from('.bw .lad .on',{'--bar':0,duration:.18},.52).to({},{duration:.25});
-/* quality is efficiency: the line, then the three ways, then the close */
-T().from('.bq .h2',{y:40,opacity:0,duration:.12},0).from('.bq .sub',{y:24,opacity:0,duration:.12},.1)
-   .from('.bq .q3l',{opacity:0,y:14,duration:.1},.24).from('.bq .q3 li',{x:-30,opacity:0,duration:.1,stagger:.08},.32)
-   .from('.bq .q3c',{opacity:0,y:16,duration:.12},.6).from('.bq .q3a',{opacity:0,duration:.1},.68).to({},{duration:.2});
-/* 4 picked: mixed details scatter, the gold line sweeps in one clear page */
-var ms=$$('.b4 .ms');
-T().from('.b4 .h2',{y:40,opacity:0,duration:.14},0)
-   .from('.b4 .pg',{y:50,opacity:0,duration:.16},.04)
-   .from(ms,{opacity:0,scale:.9,duration:.06,stagger:.025},.1)
-   .to(ms,{x:function(i){return [-10,12,-8,10,-12][i];},y:function(i){return [6,-8,10,-6,8][i];},duration:.12,ease:'sine.inOut'},.22)
-   .fromTo('.b4 .gl',{opacity:1,left:'0%'},{left:'100%',duration:.18,ease:'power2.inOut'},.36)
-   .to(ms,{opacity:0,x:'+=40',duration:.1,stagger:.012},.38)
-   .to('.b4 .pg-clean',{opacity:1,duration:.1},.46)
-   .to('.b4 .gl',{opacity:0,duration:.04},.54)
-   .fromTo('.b4 .sweep',{left:'-40%'},{left:'120%',duration:.24,ease:'none'},.5)
-   .from('.b4 .sub',{y:24,opacity:0,duration:.12},.12)
-   .from('.b4 .stk li',{x:-24,opacity:0,duration:.1,stagger:.06},.2)
-   .from('.b4 .pcs-r',{y:16,opacity:0,duration:.12},.56)
-   .to({},{duration:.22});
 /* stepper: the active piece opens, its sample visual plays; scroll moves it on */
 function stepper(sel){var r=$(sel),it=$$('.sp-i',r),sc=$$('.sp-s',r),o={v:0},c=-1;
   function set(k){if(k===c)return;c=k;it.forEach(function(e,i){e.classList.toggle('on',i===k);});sc.forEach(function(e,i){e.classList.toggle('on',i===k);});}
   return {o:o,upd:function(){set(Math.max(0,Math.min(it.length-1,Math.floor(o.v))));}};}
-var spc=stepper('.bsc');
-T().from('.bsc .sp-l',{opacity:0,duration:.06},0).from('.bsc .sp-i',{x:-24,duration:.06,stagger:.025},0)
-   .from('.bsc .sp-v',{y:40,opacity:0,duration:.08},.03)
-   .fromTo(spc.o,{v:0},{v:3.999,duration:.82,ease:'none',onUpdate:spc.upd},.12).to({},{duration:.06});
 /* finish with volume: the red word, the order reaches its last step */
 T().from('.bf .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
    .from('.bf .fsub',{y:24,opacity:0,duration:.12},.18)
