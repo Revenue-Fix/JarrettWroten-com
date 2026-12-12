@@ -40,7 +40,7 @@ function endCheck(){
 /* r3 (Dec 12, 2026): reserved band. While the docked CTA is on screen, page content is clipped above a band that holds only the CTA, so the CTA never sits on copy. */
 const BANDCSS='.dock-band{position:fixed;left:0;right:0;bottom:0;z-index:69;pointer-events:none;background:var(--bg,#0b0b0a);transition:background-color 1.1s cubic-bezier(.65,0,.35,1)}'+
  '.dock-band::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bg,#0b0b0a),transparent)}'+
- 'html.dock-banded body>:not(script):not(style):not(.dock-band):not(.btn.glide):not(.bar):not(.menu):not(.intro):not(.cursr):not(.skip):not(.pv-flag){clip-path:inset(0 0 var(--dockband,0px) 0)}';
+ 'html.dock-banded{clip-path:inset(0 0 var(--dockband,0px) 0)}'; /* r4 (Dec 12, 2026): clip the viewport bottom, so the band never sits over copy; the old rule clipped the bottom of the tall main box */
 let band=null,bandOn=false,bandH=0;
 function bandInit(){if(band)return;const s=document.createElement('style');s.id='dock-band-css';s.textContent=BANDCSS;document.head.appendChild(s);band=document.createElement('div');band.className='dock-band';band.setAttribute('aria-hidden','true');document.body.appendChild(band);}
 function bandUpdate(){
@@ -51,6 +51,9 @@ function bandUpdate(){
  if(h!==bandH){bandH=h;band.style.height=h+'px';document.documentElement.style.setProperty('--dockband',h+'px');}
  if((h>0)!==bandOn){bandOn=h>0;document.documentElement.classList.toggle('dock-banded',bandOn);}
 }
+/* r4 (Dec 12, 2026): the CTA fades back in over .3s after it steps aside; when that fade ends no frame runs, so recheck the band when the fade finishes */
+btn.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'||e.propertyName==='visibility')bandUpdate()});
+btn.addEventListener('transitioncancel',()=>bandUpdate());
 function frame(t){
  raf=0;const dt=Math.min(64,t-(last||t));last=t;
  tp=Math.min(1,Math.max(0,scrollY/P));

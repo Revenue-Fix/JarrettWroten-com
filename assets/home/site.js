@@ -125,10 +125,20 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.client
 {const tk=document.getElementById('track');const off=()=>cur.classList.remove('big');tk.addEventListener('pointerleave',off);document.documentElement.addEventListener('pointerleave',()=>cur.classList.remove('on','big'));addEventListener('scroll',()=>{const r=tk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!(document.elementFromPoint(mx,my)||document.body).closest('.pc'))cur.classList.remove('big')},{passive:true})}
 (function c(){x+=(mx-x)*.18;y+=(my-y)*.18;cur.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(c)})();
 // drag strip
-let dn=false,sx=0,sy=0,moved=0;
-tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sy=scrollY;moved=0;tr.classList.add('drag');e.preventDefault()});
-addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;scrollTo(0,sy-dx*span/max)});
-addEventListener('pointerup',()=>{dn=false;tr.classList.remove('drag')});
+let dn=false,sx=0,sy=0,moved=0,lx=0;
+tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;lx=e.clientX;sy=scrollY;moved=0;tr.classList.add('drag');e.preventDefault()});
+addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;lx=e.clientX;moved=Math.max(moved,Math.abs(dx));const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;scrollTo(0,sy-dx*span/max)});
+addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.classList.remove('drag');
+  /* r4 (Dec 12, 2026): a drag past 40px settles on the next card in the drag direction; the nearest-card snap used to pull a short drag back to the card it started on */
+  const dx=lx-sx;if(Math.abs(dx)<40)return;const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;if(span<=0||max<=0)return;
+  const r=work.getBoundingClientRect();if(r.top>0||r.bottom<innerHeight)return;
+  const offs=cards.map(c=>Math.min(1,Math.max(0,(c.offsetLeft+c.offsetWidth/2-innerWidth/2)/max)));
+  const q0=Math.min(1,Math.max(0,(sy-(scrollY+r.top))/span));
+  let i0=0;offs.forEach((o,i)=>{if(Math.abs(o-q0)<Math.abs(offs[i0]-q0))i0=i});
+  const q=-r.top/span;let near=0;offs.forEach((o,i)=>{if(Math.abs(o-q)<Math.abs(offs[near]-q))near=i});
+  let ti=dx<0?Math.max(near,Math.min(offs.length-1,i0+1)):Math.min(near,Math.max(0,i0-1));
+  const target=scrollY+(offs[ti]-q)*span;clearTimeout(snapT);snapping=true;
+  (L?L.scrollTo(target,{duration:.9,easing:t=>1-Math.pow(1-t,4),onComplete:()=>snapping=false}):(scrollTo({top:target,behavior:'smooth'}),setTimeout(()=>snapping=false,900)));setTimeout(()=>snapping=false,1100)});
 tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
 })();
 (()=>{const $=s=>document.querySelector(s);
@@ -241,7 +251,7 @@ function endCheck(){
 /* r3 (Dec 12, 2026): reserved band. While the docked CTA is on screen, page content is clipped above a band that holds only the CTA, so the CTA never sits on copy. */
 const BANDCSS='.dock-band{position:fixed;left:0;right:0;bottom:0;z-index:69;pointer-events:none;background:var(--bg,#0b0b0a);transition:background-color 1.1s cubic-bezier(.65,0,.35,1)}'+
  '.dock-band::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bg,#0b0b0a),transparent)}'+
- 'html.dock-banded body>:not(script):not(style):not(.dock-band):not(.btn.glide):not(.bar):not(.menu):not(.intro):not(.cursr):not(.skip):not(.pv-flag){clip-path:inset(0 0 var(--dockband,0px) 0)}';
+ 'html.dock-banded{clip-path:inset(0 0 var(--dockband,0px) 0)}'; /* r4 (Dec 12, 2026): clip the viewport bottom, so the band never sits over copy; the old rule clipped the bottom of the tall main box */
 let band=null,bandOn=false,bandH=0;
 function bandInit(){if(band)return;const s=document.createElement('style');s.id='dock-band-css';s.textContent=BANDCSS;document.head.appendChild(s);band=document.createElement('div');band.className='dock-band';band.setAttribute('aria-hidden','true');document.body.appendChild(band);}
 function bandUpdate(){
@@ -252,6 +262,9 @@ function bandUpdate(){
  if(h!==bandH){bandH=h;band.style.height=h+'px';document.documentElement.style.setProperty('--dockband',h+'px');}
  if((h>0)!==bandOn){bandOn=h>0;document.documentElement.classList.toggle('dock-banded',bandOn);}
 }
+/* r4 (Dec 12, 2026): the CTA fades back in over .3s after it steps aside; when that fade ends no frame runs, so recheck the band when the fade finishes */
+btn.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'||e.propertyName==='visibility')bandUpdate()});
+btn.addEventListener('transitioncancel',()=>bandUpdate());
 function frame(t){
  raf=0;lf=performance.now();const dt=Math.min(64,t-(last||t));last=t;
  tp=Math.min(1,Math.max(0,scrollY/P));
