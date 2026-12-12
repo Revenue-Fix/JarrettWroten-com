@@ -55,7 +55,7 @@ T().to('.b1 .hook-copy',{y:phn?10:-30,duration:1},0).to('.b1 .srch',{y:phn?-6:-1
    .from('.bpr .prc:nth-of-type(3)',{y:36,opacity:0,duration:.14},.58)
    .to({},{duration:.25});}
 /* pain: the ways leads slip away, one at a time */
-T().from('.bp .h2',{y:40,opacity:0,duration:.14},0)
+T().from('.bp .h2',{y:-28,opacity:0,duration:.14},0) /* r4 (Dec 12, 2026): the heading drops in from above; rising from below carried it across the first list line */
    .from('.bp .pain li',{x:-24,opacity:0,duration:.1,stagger:.1},.12)
    .from('.bp .pd',{scale:0,duration:.08,stagger:.1,ease:'back.out(3)'},.16)
    .from('.bp .nt',{y:50,opacity:0,duration:.14},.04)
@@ -250,11 +250,12 @@ function layout(){vh=H.clientHeight;W_=.24*vh; /* r3: shorter hand-off window */
   LEN.forEach(function(l){starts.push(y);y+=l*vh;ends.push(y);});total=y;track.style.height=(total+vh)+'px';}
 function render(y){if(paused)return;var n=stages.length;
   for(var i=0;i<n;i++){
-    var h2=W_/2,en=i===0?1:sm((y-(starts[i]-h2))/(2*h2)),ex=i===n-1?1:1-sm((y-(ends[i]-h2))/(2*h2)); /* r3 (Dec 12, 2026): the hand-off straddles the beat boundary, so the next slide fades in while the last fades out and no frame goes empty */
-    var o=Math.min(en,ex),s=en<1?.94+.06*en:(ex<1?1+.06*(1-ex):1),st=stages[i];
+    /* r4 (Dec 12, 2026): hard cut at the beat boundary. A fade out followed by a fade in leaves empty frames, and a crossfade stacks two headlines, so the outgoing slide stays whole until the boundary and the incoming slide takes over whole. */
+    var on=(i===0||y>=starts[i])&&(i===n-1||y<ends[i]);
+    var o=on?1:0,s=1,st=stages[i];
     if(o<=.001){if(st._v!==0){st.style.visibility='hidden';st.style.opacity=0;st._v=0;}fx.forEach(function(f){if(f.i===i&&f.on){f.on=false;f.t.pause(0);}});continue;}
     st.style.visibility='visible';st.style.opacity=o;st.style.transform=s===1?'':'scale('+s+')';st._v=1;
-    tls[i].progress(clamp((y-starts[i])/((ends[i]-starts[i])*.86)));
+    tls[i].progress(clamp(.06+.94*(y-starts[i])/((ends[i]-starts[i])*.86))); /* r4 (Dec 12, 2026): a slide arrives with its headline already coming in, so the hard cut never lands on an empty frame */
     if(o>.5){cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
 }
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
@@ -295,4 +296,18 @@ pb.addEventListener('click',function(){
     W.scrollTo(0,ty);lenis.scrollTo(ty,{immediate:true});render(ty);}
 });
 W.__dd={render:render,starts:function(){return starts;},ends:function(){return ends;},total:function(){return total;}};
+})();
+
+/* r4 (Dec 12, 2026): phone menu, same behavior as the home header menu */
+(function(){
+  var menu=document.getElementById('menu'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');if(!menu||!mb||!mc)return;
+  var W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
+  var ml=document.getElementById('menuL');
+  W.forEach(function(w,i){var li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';var a=document.createElement('a');a.href=w[0]==='prorok'?'https://www.dylanprorok.com/':'https://'+w[0]+'.jarrettwroten.com/';a.target='_blank';a.rel='noopener';a.appendChild(document.createTextNode(w[1]));var sp=document.createElement('span');sp.textContent=w[2];a.appendChild(sp);li.appendChild(a);ml.appendChild(li);});
+  var last=null;
+  function open(){last=document.activeElement;menu.hidden=false;requestAnimationFrame(function(){menu.classList.add('open')});mb.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';setTimeout(function(){mc.focus()},50)}
+  function close(){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';document.body.style.overflow='';setTimeout(function(){menu.hidden=true},800);(last||mb).focus()}
+  mb.onclick=open;mc.onclick=close;
+  addEventListener('keydown',function(e){if(menu.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){var f=[].slice.call(menu.querySelectorAll('a,button'));var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setTimeout(close,100)})});
 })();
