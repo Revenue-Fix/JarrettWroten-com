@@ -8,7 +8,7 @@ var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
 var GN=5;/* gift v2.9 (Dec 10, 2026): five gift beats sit before the demo (hero, Before You Hit Send, texts, emails, past); owner notes folded into the rules beat; demo unchanged */
 var FAST=function(i){return i>=GN-3&&i<GN;}; /* Dec 11, 2026 (Jarrett): only the speed-to-lead texts and emails scenes scroll faster (the three gift beats right before the demo); every other scene keeps its original length and fade */
-var LEN=[0.3,1.7,1.7,2.2,1.8,1.0,1.2,1.2,1.5,1.5,1.3,1.4,1.6,1.3,1.0,1.4,1.4,2.8,1.0,2.0,3.0,1.2,1.0].map(function(l,i){return FAST(i)?Math.max(.7,Math.round(l*42)/100):l;}); /* scroll per beat, in screens (Dec 11, 2026: texts and emails scenes about 42% of before, 0.7 screen floor) */
+var LEN=[0.3,1.7,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2].map(function(l,i){return FAST(i)?Math.max(.7,Math.round(l*42)/100):l;}); /* scroll per beat, in screens (Dec 11, 2026: texts and emails scenes about 42% of before, 0.7 screen floor) */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
