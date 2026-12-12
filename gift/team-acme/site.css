@@ -597,3 +597,4 @@ html.static .gd i{visibility:hidden}
   .stage > *{zoom:var(--fz,1)}
   .stage > .cta-wrap{zoom:1}
 }
+.op-tag.is-shop{max-width:none;overflow:visible}
