@@ -7,7 +7,7 @@ var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
 var GN=4;/* gift r4: four gift beats sit before the demo; single closing consultation beat */
-var LEN=[0.3,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2]; /* scroll per beat, in screens */
+var LEN=[0.3,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2].map(function(l,i){return i===0?l:Math.max(.7,Math.round(l*42)/100);}); /* scroll per beat, in screens (Dec 11, 2026: about 42% of before, 0.7 screen floor, so each scene plays through in less thumb travel) */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -243,7 +243,7 @@ T().from('.b7 .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.06},0)
 
 /* ---------- layout + render ---------- */
 var track=$('#track');
-function layout(){vh=H.clientHeight;W_=.42*vh;var y=0;starts=[];ends=[];
+function layout(){vh=H.clientHeight;W_=.3*vh;var y=0;starts=[];ends=[];
   LEN.forEach(function(l){starts.push(y);y+=l*vh;ends.push(y);});total=y;track.style.height=(total+vh)+'px';}
 function render(y){if(paused)return;var n=stages.length;
   for(var i=0;i<n;i++){
@@ -251,7 +251,7 @@ function render(y){if(paused)return;var n=stages.length;
     var o=Math.min(en,ex),s=en<1?.94+.06*en:(ex<1?1+.06*(1-ex):1),st=stages[i];
     if(o<=.001){if(st._v!==0){st.style.visibility='hidden';st.style.opacity=0;st._v=0;}fx.forEach(function(f){if(f.i===i&&f.on){f.on=false;f.t.pause(0);}});continue;}
     st.style.visibility='visible';st.style.opacity=o;st.style.transform=s===1?'':'scale('+s+')';st._v=1;
-    tls[i].progress(clamp((y-starts[i])/((ends[i]-starts[i])*.86)));
+    tls[i].progress(clamp((y-starts[i])/(i===0||i===n-1?(ends[i]-starts[i])*.86:Math.max(.05*vh,(ends[i]-starts[i])-h2-.1*vh))));
     if(o>.5){cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
 }
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
