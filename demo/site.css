@@ -625,3 +625,9 @@ html.static .gd i{visibility:hidden}
   header.hdr .mbtn{grid-column:2;grid-row:1;justify-self:end}
   header.hdr .hdr-cta{grid-column:1/-1;grid-row:2}
 }
+
+/* r5 (Dec 12, 2026): hook film. A designed motion scene of a phone in a treatment room, no footage (footage-selection rule 12). The film fills the hook; the leak panel rises over it on the first scroll. */
+.b1 .hook-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#100d0b}
+.b1 .hook-copy,.b1 .srch,.b1 .cue{position:relative;z-index:1}
+.b1 .cue{position:absolute}
+.b1 .srch{background:#121316}
