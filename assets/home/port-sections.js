@@ -46,12 +46,12 @@ if(pp)pp.addEventListener('click',()=>setTimeout(()=>{if(P()){final();running=fa
 })();
 
 (function(){
-const W=[["prorok","Dylan Prorok","Japanese Tattoo Artist"],["luxe","Luxe Laser and Wellness Spa","Laser And Wellness Med Spa"],["wrapstar","Wrapstar","Wraps, Ceramic Coating And Tint"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Wedding And Event Venue"],["generations","Generations Kitchen","Hawaiian Restaurant"],["paina","Pāʻina Café","Hawaiian Café"],["rana","Rana Levy","Fine Jewelry And Lapidary"],["truheart","Tru Heart Consulting","Sales Team Consulting"]];
+const W=[["prorok","Dylan Prorok","Japanese Tattoo Artist"],["wrapstar","Wrapstar","Wraps, Ceramic Coating And Tint"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Wedding And Event Venue"],["generations","Generations Kitchen","Hawaiian Restaurant"],["paina","Pāʻina Café","Hawaiian Café"],["rana","Rana Levy","Fine Jewelry And Lapidary"],["truheart","Tru Heart Consulting","Sales Team Consulting"]];
 const track=document.getElementById('track'),work=document.querySelector('section.work'),wCount=document.getElementById('wCount'),wProg=document.getElementById('wProg');
 if(!track||!work)return;
 const cards=[];
-W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':w[0]==='luxe'?'/picked/luxe-laser/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';
- const ver=w[0]==='truheart'?'p33':w[0]==='luxe'?'ms1211':'p26';
+W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';
+ const ver=w[0]==='truheart'?'p33':'p26';
  a.innerHTML=`<div class="pc-f"><video class="pc-full" muted loop playsinline preload="none" data-poster="/assets/home/film/w-${w[0]}-full.webp?v=${ver}"><source src="/assets/home/film/w-${w[0]}-full.webm?v=${ver}" type="video/webm; codecs=vp9"><source src="/assets/home/film/w-${w[0]}-full.mp4?v=${ver}" type="video/mp4"></video></div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Built on spec from their own footage.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open The Site'}</span></div>`;
  track.append(a);cards.push(a)});
 let cur=-1;
