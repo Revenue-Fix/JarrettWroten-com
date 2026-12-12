@@ -200,7 +200,7 @@ function run(){if(P()){final();running=false;return}running=true;clear();const c
  at(g1+150,()=>d.classList.add('s-g'));          // results area appears
  at(g1+500,()=>d.classList.add('s-r'));          // other results load
  at(g1+1100,()=>d.classList.add('s-y'));         // your business lands first
- const a0=g1+700;type(A,c.a,a0,pa);const a1=a0+c.a.length*pa;
+ const a0=300;type(A,c.a,a0,pa); /* r5: the ChatGPT question types alongside the Google query so neither pane sits empty */const a1=a0+c.a.length*pa;
  at(a1+200,()=>d.classList.add('s-a'));
  at(a1+700,()=>d.classList.add('s-ans'));
  at(Math.max(g1+1100,a1+700)+3600,()=>{i=(i+1)%T.length;d.classList.add('s-out');at(600,run)})}
