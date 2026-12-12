@@ -6,7 +6,7 @@ H.classList.add('js');
 var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
-var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2]; /* scroll per beat, in screens */
+var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.4,1.2]; /* b-timed (1.4) added before the ask, Dec 11, 2026 */ /* scroll per beat, in screens */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -153,7 +153,7 @@ T().from('.bw .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
 /* quality is efficiency: the line, then the three ways, then the close */
 T().from('.bq .h2',{y:40,opacity:0,duration:.12},0).from('.bq .sub',{y:24,opacity:0,duration:.12},.1)
    .from('.bq .q3l',{opacity:0,y:14,duration:.1},.24).from('.bq .q3 li',{x:-30,opacity:0,duration:.1,stagger:.08},.32)
-   .from('.bq .q3c',{opacity:0,y:16,duration:.12},.6).from('.bq .q3a',{opacity:0,duration:.1},.68).to({},{duration:.2});
+   .to({},{duration:.2});
 /* 4 picked: mixed details scatter, the gold line sweeps in one clear page */
 var ms=$$('.b4 .ms');
 T().from('.b4 .h2',{y:40,opacity:0,duration:.14},0)
@@ -229,6 +229,9 @@ T().from('.bt .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bt .of',{y:50,opacity:0,duration:.14,stagger:.09},.1)
    .from('.bt .of-n',{opacity:0,scale:.7,duration:.1,stagger:.09},.16)
    .to({},{duration:.3});
+/* timed: how fast your spa answers today (Dec 11, 2026) */
+T().from('.bm .h2',{y:40,opacity:0,duration:.12},0).from('.bm .sub',{y:20,opacity:0,duration:.1},.08)
+   .from('.bm .sc',{y:50,opacity:0,duration:.14,stagger:.09},.16).to({},{duration:.3});
 /* 7 ask: the gold line draws round the button */
 var rect=$('.cta-r'),svg=$('.cta-svg'),btn=$('#cta'),rlen=1;
 function sizeCta(){var w=btn.offsetWidth+14,h=btn.offsetHeight+14;svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
