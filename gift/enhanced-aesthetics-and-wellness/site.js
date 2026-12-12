@@ -7,7 +7,8 @@ var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
 var GN=5;/* gift v2.9 (Dec 10, 2026): five gift beats sit before the demo (hero, Before You Hit Send, texts, emails, past); owner notes folded into the rules beat; demo unchanged */
-var LEN=[0.3,1.7,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2]; /* scroll per beat, in screens */
+var FAST=function(i){return i>=GN-3&&i<GN;}; /* Dec 11, 2026 (Jarrett): only the speed-to-lead texts and emails scenes scroll faster (the three gift beats right before the demo); every other scene keeps its original length and fade */
+var LEN=[0.3,1.7,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2].map(function(l,i){return FAST(i)?Math.max(.7,Math.round(l*42)/100):l;}); /* scroll per beat, in screens (Dec 11, 2026: texts and emails scenes about 42% of before, 0.7 screen floor) */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -15,6 +16,11 @@ function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3
 /* ---------- generated parts ---------- */
 
 
+
+/* outlier chart: a cluster of sample shops near the average (restored Dec 11, 2026) */
+var opd=$('.op-dots');(function(){var seed=7,i;function r(){seed=(seed*9301+49297)%233280;return seed/233280;}
+ for(i=0;i<22;i++){var d=D.createElement('i');d.style.left=(5+i*3.5+r()*2)+'%';d.style.bottom=(14+r()*20)+'%';opd.appendChild(d);}})();
+var opDots=$$('i',opd);
 
 /* gift r3 (Nov 22): outlier figure removed, no comparison visuals on gift pages */
 
@@ -75,6 +81,12 @@ cns.forEach(function(c,i){var to=+c.getAttribute('data-to'),o={v:0};tls[tls.leng
 tls[tls.length-1].from('.bs .sc-s',{opacity:0,duration:.08,stagger:.05},.5).to({},{duration:.22});
 /* outlier: the cluster settles near the average, one gold dot climbs clear of it */
 T().from('.bo .h2',{y:40,opacity:0,duration:.12},0)
+   .from('.bo .op',{y:50,opacity:0,duration:.14},.04)
+   .from(opDots,{opacity:0,y:20,duration:.08,stagger:.006},.1)
+   .from('.bo .op-avg',{scaleX:0,transformOrigin:'left center',duration:.12},.16)
+   .from('.bo .op-you',{bottom:'26%',duration:.26,ease:'power3.inOut'},.3)
+   .from('.bo .op-stem',{scaleY:0,duration:.26,ease:'power3.inOut'},.3)
+   .from('.bo .op-tag',{opacity:0,x:12,duration:.1},.54)
    .from('.bo .sub',{y:24,opacity:0,duration:.12},.24)
    .to({},{duration:.24});
 /* 6 order: the call line, one line at a time */
@@ -204,11 +216,11 @@ function layout(){vh=H.clientHeight;W_=.42*vh;var y=0;starts=[];ends=[];
   LEN.forEach(function(l){starts.push(y);y+=l*vh;ends.push(y);});total=y;track.style.height=(total+vh)+'px';}
 function render(y){if(paused)return;var n=stages.length;
   for(var i=0;i<n;i++){
-    var h2=W_/2,en=i===0?1:sm((y-starts[i])/h2),ex=i===n-1?1:1-sm((y-(ends[i]-h2))/h2);
+    var h2=(FAST(i)?.3*vh:W_)/2,en=i===0?1:sm((y-starts[i])/h2),ex=i===n-1?1:1-sm((y-(ends[i]-h2))/h2);
     var o=Math.min(en,ex),s=en<1?.94+.06*en:(ex<1?1+.06*(1-ex):1),st=stages[i];
     if(o<=.001){if(st._v!==0){st.style.visibility='hidden';st.style.opacity=0;st._v=0;}fx.forEach(function(f){if(f.i===i&&f.on){f.on=false;f.t.pause(0);}});continue;}
     st.style.visibility='visible';st.style.opacity=o;st.style.transform=s===1?'':'scale('+s+')';st._v=1;
-    tls[i].progress(clamp((y-starts[i])/((ends[i]-starts[i])*.86)));
+    tls[i].progress(clamp((y-starts[i])/(FAST(i)?Math.max(.05*vh,(ends[i]-starts[i])-h2-.1*vh):(ends[i]-starts[i])*.86)));
     if(o>.5){cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
 }
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
