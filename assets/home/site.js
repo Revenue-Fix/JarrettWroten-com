@@ -216,7 +216,7 @@ if(!btn||!slot||!hero)return;
 const mqS=matchMedia('(max-width:860px)');
 const probe=document.createElement('div');probe.setAttribute('aria-hidden','true');
 probe.style.cssText='position:fixed;left:0;width:0;height:0;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
-let ax=0,ay=0,hw=0,dw=0,dh=0,dx=0,dy=0,sc=1,P=300,pd=0,tp=0,raf=0,last=0,ready=false,off=false,lf=0,fb=0;
+let BIG=null,BIGt=0,hdT=0;let ax=0,ay=0,hw=0,dw=0,dh=0,dx=0,dy=0,sc=1,P=300,pd=0,tp=0,raf=0,last=0,ready=false,off=false,lf=0,fb=0;
 btn.classList.add('dock-btn');
 function ty(){if(!hc)return 0;const t=getComputedStyle(hc).transform;if(!t||t==='none')return 0;const m=t.match(/matrix(3d)?\(([^)]+)\)/);if(!m)return 0;const v=m[2].split(',').map(parseFloat);return m[1]?v[13]:v[5]}
 function measure(){
@@ -244,7 +244,10 @@ function docked(){if(!ready||!dw)return false;const r=btn.getBoundingClientRect(
 function endCheck(){
  /* steps aside (fades, untappable) wherever it would sit on the search section's headline, demo cards or copy, so it never covers text or the demo's Call/Website buttons */
  let sv=false;if(svA&&svZ){const b=btn.getBoundingClientRect(),M=56,t=svA.getBoundingClientRect().top,z=svZ.getBoundingClientRect().bottom;sv=b.bottom+M>t&&b.top-M<z}
- const o=sv||(pd>.98&&!!end&&end.getBoundingClientRect().top<innerHeight*.75);
+ /* r5 (Dec 12, 2026): it also steps aside while a display heading passes through its band, so the band never clips a headline (fresh juror: 'Get Booked' cut off) */
+ let hd=false;if(pd>.5){if(!BIG||BIGt<Date.now()-4000){BIG=[...document.querySelectorAll('h1,h2,h3,.big,[class*="chap"],[class*="ttl"]')].filter(e=>parseFloat(getComputedStyle(e).fontSize)>=44);BIGt=Date.now()}const bz=innerHeight-(dh+64);hd=BIG.some(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>bz})}
+ if(hd){hdT=Date.now();clearTimeout(window.__hdto);window.__hdto=setTimeout(endCheck,420)}const hold=Date.now()-hdT<350;
+ const o=sv||hd||hold||(pd>.98&&!!end&&end.getBoundingClientRect().top<innerHeight*.75);
  btn.classList.toggle('dock-sv',sv);btn.classList.toggle('dock-in',docked());if(o!==off){off=o;btn.classList.toggle('dock-off',o);btn.tabIndex=o?-1:0;btn.setAttribute('aria-hidden',o?'true':'false')}
  bandUpdate();
 }
