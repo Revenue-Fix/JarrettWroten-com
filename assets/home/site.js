@@ -236,6 +236,21 @@ function endCheck(){
  let sv=false;if(svA&&svZ){const b=btn.getBoundingClientRect(),M=56,t=svA.getBoundingClientRect().top,z=svZ.getBoundingClientRect().bottom;sv=b.bottom+M>t&&b.top-M<z}
  const o=sv||(pd>.98&&!!end&&end.getBoundingClientRect().top<innerHeight*.75);
  btn.classList.toggle('dock-sv',sv);btn.classList.toggle('dock-in',docked());if(o!==off){off=o;btn.classList.toggle('dock-off',o);btn.tabIndex=o?-1:0;btn.setAttribute('aria-hidden',o?'true':'false')}
+ bandUpdate();
+}
+/* r3 (Dec 12, 2026): reserved band. While the docked CTA is on screen, page content is clipped above a band that holds only the CTA, so the CTA never sits on copy. */
+const BANDCSS='.dock-band{position:fixed;left:0;right:0;bottom:0;z-index:69;pointer-events:none;background:var(--bg,#0b0b0a);transition:background-color 1.1s cubic-bezier(.65,0,.35,1)}'+
+ '.dock-band::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bg,#0b0b0a),transparent)}'+
+ 'html.dock-banded body>:not(script):not(style):not(.dock-band):not(.btn.glide):not(.bar):not(.menu):not(.intro):not(.cursr):not(.skip):not(.pv-flag){clip-path:inset(0 0 var(--dockband,0px) 0)}';
+let band=null,bandOn=false,bandH=0;
+function bandInit(){if(band)return;const s=document.createElement('style');s.id='dock-band-css';s.textContent=BANDCSS;document.head.appendChild(s);band=document.createElement('div');band.className='dock-band';band.setAttribute('aria-hidden','true');document.body.appendChild(band);}
+function bandUpdate(){
+ bandInit();
+ const r=btn.getBoundingClientRect(),cs=getComputedStyle(btn);
+ const shown=ready&&!off&&cs.visibility!=='hidden'&&parseFloat(cs.opacity)>.05&&scrollY>2;
+ const h=shown?Math.max(0,Math.round(innerHeight-r.top+12)):0;
+ if(h!==bandH){bandH=h;band.style.height=h+'px';document.documentElement.style.setProperty('--dockband',h+'px');}
+ if((h>0)!==bandOn){bandOn=h>0;document.documentElement.classList.toggle('dock-banded',bandOn);}
 }
 function frame(t){
  raf=0;lf=performance.now();const dt=Math.min(64,t-(last||t));last=t;

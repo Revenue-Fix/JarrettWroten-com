@@ -6,7 +6,7 @@ H.classList.add('js');
 var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
-var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.4,1.2]; /* b-timed (1.4) added before the ask, Dec 11, 2026 */ /* scroll per beat, in screens */
+var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.4,1.2].map(function(l,i){return i===0?l:Math.max(.95,l*.72);}); /* r3 (Dec 12, 2026): tighter pacing, every beat keeps its full content and its whole timeline; beats that step through several items keep at least 0.95 screens */ /* b-timed (1.4) added before the ask, Dec 11, 2026 */ /* scroll per beat, in screens */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -246,11 +246,11 @@ T().from('.b7 .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.06},0)
 
 /* ---------- layout + render ---------- */
 var track=$('#track');
-function layout(){vh=H.clientHeight;W_=.42*vh;var y=0;starts=[];ends=[];
+function layout(){vh=H.clientHeight;W_=.24*vh; /* r3: shorter hand-off window */var y=0;starts=[];ends=[];
   LEN.forEach(function(l){starts.push(y);y+=l*vh;ends.push(y);});total=y;track.style.height=(total+vh)+'px';}
 function render(y){if(paused)return;var n=stages.length;
   for(var i=0;i<n;i++){
-    var h2=W_/2,en=i===0?1:sm((y-starts[i])/h2),ex=i===n-1?1:1-sm((y-(ends[i]-h2))/h2);
+    var h2=W_/2,en=i===0?1:sm((y-(starts[i]-h2))/(2*h2)),ex=i===n-1?1:1-sm((y-(ends[i]-h2))/(2*h2)); /* r3 (Dec 12, 2026): the hand-off straddles the beat boundary, so the next slide fades in while the last fades out and no frame goes empty */
     var o=Math.min(en,ex),s=en<1?.94+.06*en:(ex<1?1+.06*(1-ex):1),st=stages[i];
     if(o<=.001){if(st._v!==0){st.style.visibility='hidden';st.style.opacity=0;st._v=0;}fx.forEach(function(f){if(f.i===i&&f.on){f.on=false;f.t.pause(0);}});continue;}
     st.style.visibility='visible';st.style.opacity=o;st.style.transform=s===1?'':'scale('+s+')';st._v=1;
