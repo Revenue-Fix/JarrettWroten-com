@@ -4,7 +4,7 @@
 @font-face{font-family:"General Sans";font-weight:700;font-display:swap;src:url(fonts/gs-700.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/playfair-i500-latin.woff2) format("woff2")}
 
-:root{--bg:#0b0b0c;--bg2:#121316;--fg:#eee8dd;--fgm:rgba(238,232,221,.7);--fgd:rgba(238,232,221,.6);--ln:rgba(238,232,221,.14);
+:root{--bg:#0b0b0c;--bg2:#121316;--fg:#eee8dd;--fgm:rgba(238,232,221,.8);--fgd:rgba(238,232,221,.72);--ln:rgba(238,232,221,.14);
 --gold:#d4ae5a;--gold2:#f3dc9a;--goldg:linear-gradient(180deg,#f3dc9a 0%,#d4ae5a 45%,#b68a3a 70%,#e2c27a 100%);
 --steel:#7d97b3;--steel2:#9db5ce;
 --sans:"General Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Playfair Display",Georgia,serif;
@@ -473,7 +473,7 @@ html.static .lk,html:not(.js) .lk{opacity:1}
 .sp-w{align-items:center}
 .sp-l{list-style:none;margin:20px 0 0;padding:0;max-width:34em}
 .bsc .sp-l{margin-top:0}
-.sp-i{display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:10px;padding:12px 0;border-top:1px solid rgba(238,232,221,.12);opacity:.45;transition:opacity .45s,border-color .45s}
+.sp-i{display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:10px;padding:12px 0;border-top:1px solid rgba(238,232,221,.12);opacity:.66;transition:opacity .45s,border-color .45s}
 .sp-i:last-child{border-bottom:1px solid rgba(238,232,221,.12)}
 .sp-i.on{opacity:1;border-top-color:rgba(212,174,90,.55)}
 .sp-n{font-size:clamp(20px,1.7vw,28px);line-height:1.1}
@@ -631,3 +631,21 @@ html.static .gd i{visibility:hidden}
 .b1 .hook-copy,.b1 .srch,.b1 .cue{position:relative;z-index:1}
 .b1 .cue{position:absolute}
 .b1 .srch{background:#121316}
+
+/* r5 (Dec 12, 2026): the long dark run breaks into distinct rooms. Same two colours, four grounds: night, plum, paper and gold, plus the hook film again at the finish. */
+.bs .stage,.bq .stage,.bm .stage{background:radial-gradient(ellipse 70% 60% at 80% 20%,rgba(212,174,90,.14),transparent 70%),linear-gradient(160deg,#24142a 0%,#160c1a 100%)}
+.bw .stage,.bt .stage{background:radial-gradient(ellipse 60% 50% at 15% 85%,rgba(182,138,58,.18),transparent 70%),#ede5d7;--fg:#15120e;--fgm:rgba(21,18,14,.78);--fgd:rgba(21,18,14,.7);--ln:rgba(21,18,14,.16);--goldg:linear-gradient(180deg,#a8781f 0%,#7a5410 60%,#94681a 100%);--gold:#8a6116;--gold2:#7a5410;color:var(--fg)}
+.b6 .stage{background:radial-gradient(ellipse 60% 70% at 85% 50%,rgba(255,240,200,.35),transparent 70%),linear-gradient(135deg,#e2c27a 0%,#d4ae5a 45%,#b68a3a 100%);--fg:#15110a;--fgm:rgba(21,17,10,.8);--fgd:rgba(21,17,10,.72);--goldg:linear-gradient(180deg,#2a1d08,#15110a);color:var(--fg)}
+.bw .stage{align-items:flex-end;text-align:right}
+.bw .h2.xl{max-width:14ch;margin-left:auto}
+.bw .lad{justify-content:flex-end}
+.bf .stage{align-items:center;text-align:center;background:#0b0b0c}
+.bf .lad{justify-content:center}.bf .h2.xl{margin-left:auto;margin-right:auto}
+.bf .bf-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.bf .bf-s{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(11,11,12,.86),rgba(11,11,12,.6) 100%)}
+.bf .stage>*:not(.bf-v):not(.bf-s){position:relative;z-index:1}
+.b6 .or,.bt .of{--fg:#eee8dd;--fgm:rgba(238,232,221,.8);--fgd:rgba(238,232,221,.72);--goldg:linear-gradient(180deg,#f3dc9a 0%,#d4ae5a 45%,#b68a3a 70%,#e2c27a 100%);--gold:#d4ae5a;--gold2:#f3dc9a;color:var(--fg)}
+html.lt:not(.static) .hdr{--fg:#15120e;--fgm:rgba(21,18,14,.75)}
+.hdr .mark{transition:color .3s}
+@media (min-width:761px){.bf .stage{align-items:flex-start;text-align:left}.bf .lad{justify-content:flex-start}.bf .h2.xl{margin-left:0;margin-right:0;max-width:12ch}.bf .fsub{max-width:24ch}
+.bf .bf-s{background:linear-gradient(90deg,rgba(11,11,12,.94) 0%,rgba(11,11,12,.82) 38%,rgba(11,11,12,.25) 70%,rgba(11,11,12,.1) 100%)}}

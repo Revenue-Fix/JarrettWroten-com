@@ -105,9 +105,9 @@ FX(6,g.timeline({paused:true,defaults:{ease:'power2.out'}}))
    .fromTo('.b6 .h2 .ln:nth-child(1)',{y:50,opacity:0},{y:0,opacity:1,duration:.6},0)
    .fromTo('.b6 .h2 .ln:nth-child(2)',{y:50,opacity:0},{y:0,opacity:1,duration:.6},.25)
    .fromTo('.b6 .h2 .ln:nth-child(3)',{y:50,opacity:0},{y:0,opacity:0,duration:.01},0)
-   .fromTo('.b6 .ov',{opacity:0,x:30,y:function(){return -2*ost();}},{opacity:1,x:0,y:function(){return -2*ost();},duration:.5},.2)
-   .fromTo('.b6 .oq',{opacity:0,x:30},{opacity:1,x:0,duration:.5},.35)
-   .fromTo('.b6 .os',{opacity:0,x:30,y:function(){return 2*ost();},'--lit':0,'--pulse':0},{opacity:1,x:0,y:function(){return 2*ost();},'--lit':0,'--pulse':0,duration:.5},.5)
+   .fromTo('.b6 .ov',{opacity:0,x:30,y:function(){return -2*ost();}},{opacity:1,x:0,y:function(){return -2*ost();},duration:.4},.05)
+   .fromTo('.b6 .oq',{opacity:0,x:30},{opacity:1,x:0,duration:.4},.12)
+   .fromTo('.b6 .os',{opacity:0,x:30,y:function(){return 2*ost();},'--lit':0,'--pulse':0},{opacity:1,x:0,y:function(){return 2*ost();},'--lit':0,'--pulse':0,duration:.4},.19)
    /* hold the agency order, then one move at a time: Speed climbs two places, then Quality and Volume settle */
    .add(sw('.b6 .os',function(){return ost();},'.b6 .oq',function(){return ost();}),1.3)
    .add(sw('.b6 .os',0,'.b6 .ov',function(){return -ost();}),2.3)
@@ -255,8 +255,8 @@ function render(y){if(paused)return;var n=stages.length;
     var o=on?1:0,s=1,st=stages[i];
     if(o<=.001){if(st._v!==0){st.style.visibility='hidden';st.style.opacity=0;st._v=0;}fx.forEach(function(f){if(f.i===i&&f.on){f.on=false;f.t.pause(0);}});continue;}
     st.style.visibility='visible';st.style.opacity=o;st.style.transform=s===1?'':'scale('+s+')';st._v=1;
-    tls[i].progress(clamp(.06+.94*(y-starts[i])/((ends[i]-starts[i])*.86))); /* r4 (Dec 12, 2026): a slide arrives with its headline already coming in, so the hard cut never lands on an empty frame */
-    if(o>.5){cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
+    var rr=clamp((y-starts[i])/((ends[i]-starts[i])*.86));tls[i].progress(.06+.94*(1-(1-rr)*(1-rr))); /* r5 (Dec 12, 2026): reveals land in the first third of a slide, so no screen sits half empty while the scroll catches up */ /* r4 (Dec 12, 2026): a slide arrives with its headline already coming in, so the hard cut never lands on an empty frame */
+    if(o>.5){if(cur!==i||H._lt===undefined){H._lt=/\b(bw|bt|b6)\b/.test(beats[i].className);H.classList.toggle('lt',H._lt);}cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
 }
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
   lenis.on('scroll',function(e){render(e.scroll);hdr(e.direction,e.scroll);});}
@@ -285,14 +285,14 @@ $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){va
 var pb=$('#pause');
 pb.addEventListener('click',function(){
   if(!paused){var at=Math.max(cur,0);paused=true;H.classList.add('static');pb.setAttribute('aria-pressed','true');pb.textContent='Play Animations';
-    g.globalTimeline.pause();heroIn.progress(1);var hv=$('#hookV');if(hv)hv.pause();tls.forEach(function(t){t.progress(1);});fx.forEach(function(f){f.on=true;f.t.progress(1).pause();});
+    g.globalTimeline.pause();heroIn.progress(1);$$('video').forEach(function(v){v.pause();});tls.forEach(function(t){t.progress(1);});fx.forEach(function(f){f.on=true;f.t.progress(1).pause();});
     lks.forEach(function(r){r.style.opacity='1';});$$('.b1 .lk-f').forEach(function(x){x.style.transform='scaleX(.38)';});$$('.b1 .lk-d').forEach(function(x){x.style.opacity='0';});
     if(lenis){lenis.destroy();lenis=null;}
     stages.forEach(function(s){s.style.cssText='';s._v=undefined;});hd.classList.remove('up');
     beats[at].scrollIntoView();cur=at;
   }else{var at2=0,y=W.scrollY;beats.forEach(function(b,i){if(b.offsetTop<=y+H.clientHeight/2)at2=i;});
     paused=false;H.classList.remove('static');pb.setAttribute('aria-pressed','false');pb.textContent='Pause Animations';
-    stages.forEach(function(s){s._v=undefined;});g.globalTimeline.resume();layout();var hv2=$('#hookV');if(hv2){var pr=hv2.play();if(pr&&pr.catch)pr.catch(function(){});}startLenis();var ty=at2===0?0:starts[at2]+.55*(ends[at2]-starts[at2]);
+    stages.forEach(function(s){s._v=undefined;});g.globalTimeline.resume();layout();$$('video').forEach(function(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});startLenis();var ty=at2===0?0:starts[at2]+.55*(ends[at2]-starts[at2]);
     W.scrollTo(0,ty);lenis.scrollTo(ty,{immediate:true});render(ty);}
 });
 W.__dd={render:render,starts:function(){return starts;},ends:function(){return ends;},total:function(){return total;}};
