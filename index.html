@@ -190,6 +190,8 @@ html.paused .sd-call.au-on .sd-wave i{animation-play-state:paused}
 .sd-rep.anim.t3 [data-s="3"] .sd-ac>*,.sd-rep.anim.t3 [data-s="3"] .sd-ac li,.sd-rep.anim.t4 [data-s="4"] .sd-ac>*,.sd-rep.anim.t4 [data-s="4"] .sd-ac li{opacity:1;transform:none}
 .sd-ac li:nth-child(1){transition-delay:.25s}.sd-ac li:nth-child(2){transition-delay:.45s}.sd-ac li:nth-child(3){transition-delay:.65s}.sd-ac .sd-cta{transition-delay:.9s}
 .sd-ac .sd-al2{transition-delay:.15s}
+/* r5 (Dec 12, 2026): the two AI answer boxes hold their place with the loading bars from the first frame, so the report never shows an empty half */
+.sd-rep.anim [data-s="3"],.sd-rep.anim [data-s="4"],.sd-p.sd-rep.s-out [data-s="3"],.sd-p.sd-rep.s-out [data-s="4"]{opacity:1!important;transform:none}
 </style><style id="label-tail-fix">/* r28: gradient text only paints inside the padding box, so the italic Q swash (left) and y/p tails (right, below) need room on every side */.svc-n em.gs{padding:.1em .35em .3em;margin:-.1em -.35em -.3em}</style><link rel="stylesheet" href="assets/home/foot-svc.css?v=1031a"><link rel="stylesheet" href="assets/home/faq.css?v=1">
 
 <script>window.RVQ=/[?&]v=/.test(location.search)?location.search:"?v=pinyon-gold-together"</script><style>.rvp .h1 .payoff{opacity:0!important}</style><script>/[?&]v=(draw|flare|drawlight|script[23]?|pinyon-purple|pinyon-gold)\b/.test(RVQ)&&document.documentElement.classList.add("rvp")</script>
@@ -720,7 +722,7 @@ demo(document.getElementById('sdAudit'),'sd-p sd-au',a=>{const d=document.getEle
  function setAll(){cancelAnimationFrame(raf);ty.textContent=full;ns.forEach(n=>n.textContent=n.dataset.to)}
  function tick(n,D){const to=+n.dataset.to,s=performance.now();(function f(t){const p=Math.min(1,(t-s)/D),e=1-Math.pow(1-p,3);n.textContent=Math.round(to*e);if(p<1&&!P())raf=requestAnimationFrame(f);else n.textContent=to})(s)}
  demo(d,'sd-p sd-rep',a=>{ty.textContent='';ns.forEach(n=>n.textContent='0');d.classList.add('typing');let k=0;const step=()=>{k++;ty.textContent=full.slice(0,k);if(k<full.length)a.at(38,step);else a.at(500,()=>d.classList.remove('typing'))};a.at(300,step);
-  a.at(1900,()=>d.classList.add('s1'));a.at(2400,()=>d.classList.add('s2'));a.at(4300,()=>d.classList.add('s3'));a.at(5500,()=>d.classList.add('t3'));a.at(6300,()=>d.classList.add('s4'));a.at(7600,()=>d.classList.add('t4'));a.loop(12500)},setAll)})();
+  a.at(1900,()=>d.classList.add('s1'));a.at(2400,()=>d.classList.add('s2'));a.at(2600,()=>d.classList.add('s3'));a.at(3800,()=>d.classList.add('t3'));a.at(2900,()=>d.classList.add('s4'));a.at(5200,()=>d.classList.add('t4'));a.loop(12500)},setAll)})();
 /* II ring, pick up, live captions; optional voice file synced to the same captions */
 (function(){const d=document.getElementById('sdCall');if(!d)return;const caps=[...d.querySelectorAll('.sd-cap>p')],box=d.querySelector('.sd-cap'),au=d.querySelector('.sd-aud'),btn=d.querySelector('.sd-hear'),cues=(au.dataset.cues||'').split(',').map(Number),quiet=(au.dataset.silent||au.dataset.cues||'').split(',').map(Number);
  const show=n=>{caps.forEach((c,j)=>c.classList.toggle('on',j<n));box.scrollTop=box.scrollHeight};
