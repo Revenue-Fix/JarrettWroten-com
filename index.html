@@ -441,8 +441,32 @@ requestAnimationFrame(f);setTimeout(function(){if(!r.classList.contains("rv-sdon
 </section>
 <script id="eb-clear">/* Phone check Dec 13 2026: on the portrait film the call buttons (film px x 427-739, y 1038-1138, measured on every frame 0.9s to 2.0s, padded 8px) sit where the eyebrow line lands on phone-height screens. The line keeps its place in the flow, so nothing else moves, and slides up with position:relative only when its box would touch the button area: its bottom edge then stops 10px above the buttons. Same rule for the wide film (x 1430-1681, y 786-868 of 1920x1080). */
 (function(){var hero=document.querySelector(".hero"),hc=document.querySelector(".hero-c"),eb=document.querySelector(".hero-eb");if(!hero||!hc||!eb)return;var PH={w:1080,h:2340,x0:427,y0:1038,x1:739,y1:1138},WD={w:1920,h:1080,x0:1430,y0:786,x1:1681,y1:868},G=10,mq=matchMedia("(max-width: 700px) and (orientation: portrait)");
-function fit(){eb.style.top="0px";var F=mq.matches?PH:WD,W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/F.w,H/F.h),ox=(W-F.w*s)/2,oy=(H-F.h*s)/2,bl=ox+F.x0*s,br=ox+F.x1*s,bt=oy+F.y0*s,bb=oy+F.y1*s,l=hc.offsetLeft+eb.offsetLeft,r=l+eb.offsetWidth,t=hc.offsetTop+eb.offsetTop,b=t+eb.offsetHeight;if(r>bl&&l<br&&b>bt-G&&t<bb+G){var up=b-(bt-G);if(up>0)eb.style.top=(-up)+"px"}}
+function fit(){eb.style.top="0px";var F=mq.matches?PH:WD,W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/F.w,H/F.h),ox=(W-F.w*s)/2,oy=(H-F.h*s)/2,bl=ox+F.x0*s,br=ox+F.x1*s,bt=oy+F.y0*s,bb=oy+F.y1*s;var er=eb.getBoundingClientRect(),hr0=hero.getBoundingClientRect();l=er.left-hr0.left;r=er.right-hr0.left;t=er.top-hr0.top;b=er.bottom-hr0.top;if(r>bl&&l<br&&b>bt-G&&t<bb+G){var up=b-(bt-10.5);if(up>0)eb.style.top=(-up)+"px"}/* Dec 14 2026: measured from bounding boxes, not offsetTop, which rounds to whole pixels and left the line 9.8px above the buttons at 375x643; the line now stops 10.5px above them */}
 eb.style.position="relative";fit();addEventListener("resize",fit);addEventListener("orientationchange",fit);addEventListener("load",fit);try{new ResizeObserver(fit).observe(hc)}catch(e){}if(mq.addEventListener)mq.addEventListener("change",fit)})();</script>
+<script id="h1-clear">/* Phone check Dec 14 2026: on short portrait phones the first headline line covers the film's red and green call buttons (same button box as eb-clear). The text block is bottom anchored, so the headline moves down only by giving up space below it: the gap above the paragraph and the gap above the button slot each shrink to no less than 8px, and only if that is not enough does the whole block, button included, move down, keeping the button at least 8px above the screen bottom. Runs only when the headline would sit less than 10px below the buttons; every other screen keeps its layout. */
+(function(){var hero=document.querySelector(".hero"),hc=document.querySelector(".hero-c"),h1=document.querySelector(".hero h1"),sub=document.querySelector(".hero-sub"),hf=document.querySelector(".hero-f"),eb=document.querySelector(".hero-eb");if(!hero||!hc||!h1||!sub||!hf||!eb)return;
+var PH={w:1080,h:2340,x0:427,y0:1038,x1:739,y1:1138},G=11,MIN=8,EG=10.5,mq=matchMedia("(max-width: 700px) and (orientation: portrait)"),busy=false,last="";
+function reset(){sub.style.marginTop="";hf.style.marginTop="";hc.style.bottom=""}
+function geom(){var W=hero.clientWidth,H=hero.clientHeight,F=PH,s=Math.max(W/F.w,H/F.h),oy=(H-F.h*s)/2,ox=(W-F.w*s)/2;return {W:W,H:H,bl:ox+F.x0*s,br:ox+F.x1*s,bt:oy+F.y0*s,bb:oy+F.y1*s,top:hero.getBoundingClientRect().top}}
+function fit(){if(busy)return;busy=true;try{reset();
+if(!mq.matches){last="";return}
+var g=geom(),hr=h1.getBoundingClientRect();
+if(hr.right>g.bl&&hr.left<g.br){
+var need=(g.bb+G)-(hr.top-g.top);
+if(need>0.5){
+var m1=parseFloat(getComputedStyle(sub).marginTop)||0,m2=parseFloat(getComputedStyle(hf).marginTop)||0,bot=parseFloat(getComputedStyle(hc).bottom)||0;
+var dock=document.querySelector(".dock-btn"),db=Math.max(dock?dock.getBoundingClientRect().bottom:0,hf.getBoundingClientRect().bottom);
+var room=Math.max(0,g.H-8-db),a1=Math.max(0,m1-MIN),a2=Math.max(0,m2-MIN);
+var D=Math.min(room,Math.max(0,need-a1-a2)),M=need-D,g1=0,g2=0;
+if(a1+a2>0){g1=Math.min(a1,M*a1/(a1+a2));g2=Math.min(a2,M-g1);if(g1+g2<M-0.01){g1=Math.min(a1,M-g2)}}
+sub.style.marginTop=(m1-g1)+"px";hf.style.marginTop=(m2-g2)+"px";if(D>0)hc.style.bottom=(bot-D)+"px";
+}}
+var now=sub.style.marginTop+"|"+hf.style.marginTop+"|"+hc.style.bottom;
+if(now!==last){last=now;dispatchEvent(new Event("resize"))}
+}finally{busy=false}}
+function later(){requestAnimationFrame(function(){fit()})}
+fit();addEventListener("resize",fit);addEventListener("orientationchange",later);addEventListener("load",later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);if(mq.addEventListener)mq.addEventListener("change",fit);
+setTimeout(fit,400);setTimeout(fit,1500);try{new ResizeObserver(later).observe(hc)}catch(e){}})();</script>
 
 </div>
 
