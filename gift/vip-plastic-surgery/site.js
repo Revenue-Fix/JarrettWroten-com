@@ -8,7 +8,7 @@ var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
 var GN=4;/* gift r4: four gift beats sit before the demo; single closing consultation beat */
 var FAST=function(i){return i>=GN-3&&i<GN;}; /* Dec 11, 2026 (Jarrett): only the speed-to-lead texts and emails scenes scroll faster (the three gift beats right before the demo); every other scene keeps its original length and fade */
-var LEN=[0.3,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2].map(function(l,i){return FAST(i)?Math.max(.7,Math.round(l*42)/100):l;}); /* scroll per beat, in screens (Dec 11, 2026: texts and emails scenes about 42% of before, 0.7 screen floor) */
+var LEN=[0.3,1.7,2.2,1.8,1.2,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,3.2,1.2,2.4,3.6,1.5,1.2].map(function(l,i){return FAST(i)?Math.max(.7,Math.round(l*42)/100):l;}); /* scroll per beat, in screens (Dec 11, 2026: texts and emails scenes about 42% of before, 0.7 screen floor) */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -166,21 +166,6 @@ T().from('.bw .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
 T().from('.bq .h2',{y:40,opacity:0,duration:.12},0).from('.bq .sub',{y:24,opacity:0,duration:.12},.1)
    .from('.bq .q3l',{opacity:0,y:14,duration:.1},.24).from('.bq .q3 li',{x:-30,opacity:0,duration:.1,stagger:.08},.32)
    .from('.bq .q3c',{opacity:0,y:16,duration:.12},.6).from('.bq .q3a',{opacity:0,duration:.1},.68).to({},{duration:.2});
-/* 4 picked: mixed details scatter, the gold line sweeps in one clear page */
-var ms=$$('.b4 .ms');
-T().from('.b4 .h2',{y:40,opacity:0,duration:.14},0)
-   .from('.b4 .pg',{y:50,opacity:0,duration:.16},.04)
-   .from(ms,{opacity:0,scale:.9,duration:.06,stagger:.025},.1)
-   .to(ms,{x:function(i){return [-10,12,-8,10,-12][i];},y:function(i){return [6,-8,10,-6,8][i];},duration:.12,ease:'sine.inOut'},.22)
-   .fromTo('.b4 .gl',{opacity:1,left:'0%'},{left:'100%',duration:.18,ease:'power2.inOut'},.36)
-   .to(ms,{opacity:0,x:'+=40',duration:.1,stagger:.012},.38)
-   .to('.b4 .pg-clean',{opacity:1,duration:.1},.46)
-   .to('.b4 .gl',{opacity:0,duration:.04},.54)
-   .fromTo('.b4 .sweep',{left:'-40%'},{left:'120%',duration:.24,ease:'none'},.5)
-   .from('.b4 .sub',{y:24,opacity:0,duration:.12},.12)
-   .from('.b4 .stk li',{x:-24,opacity:0,duration:.1,stagger:.06},.2)
-   .from('.b4 .pcs-r',{y:16,opacity:0,duration:.12},.56)
-   .to({},{duration:.22});
 /* stepper: the active piece opens, its sample visual plays; scroll moves it on */
 function stepper(sel){var r=$(sel),it=$$('.sp-i',r),sc=$$('.sp-s',r),o={v:0},c=-1;
   function set(k){if(k===c)return;c=k;it.forEach(function(e,i){e.classList.toggle('on',i===k);});sc.forEach(function(e,i){e.classList.toggle('on',i===k);});}

@@ -135,13 +135,122 @@ html.static .gr-run,html:not(.js) .gr-run{transform:none!important}
 .bl-flash{color:var(--gold2)}
 @media (max-width:560px){.bl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bl-b{padding:9px 10px;font-size:15px;min-height:56px}.bl-bp{font-size:12px;white-space:nowrap}.bl-h{font-size:16px;margin-bottom:10px}.bl-sub{font-size:14px}}
 @media (max-width:370px){.bl-b{padding:9px 7px}.bl-bp{font-size:11px}}
-</style></head>
+</style><style id="gp3-css">
+/* gift v3 (Dec 13, 2026, Jarrett's TASK2 spec): quick win callout, switcher above the eight messages, DIY vs. Done-For-You card, three closed accordions, trimmed bottom. Motion always on; Pause shows everything. */
+/* 1 hero */
+.bg1 .sub{max-width:36ch}
+/* 2 quick win: the one bright panel on the page */
+.bg-fix .stage{justify-content:center}
+.fx-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center;background:#f1ebdf;color:#17130a;border-radius:28px;padding:clamp(28px,3.6vw,60px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(212,174,90,.55);position:relative;overflow:hidden}
+.fx-box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(var(--sh,-120%))}
+.fx-eb{margin:0 0 16px;font:700 14px/1.2 var(--sans);letter-spacing:.08em;color:#7a5a1c}
+.fx-h{color:#17130a;max-width:16ch;font-size:clamp(32px,3.6vw,64px)}
+.fx-box .gs{background-image:linear-gradient(180deg,#a87b2c 0%,#7a5a1c 60%,#5e4513 100%)}
+.fx-p{margin:20px 0 0;font:500 clamp(16px,1.2vw,20px)/1.5 var(--sans);color:#2a2418;max-width:44ch;text-wrap:pretty}
+.fx-do{margin:14px 0 0;font:500 clamp(16px,1.2vw,20px)/1.5 var(--sans);color:#17130a;max-width:44ch}
+.fx-do b{display:block;font-weight:700;margin-bottom:2px}
+.fx-why{margin:14px 0 0;padding-left:16px;border-left:2px solid #a87b2c;font:500 clamp(15px,1.05vw,18px)/1.45 var(--sans);color:#17130a;max-width:44ch}
+.fx-box .gr-k{color:#7a5a1c}
+.fx-fig{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fx-col{background:#fffaf0;border:1px solid rgba(23,19,10,.14);border-radius:16px;padding:14px 12px 16px;min-height:270px;box-shadow:0 10px 30px rgba(23,19,10,.08)}
+.fx-ct{margin:0 0 12px;font:700 14px/1.2 var(--sans);color:#17130a}
+.fx-cs{display:flex;flex-direction:column;gap:7px}
+.fx-c{display:block;padding:8px 10px;border-radius:9px;background:#17130a;color:#f1ebdf;font:600 13.5px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-c.fx-miss{background:transparent;color:rgba(23,19,10,.45);outline:1.5px dashed rgba(168,123,44,.9);outline-offset:-1.5px;position:relative}
+.fx-c.fx-miss::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--goldg);opacity:var(--fill,0)}
+.fx-c.fx-miss>span{position:relative;z-index:1}
+.fx-none{display:block;padding:8px 0 4px;font:600 13px/1.3 var(--sans);color:#8f2d1f}
+html.static .fx-c,html:not(.js) .fx-c{opacity:1!important;transform:none!important}
+/* 3 messages: lede and switcher above the cards */
+.gl-c{margin:14px 0 0;max-width:62ch}
+.bg2 .bl-sw{margin:14px 0 0}
+.bg2 .gpk{margin-top:clamp(16px,2.4vh,28px)}
+/* 4 DIY vs. Done-For-You */
+.bg-diy .stage{justify-content:center}
+.dy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.dy .h2{max-width:none}.dy .h2 .gs{white-space:nowrap}.nw{white-space:nowrap}
+.dy-p{margin:24px 0 0;font:500 clamp(17px,1.35vw,22px)/1.5 var(--sans);color:rgba(238,232,221,.86);max-width:42ch;text-wrap:pretty}
+.dy-card{position:relative;background:#151513;border-radius:24px;padding:clamp(24px,2.6vw,40px);border:1px solid rgba(212,174,90,.35);overflow:hidden}
+.dy-ln{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--goldg);transform:scaleX(var(--ln,1));transform-origin:0 50%}
+.dy-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.dy-ul li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;font:500 clamp(16px,1.2vw,20px)/1.45 var(--sans);color:var(--fg)}
+.dy-ck{width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--gold2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:var(--ck,0)}
+.dy-btn{margin-top:28px;width:100%;min-height:64px;font-size:17px}
+.dy-m{margin:12px 0 0;font:500 14px/1.4 var(--sans);color:var(--fgm);text-align:center}
+/* 5 accordions */
+.acs{display:flex;flex-direction:column;gap:12px}
+.ac{background:#151513;border:1px solid rgba(238,232,221,.12);border-radius:16px;overflow:hidden;transition:border-color .5s var(--ease)}
+.ac.open{border-color:rgba(212,174,90,.55)}
+.ac-h{margin:0}
+.ac-b{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:68px;padding:16px clamp(18px,1.8vw,28px);background:none;border:0;color:var(--fg);text-align:left;cursor:pointer;font:600 clamp(17px,1.4vw,23px)/1.25 var(--sans);letter-spacing:-.01em}
+.ac-b:hover .ac-t{color:var(--gold2)}
+.ac-b:focus-visible{outline:2px solid var(--gold2);outline-offset:-4px;border-radius:16px}
+.ac-t{transition:color .4s var(--ease)}
+.ac-i{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,174,90,.6)}
+.ac-i::before,.ac-i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--gold2);transition:transform .5s var(--ease)}
+.ac-i::after{transform:rotate(90deg)}
+.ac-b[aria-expanded="true"] .ac-i::after{transform:rotate(0deg)}
+.ac-in{padding:0 clamp(14px,1.4vw,22px) clamp(14px,1.4vw,22px)}
+.ac-in .gr{background:#1b1b18}
+.ac.open .ac-in{animation:acin .6s cubic-bezier(.16,1,.3,1)}
+@keyframes acin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ac-in > .gr.gr-t{background:#1b1b18}
+/* 6 quote */
+.bqt .stage{justify-content:center;align-items:center;text-align:center}
+.qt{margin:0;max-width:min(1100px,92vw)}
+.qt-c{margin:0 auto;max-width:17ch;font:500 clamp(36px,5.2vw,96px)/1.04 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+.qt-c .qm{color:var(--gold2)}
+.qt-a{margin:28px 0 0;font:italic 500 clamp(18px,1.5vw,24px)/1.2 'Playfair Display',Georgia,serif;color:var(--gold2)}
+/* three steps, compact */
+.bt .ofs{counter-reset:none}
+@media (max-width:760px){
+ .fx-box{grid-template-columns:1fr;gap:16px;padding:20px 18px;border-radius:20px}
+ .fx-eb{font-size:12px;margin-bottom:8px}
+ .fx-h{font-size:clamp(26px,7.4vw,34px)}
+ .fx-p,.fx-do{font-size:14.5px;line-height:1.42;margin-top:10px}
+ .fx-why{font-size:14px;margin-top:10px;padding-left:12px}
+ .fx-fig{gap:6px}
+ .fx-col{min-height:0;padding:10px 7px 10px;border-radius:12px}
+ .fx-ct{font-size:11.5px;margin-bottom:8px}
+ .fx-cs{gap:5px}
+ .fx-c{font-size:10.5px;padding:5px 6px;border-radius:6px}
+ .fx-none{font-size:10.5px;padding:4px 0 2px}
+ .gl-c{font-size:14px;margin-top:8px}
+ .dy{grid-template-columns:1fr;gap:18px}
+ .dy-p{font-size:15px;margin-top:12px}
+ .dy-card{padding:18px 16px;border-radius:18px}
+ .dy-ul{gap:10px}.dy-ul li{font-size:15px;grid-template-columns:22px 1fr;gap:10px}
+ .dy-btn{margin-top:18px;min-height:60px;font-size:16px}
+ .dy-m{font-size:13px}
+ .ac-b{min-height:60px;font-size:16.5px;padding:12px 14px}
+ .ac-i{width:30px;height:30px}
+ .qt-c{font-size:clamp(32px,9.6vw,46px)}
+ .qt-a{font-size:18px;margin-top:18px}
+}
+@media (min-width:761px) and (max-height:820px){.fx-col{min-height:230px}.fx-p,.fx-do{font-size:16px}.dy-p{font-size:17px}.fx-h{font-size:clamp(30px,3.2vw,52px)}}
+
+.b7 .note a[href^="tel"]{white-space:nowrap}
+
+
+/* r2 D2: 44px tap areas, look unchanged */
+.hdr .mark,.bs .sc-s a,.cta-note a{position:relative}
+.hdr .mark::after,.bs .sc-s a::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px)}
+@media (max-width:560px){.hdr .mark::after{top:-6px;height:44px;transform:translate(-50%,0)}}
+.cta-note a{padding:14px 0;margin:-14px 0}
+</style>
+<noscript><style>.ac-p{display:block!important;content-visibility:visible!important}</style></noscript>
+
+<style id="b22-r3">
+/* B2-2 (Blind Review r2): on phones 560 wide and narrower the header booking button moves 7px down, so the name link's tap area reaches 44px */
+@media (max-width:560px){header.hdr .hdr-cta{margin-top:7px}}
+</style>
+</head>
 <body>
 <a class="skip" href="#b-ask">Skip To Booking</a>
 
 <header class="hdr" id="hdr">
   <a class="mark" href="https://jarrettwroten.com/" aria-label="Jarrett Wroten home">Jarrett Wroten</a>
-  <a class="hdr-cta" href="https://jarrettwroten.com/book/"><span class="cta-l">Schedule My Free Booked, Picked and Found Consultation</span><span class="cta-s">Schedule My Free Consultation</span></a>
+  <a class="hdr-cta" href="https://jarrettwroten.com/book/"><span class="cta-l">Book Free 15-Min Audit</span><span class="cta-s">Book Free 15-Min Audit</span></a>
 </header>
 
 <main id="main">
@@ -151,7 +260,7 @@ html.static .gr-run,html:not(.js) .gr-run{transform:none!important}
     <div class="split">
       <div>
         <h2 class="h2 xl" id="h-gift"><span class="ln">Bellagio Med Spa&rsquo;s</span> <span class="ln"><em class="gs">Speed To Lead</em></span> <span class="ln">Gift Pack</span></h2>
-        <p class="sub">You&rsquo;ve earned a 4.9 average from 2,223 reviews across Arcadia, Cave Creek and Sun City. These eight ready-to-send texts and emails help make sure everyone who calls or writes to any of your three spas hears back, and they&rsquo;re yours to copy and use.</p>
+        <p class="sub">You&rsquo;ve earned a 4.9 average from 1,232 Google reviews across Arcadia, Cave Creek and Sun City. With these eight ready-to-send texts and emails, everyone who calls or writes to any of your three spas hears back. They&rsquo;re yours to copy and use.</p>
         <p class="gsm gown">If you&rsquo;re not the owner, please pass this along to them. Thank you!</p>
       </div>
       <div class="ph-wrap">
@@ -170,22 +279,24 @@ html.static .gr-run,html:not(.js) .gr-run{transform:none!important}
   </div>
 </section>
 
-
-<section class="beat bg-rules" id="g-rules" aria-labelledby="h-grules">
+<section class="beat bg-fix" id="g-fix" aria-labelledby="h-gfix">
   <div class="stage">
-    <h2 class="h2" id="h-grules">Before You Send Your Follow-Up <em class="gs">Texts and Emails</em></h2><p class="gr-lede" style="max-width:40rem;margin-top:1.1rem">Jarrett Wroten wrote these texts and emails for your spa. He helps med spas win back missed calls, and these are yours to use free, with nothing to sign or buy.</p><div class="bl-sw" role="group" aria-labelledby="bl-h1"><p class="bl-h" id="bl-h1">Which spa is sending? <span class="bl-sub">Every message and Copy button uses its number.</span></p><div class="bl-row"><button type="button" class="bl-b" data-i="0" aria-pressed="true"><span class="bl-bn">Arcadia, (602) 609-0258</span></button><button type="button" class="bl-b" data-i="1" aria-pressed="false"><span class="bl-bn">Cave Creek</span><span class="bl-bp">(623) 707-5058</span></button><button type="button" class="bl-b" data-i="2" aria-pressed="false"><span class="bl-bn">Sun City</span><span class="bl-bp">(602) 743-2341</span></button></div></div>
-    <div class="gr-win"><div class="gr-run">
-      <h3 class="gr-h gr-h1" id="h-gsetup">Set Up <em class="gs">Once</em></h3>
-      <ol class="gr-list"><li class="gr"><p class="gr-r"><b>Send from a registered business texting number.</b> If you text from your own cell phone today, switch to a business texting app. It gives you a business number. Register that number in the app before you send. Approval takes days. Ask the company behind your booking software which texting app it works with.</p><p class="gr-w"><span class="gr-k">Why</span>Carriers filter texts from unregistered business numbers, so your message never arrives.</p></li><li class="gr"><p class="gr-r"><b>Send the two When It’s Been a While messages only to past clients who agreed to hear from you.</b> Agreeing means they signed a form or checked a box, with their phone number on it, saying they want marketing texts from you, and they didn’t have to agree to book. A box that was already checked for them doesn’t count. Neither does a booking form with no texting checkbox.</p><p class="gr-w"><span class="gr-k">Why</span>That is federal texting law. Anyone who gets a marketing text they never agreed to can sue for $500 to $1,500 per text.</p><p class="gr-r gr-after">The other messages answer someone who called or wrote to you first.</p></li><li class="gr"><p class="gr-r"><b>Text 1 and every email already have your spa number, <span class="bl-p">(602) 609-0258</span>, written in.</b> Send each spa&rsquo;s emails from an inbox that spa&rsquo;s front desk checks every day. Add anyone who asks to stop to your do-not-email list the same day.</p><p class="gr-w"><span class="gr-k">Why</span>The number at the bottom of this page is Jarrett Wroten&rsquo;s. A reply sent to his number never reaches you.</p></li></ol>
-      <h3 class="gr-h" id="h-geach">Every Time You <em class="gs">Send</em></h3>
-      <ol class="gr-list"><li class="gr"><p class="gr-r"><b>Fill in every [bracket] before you send.</b> [first name] and [what they asked for] come from the real call or form. For [their last visit], write “your last visit” in a text. In an email, write the date from their client record, like “your visit on March 3”. The phone numbers fill in from the spa you picked at the top, so you don’t type them.</p><p class="gr-w"><span class="gr-k">Why</span>A message that still says “Hi [first name]” tells the person nobody read what they wrote, and they stop reading.</p></li><li class="gr"><p class="gr-r"><b>Don’t guess what a missed caller wanted.</b> The services in Text 2 are choices they can reply with.</p><p class="gr-w"><span class="gr-k">Why</span>A wrong guess makes them feel unheard. Letting them say it in their own words gets a faster, truer answer.</p></li><li class="gr"><p class="gr-r"><b>Only name a special that’s running right now.</b> Your New Client Special has no end date, so the “They’re new to Bellagio” line below covers it. If another special is running right now, add one line about it after the thanks line.</p><p class="gr-w"><span class="gr-k">Why</span>If a message names a special that has ended, the visit starts with a letdown at the front desk.</p></li><li class="gr"><p class="gr-r"><b>Don’t promise a time or an opening in these messages.</b></p><p class="gr-w"><span class="gr-k">Why</span>A time you can’t keep costs more than no time at all.</p></li><li class="gr"><p class="gr-r"><b>Keep “Reply STOP to opt out” on every text. When someone replies STOP, stop texting them.</b></p><p class="gr-w"><span class="gr-k">Why</span>Phone carriers require an opt-out line. They can block business numbers that leave it off.</p></li><li class="gr"><p class="gr-r"><b>Answer every reply within an hour while you’re open.</b></p><p class="gr-w"><span class="gr-k">Why</span>These texts get people to reply. A slow answer is where you lose them.</p></li><li class="gr gr-t"><p class="gr-r"><b>If you write your own messages, swap these lines for the ones on the right.</b> The messages on this page already use them.</p><table class="gr-tb"><thead><tr><th scope="col">Instead of</th><th scope="col">Say</th></tr></thead><tbody><tr><td>&ldquo;Just checking in&rdquo;</td><td>&ldquo;Reply here anytime.&rdquo;</td></tr><tr><td>&ldquo;Still need help?&rdquo;</td><td>&ldquo;Reply here with what you’re looking for.&rdquo;</td></tr><tr><td>&ldquo;Should we close this out?&rdquo;</td><td>&ldquo;Whenever you’re ready.&rdquo;</td></tr><tr><td>&ldquo;How can we be of service?&rdquo;</td><td>&ldquo;Just reply with what you’re looking for, like Botox, filler, a Hydrafacial, or microneedling.&rdquo;</td></tr><tr><td>&ldquo;We’ll get back to you soon.&rdquo;</td><td>&ldquo;You can also call us at <span class="bl-p">(602) 609-0258</span>.&rdquo;</td></tr><tr><td>&ldquo;This is our last text.&rdquo;</td><td>&ldquo;If it’s easier, you can book online at bellagiomedicalspa.com.&rdquo;</td></tr><tr><td>&ldquo;We don’t want to keep bugging you.&rdquo;</td><td>&ldquo;No need to call back.&rdquo;</td></tr><tr><td>&ldquo;We have openings.&rdquo;</td><td>&ldquo;Reply here with a day that works for you.&rdquo;</td></tr></tbody></table><p class="gr-r gr-after">Put the new line where the old one was. &ldquo;Reply STOP to opt out&rdquo; stays the last line of every text.</p><p class="gr-w"><span class="gr-k">Why</span>Each one asks for their attention without giving a reason to reply. &ldquo;Soon&rdquo; is a promise with no time on it.</p></li><li class="gr"><p class="gr-r"><b>Leave out promises about results, safety, pain, downtime or a guarantee.</b></p><p class="gr-w"><span class="gr-k">Why</span>The Federal Trade Commission requires proof for any result an ad promises, and the Arizona Medical Board bans ads that are false or misleading.</p></li><li class="gr"><p class="gr-r"><b>Never ask about health.</b> Naming the service they asked about is fine in a text or an email. Anything they told you about their skin, a condition or a medication stays out of texts and emails. Point them to a call or a visit instead.</p><p class="gr-w"><span class="gr-k">Why</span>Health details in a text or email can be read by anyone who sees the screen. They belong in the visit.</p></li><li class="gr"><p class="gr-r"><b>Add a line to Email 1 only when it matches what they asked.</b></p><ul class="gr-add"><li><span class="gr-if">They’re new to Bellagio, after the thanks line:</span> <span class="gr-q">Your first visit starts with a free consultation and a treatment plan made for you.</span></li><li><span class="gr-if">They asked about cost, after the thanks line:</span> <span class="gr-q">We offer financing through CareCredit, PatientFi, Affirm, HFD and Sunbit if you’d like to spread the cost over time.</span></li><li><span class="gr-if">They asked about <span class="bl-o1n">Cave Creek</span>, after the thanks line:</span> <span class="gr-q">Our <span class="bl-o1n">Cave Creek</span> spa is at <span class="bl-o1p">(623) 707-5058</span>, and you can book any location online, 24/7.</span></li><li><span class="gr-if">They asked about <span class="bl-o2n">Sun City</span>, after the thanks line:</span> <span class="gr-q">Our <span class="bl-o2n">Sun City</span> spa is at <span class="bl-o2p">(602) 743-2341</span>, and you can book any location online, 24/7.</span></li></ul><p class="gr-w"><span class="gr-k">Why</span>A line about their own question shows you read it. A line about something else reads like a form letter.</p></li><li class="gr"><p class="gr-r"><b>One thing to fix on your website:</b> Your Arcadia and Sun City pages list four financing partners and leave out Sunbit. Your homepage and Financial Partners page list five. Your Cave Creek page names no financing partners. It says to ask the Cave Creek team or see your Financial Partners page. Add Sunbit to the Arcadia and Sun City pages, and list all five on the Cave Creek page.</p><p class="gr-w"><span class="gr-k">Why</span>Someone who counts on Sunbit and reads the Arcadia page thinks it isn’t offered there.</p></li></ol>
-    </div></div>
+    <div class="fx-box">
+      <div class="fx-copy">
+        <p class="fx-eb">QUICK WIN WE SPOTTED ON YOUR SITE</p>
+        <h2 class="h2 fx-h" id="h-gfix">Your Site Gives Three Answers <em class="gs">On Financing.</em></h2>
+        <p class="fx-p">Your Arcadia and Sun City pages list four financing partners and leave out Sunbit. Your Cave Creek page names no financing partners. Your homepage and Financial Partners page list all five.</p>
+        <p class="fx-do"><b>The Fix</b> Add Sunbit to the Arcadia and Sun City pages, and list all five on the Cave Creek page.</p>
+        <p class="fx-why"><span class="gr-k">Why</span>Someone who counts on Sunbit and reads the Arcadia page thinks it isn&rsquo;t offered there.</p>
+      </div>
+      <figure class="fx-fig" role="img" aria-label="Financing partners on each location page. Arcadia: CareCredit, Affirm, PatientFi and HFD, no Sunbit. Cave Creek: none named. Sun City: CareCredit, Affirm, PatientFi and HFD, no Sunbit. The fix fills in the missing ones."><div class="fx-col"><p class="fx-ct">Arcadia Page</p><div class="fx-cs"><span class="fx-c">CareCredit</span><span class="fx-c">Affirm</span><span class="fx-c">PatientFi</span><span class="fx-c">HFD</span><span class="fx-c fx-miss"><span>Sunbit</span></span></div></div><div class="fx-col"><p class="fx-ct">Cave Creek Page</p><div class="fx-cs"><span class="fx-none">No Partners Named</span><span class="fx-c fx-miss"><span>CareCredit</span></span><span class="fx-c fx-miss"><span>Affirm</span></span><span class="fx-c fx-miss"><span>PatientFi</span></span><span class="fx-c fx-miss"><span>HFD</span></span><span class="fx-c fx-miss"><span>Sunbit</span></span></div></div><div class="fx-col"><p class="fx-ct">Sun City Page</p><div class="fx-cs"><span class="fx-c">CareCredit</span><span class="fx-c">Affirm</span><span class="fx-c">PatientFi</span><span class="fx-c">HFD</span><span class="fx-c fx-miss"><span>Sunbit</span></span></div></div></figure>
+    </div>
   </div>
 </section>
 
 <section class="beat bg2" id="g-calls" aria-labelledby="h-gcalls">
   <div class="stage">
-    <h2 class="h2" id="h-gcalls">When You Miss <em class="gs">A Call.</em></h2><div class="bl-sw" role="group" aria-labelledby="bl-h2"><p class="bl-h" id="bl-h2">Which spa is sending? <span class="bl-sub">Every message and Copy button uses its number.</span></p><div class="bl-row"><button type="button" class="bl-b" data-i="0" aria-pressed="true"><span class="bl-bn">Arcadia, (602) 609-0258</span></button><button type="button" class="bl-b" data-i="1" aria-pressed="false"><span class="bl-bn">Cave Creek</span><span class="bl-bp">(623) 707-5058</span></button><button type="button" class="bl-b" data-i="2" aria-pressed="false"><span class="bl-bn">Sun City</span><span class="bl-bp">(602) 743-2341</span></button></div></div>
+    <h2 class="h2" id="h-gcalls">When You Miss <em class="gs">A Call.</em></h2><p class="gr-lede gl-c">Jarrett Wroten wrote these texts and emails for your spa. He helps med spas win back missed calls, and these are yours to use free, with nothing to sign or buy.</p><div class="bl-sw" role="group" aria-labelledby="bl-h0"><p class="bl-h" id="bl-h0">Which spa is sending? <span class="bl-sub">Every message and Copy button uses its phone number and street address.</span></p><div class="bl-row"><button type="button" class="bl-b" data-i="0" aria-pressed="true"><span class="bl-bn">Arcadia</span><span class="bl-bp">(602) 609-0258</span></button><button type="button" class="bl-b" data-i="1" aria-pressed="false"><span class="bl-bn">Cave Creek</span><span class="bl-bp">(623) 707-5058</span></button><button type="button" class="bl-b" data-i="2" aria-pressed="false"><span class="bl-bn">Sun City</span><span class="bl-bp">(602) 743-2341</span></button></div></div>
     <div class="gpk g3c"><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 1</em></span><button class="cpy" type="button" data-c="gm1">Copy</button></span><span class="prc-t">Right Away</span><span class="prc-p" id="gm1">Hi, this is Bellagio Med Spa. We missed your call. Reply here with what you're looking for. You can also call us at <span class="bl-p">(602) 609-0258</span>. Reply STOP to opt out.</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 2</em></span><button class="cpy" type="button" data-c="gm2">Copy</button></span><span class="prc-t">Next Day, If No Reply</span><span class="prc-p" id="gm2">Hi, it's Bellagio Med Spa. No need to call back. Just reply with what you're looking for, like Botox, filler, a Hydrafacial, or microneedling. Reply STOP to opt out.</span></div><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text 3</em></span><button class="cpy" type="button" data-c="gm3">Copy</button></span><span class="prc-t">The Day After Text 2, If No Reply</span><span class="prc-p" id="gm3">Hi, it's Bellagio Med Spa. If it's easier, you can book online at bellagiomedicalspa.com. Reply here anytime. Reply STOP to opt out.</span></div></div>
   </div>
 </section>
@@ -226,61 +337,38 @@ It's Bellagio Med Spa. It's been a while since [their last visit, like your visi
 
 If you'd like to come back in, reply and we'll set it up, or call us at <span class="bl-p">(602) 609-0258</span>.
 
-Bellagio Med Spa <span class="bl-an">Arcadia</span>, <span class="bl-a">4290 E Indian School Rd #111, Phoenix, AZ</span>
+Bellagio Med Spa <span class="bl-an">Arcadia</span>, <span class="bl-a">4290 E Indian School Rd #111, Phoenix, AZ 85018</span>
 
 If you'd rather not get these emails, just reply and let us know.</span></div></div><div class="gcol"><p class="gnote">Only to clients who agreed to get texts.</p><div class="prc"><span class="prc-h"><span class="prc-k"><em class="gs">Text</em></span><button class="cpy" type="button" data-c="gm8">Copy</button></span><span class="prc-t">Past Clients</span><span class="prc-p" id="gm8">Hi [first name], it's Bellagio Med Spa. It's been a while since [their last visit]. Want to come back in? Reply here and we'll set it up. Reply STOP to opt out.</span></div></div></div>
   </div>
 </section>
 
-<section class="beat b1" id="b-hook" aria-labelledby="h-hook">
+<section class="beat bg-diy" id="g-diy" aria-labelledby="h-gdiy">
   <div class="stage">
-    <div class="hook-copy">
-      <h1 class="h1" id="h-hook"><span class="ln"><span class="w">Where Are Med Spas Leaving</span></span><span class="ln"><span class="w">Money</span></span><span class="ln"><span class="w"><em class="gs">On The Table?</em></span></span></h1>
-    </div>
-    <figure class="srch leak" role="img" aria-label="Three places money leaks. Speed: Slow Response Times? Inconsistent Follow Up? Quality: Visitors Hitting Your Site, But Buying From Someone Else? Volume: Your Ideal Clients Never Finding You?">
-      <ol class="lks">
-        <li class="lk"><em class="gs">I</em><span class="lk-t"><b>Speed</b><span>Slow Response Times?<br>Inconsistent Follow Up?</span></span><span class="lk-m"><i class="lk-f"></i><i class="lk-d"></i></span></li>
-        <li class="lk"><em class="gs">II</em><span class="lk-t"><b>Quality</b><span>Visitors Hitting Your Site, But Buying From Someone Else?</span></span><span class="lk-m"><i class="lk-f"></i><i class="lk-d"></i></span></li>
-        <li class="lk"><em class="gs">III</em><span class="lk-t"><b>Volume</b><span>Your Ideal Clients Never Finding You?</span></span><span class="lk-m"><i class="lk-f"></i><i class="lk-d"></i></span></li>
-      </ol>
-    </figure>
-    <div class="cue" aria-hidden="true"><span class="cue-l"></span>Scroll</div>
-  </div>
-</section>
-
-<section class="beat bpr" id="b-principles" aria-labelledby="h-principles">
-  <div class="stage">
-    <h2 class="h2" id="h-principles">Always Solve In This <em class="gs">Order.</em></h2>
-    <div class="prn">
-      <span class="prn-l" aria-hidden="true"><i></i></span>
-      <a class="prc" href="https://jarrettwroten.com/get-booked/"><span class="prc-k"><em class="gs">I</em><em class="gs">Speed</em></span><span class="prc-t">Get Booked</span><span class="prc-p">Let&rsquo;s get all of your leads answered quickly and worked thoroughly.</span></a>
-      <a class="prc" href="https://jarrettwroten.com/get-picked/"><span class="prc-k"><em class="gs">II</em><em class="gs">Quality</em></span><span class="prc-t">Get Picked</span><span class="prc-p">Let&rsquo;s make sure that when people find you, they pick you.</span></a>
-      <a class="prc" href="https://jarrettwroten.com/get-found/"><span class="prc-k"><em class="gs">III</em><em class="gs">Volume</em></span><span class="prc-t">Get Found</span><span class="prc-p">Now that we&rsquo;re confident all of your leads are being answered quickly and worked thoroughly, and that when people find you they pick you, let&rsquo;s get you found by more people more often.</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="beat bp" id="b-pain" aria-labelledby="h-pain">
-  <div class="stage">
-    <div class="split">
-      <div>
-        <h2 class="h2" id="h-pain">Sound <em class="gs">Familiar?</em></h2>
-        <ol class="pain">
-          <li><span class="pd" aria-hidden="true"></span>The Phone Rang While You Were With A Client.</li>
-          <li><span class="pd" aria-hidden="true"></span>The Web Form Sat Until The Next Morning.</li>
-          <li><span class="pd" aria-hidden="true"></span>They Booked Whoever Answered First.</li>
-          <li><span class="pd" aria-hidden="true"></span>They Found Your Site And Kept Looking.</li>
-          <li><span class="pd" aria-hidden="true"></span>They Asked ChatGPT Who To Call. It Named Someone Else.</li>
-        </ol>
+    <div class="dy">
+      <div class="dy-l">
+        <h2 class="h2" id="h-gdiy">DIY vs. <em class="gs">Done-For-You</em></h2>
+        <p class="dy-p">You're welcome to copy these and run them manually. If you'd rather not deal with carrier registration, TCPA opt-in tracking, or having your front desk chase leads between treatments, I wire all of this up automatically in a 30-Day Speed &amp; Reactivation Sprint, no website rebuild required.</p>
       </div>
-      <figure class="nt" role="img" aria-label="Phone alerts: missed calls and a web form with no reply">
-        <div class="nt-i"><span class="nt-d"></span><span class="nt-b"><b>Missed Call</b><span>2:14 PM</span></span></div>
-        <div class="nt-i"><span class="nt-d"></span><span class="nt-b"><b>Missed Call</b><span>4:51 PM</span></span></div>
-        <div class="nt-i"><span class="nt-d"></span><span class="nt-b"><b>New Web Form</b><span>9:37 PM, No Reply Yet</span></span></div>
-        <div class="nt-i"><span class="nt-d"></span><span class="nt-b"><b>Missed Call</b><span>6:02 PM</span></span></div>
-        <div class="nt-x">They Booked Somewhere Else</div>
-      </figure>
+      <div class="dy-card"><span class="dy-ln" aria-hidden="true"></span>
+        <ul class="dy-ul"><li><svg class="dy-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Missed-call text-back + AI voice answering while your team is mid-treatment</span></li><li><svg class="dy-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Compliant 30-day Dormant Patient List Reactivation campaign</span></li><li><svg class="dy-ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Day-1 to Day-30 Google &amp; AI Search fix + Ad Spend Waste Audit</span></li></ul>
+        <a class="btn-gold dy-btn" href="https://jarrettwroten.com/book/">Book My Free 15-Minute Med Spa Revenue Audit</a>
+        <p class="dy-m">Covers single-location and multi-location clinics.</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="beat bg-rules" id="g-rules" aria-labelledby="h-grules">
+  <div class="stage">
+    <h2 class="h2" id="h-grules">Before You Send Your Follow-Up <em class="gs">Texts and Emails</em></h2>
+    <div class="gr-win"><div class="gr-run"><div class="acs"><div class="ac" id="ac1"><h3 class="ac-h"><button class="ac-b" type="button" id="ac-b1" aria-expanded="false" aria-controls="ac-p1"><span class="ac-t">Set Up Once (Carrier Registration, TCPA Opt-In Law &amp; Inbox Setup)</span><span class="ac-i" aria-hidden="true"></span></button></h3><div class="ac-p" id="ac-p1" role="region" aria-labelledby="ac-b1" hidden="until-found"><div class="ac-in"><ol class="gr-list"><li class="gr"><p class="gr-r"><b>Send from a registered business texting number.</b> If you text from your own cell phone today, switch to a business texting app. It gives you a business number. Register that number in the app before you send. Approval takes days. Ask the company behind your booking software which texting app it works with.</p><p class="gr-w"><span class="gr-k">Why</span>Carriers filter texts from unregistered business numbers, so your message never arrives.</p></li><li class="gr"><p class="gr-r"><b>Send the two When It’s Been a While messages only to past clients who agreed to hear from you.</b> Agreeing means they signed a form or checked a box, with their phone number on it, saying they want marketing texts from you, and they didn’t have to agree to book. A box that was already checked for them doesn’t count. Neither does a booking form with no texting checkbox.</p><p class="gr-w"><span class="gr-k">Why</span>That is federal texting law. Anyone who gets a marketing text they never agreed to can sue for $500 to $1,500 per text.</p><p class="gr-r gr-after">The other messages answer someone who called or wrote to you first.</p></li><li class="gr"><p class="gr-r"><b>Text 1 and every email already have your spa number, <span class="bl-p">(602) 609-0258</span>, written in.</b> Send each spa&rsquo;s emails from an inbox that spa&rsquo;s front desk checks every day. Add anyone who asks to stop to your do-not-email list the same day.</p><p class="gr-w"><span class="gr-k">Why</span>The number at the bottom of this page is Jarrett Wroten&rsquo;s. A reply sent to his number never reaches you.</p></li></ol></div></div></div><div class="ac" id="ac2"><h3 class="ac-h"><button class="ac-b" type="button" id="ac-b2" aria-expanded="false" aria-controls="ac-p2"><span class="ac-t">Every Time You Send (10 Clinical &amp; Compliance Rules)</span><span class="ac-i" aria-hidden="true"></span></button></h3><div class="ac-p" id="ac-p2" role="region" aria-labelledby="ac-b2" hidden="until-found"><div class="ac-in"><ol class="gr-list"><li class="gr"><p class="gr-r"><b>Fill in every [bracket] before you send.</b> [first name] and [what they asked for] come from the real call or form. For [their last visit], write “your last visit” in a text. In an email, write the date from their client record, like “your visit on March 3”. The phone numbers fill in from the spa you picked at the top, so you don’t type them.</p><p class="gr-w"><span class="gr-k">Why</span>A message that still says “Hi [first name]” tells the person nobody read what they wrote, and they stop reading.</p></li><li class="gr"><p class="gr-r"><b>Don’t guess what a missed caller wanted.</b> The services in Text 2 are choices they can reply with.</p><p class="gr-w"><span class="gr-k">Why</span>A wrong guess makes them feel unheard. Letting them say it in their own words gets a faster, truer answer.</p></li><li class="gr"><p class="gr-r"><b>Only name a special that’s running right now.</b> Your New Client Special has no end date, so the “They’re new to Bellagio” line below covers it. If another special is running right now, add one line about it after the thanks line.</p><p class="gr-w"><span class="gr-k">Why</span>If a message names a special that has ended, the visit starts with a letdown at the front desk.</p></li><li class="gr"><p class="gr-r"><b>Don’t promise a time or an opening in these messages.</b></p><p class="gr-w"><span class="gr-k">Why</span>A time you can’t keep costs more than no time at all.</p></li><li class="gr"><p class="gr-r"><b>Keep “Reply STOP to opt out” on every text. When someone replies STOP, stop texting them.</b></p><p class="gr-w"><span class="gr-k">Why</span>Phone carriers require an opt-out line. They can block business numbers that leave it off.</p></li><li class="gr"><p class="gr-r"><b>Answer every reply within an hour while you’re open.</b></p><p class="gr-w"><span class="gr-k">Why</span>These texts get people to reply. A slow answer is where you lose them.</p></li><li class="gr"><p class="gr-r"><b>If you write your own messages, swap in the lines from the Copywriting Cheat Sheet below.</b> The messages on this page already use them.</p></li><li class="gr"><p class="gr-r"><b>Leave out promises about results, safety, pain, downtime or a guarantee.</b></p><p class="gr-w"><span class="gr-k">Why</span>The Federal Trade Commission requires proof for any result an ad promises, and the Arizona Medical Board bans ads that are false or misleading.</p></li><li class="gr"><p class="gr-r"><b>Never ask about health.</b> Naming the service they asked about is fine in a text or an email. Anything they told you about their skin, a condition or a medication stays out of texts and emails. Point them to a call or a visit instead.</p><p class="gr-w"><span class="gr-k">Why</span>Health details in a text or email can be read by anyone who sees the screen. They belong in the visit.</p></li><li class="gr"><p class="gr-r"><b>Add a line to Email 1 only when it matches what they asked.</b></p><ul class="gr-add"><li><span class="gr-if">They’re new to Bellagio, after the thanks line:</span> <span class="gr-q">Your first visit starts with a free consultation and a treatment plan made for you.</span></li><li><span class="gr-if">They asked about cost, after the thanks line:</span> <span class="gr-q">We offer financing through CareCredit, PatientFi, Affirm, HFD and Sunbit if you’d like to spread the cost over time.</span></li><li><span class="gr-if">They asked about <span class="bl-o1n">Cave Creek</span>, after the thanks line:</span> <span class="gr-q">Our <span class="bl-o1n">Cave Creek</span> spa is at <span class="bl-o1p">(623) 707-5058</span>, and you can book any location online, 24/7.</span></li><li><span class="gr-if">They asked about <span class="bl-o2n">Sun City</span>, after the thanks line:</span> <span class="gr-q">Our <span class="bl-o2n">Sun City</span> spa is at <span class="bl-o2p">(602) 743-2341</span>, and you can book any location online, 24/7.</span></li></ul><p class="gr-w"><span class="gr-k">Why</span>A line about their own question shows you read it. A line about something else reads like a form letter.</p></li></ol></div></div></div><div class="ac" id="ac3"><h3 class="ac-h"><button class="ac-b" type="button" id="ac-b3" aria-expanded="false" aria-controls="ac-p3"><span class="ac-t">Copywriting Cheat Sheet (Instead of / Say Table)</span><span class="ac-i" aria-hidden="true"></span></button></h3><div class="ac-p" id="ac-p3" role="region" aria-labelledby="ac-b3" hidden="until-found"><div class="ac-in"><div class="gr gr-t"><p class="gr-r">Swap the line on the left for the one on the right.</p><table class="gr-tb"><thead><tr><th scope="col">Instead of</th><th scope="col">Say</th></tr></thead><tbody><tr><td>&ldquo;Just checking in&rdquo;</td><td>&ldquo;Reply here anytime.&rdquo;</td></tr><tr><td>&ldquo;Still need help?&rdquo;</td><td>&ldquo;Reply here with what you’re looking for.&rdquo;</td></tr><tr><td>&ldquo;Should we close this out?&rdquo;</td><td>&ldquo;Whenever you’re ready.&rdquo;</td></tr><tr><td>&ldquo;How can we be of service?&rdquo;</td><td>&ldquo;Just reply with what you’re looking for, like Botox, filler, a Hydrafacial, or microneedling.&rdquo;</td></tr><tr><td>&ldquo;We’ll get back to you soon.&rdquo;</td><td>&ldquo;You can also call us at <span class="bl-p">(602) 609-0258</span>.&rdquo;</td></tr><tr><td>&ldquo;This is our last text.&rdquo;</td><td>&ldquo;If it’s easier, you can book online at bellagiomedicalspa.com.&rdquo;</td></tr><tr><td>&ldquo;We don’t want to keep bugging you.&rdquo;</td><td>&ldquo;No need to call back.&rdquo;</td></tr><tr><td>&ldquo;We have openings.&rdquo;</td><td>&ldquo;Reply here with a day that works for you.&rdquo;</td></tr></tbody></table><p class="gr-r gr-after">Put the new line where the old one was. &ldquo;Reply STOP to opt out&rdquo; stays the last line of every text.</p><p class="gr-w"><span class="gr-k">Why</span>Each one asks for their attention without giving a reason to reply. &ldquo;Soon&rdquo; is a promise with no time on it.</p></div></div></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="beat bqt" id="b-quote" aria-labelledby="q-c">
+  <div class="stage">
+    <blockquote class="qt"><p class="qt-c" id="q-c"><span class="qm">&ldquo;</span>There are far more dollars being <em class="gs">wasted</em> than invested.<span class="qm">&rdquo;</span></p><p class="qt-a">Jarrett Wroten</p></blockquote>
   </div>
 </section>
 
@@ -298,69 +386,11 @@ If you'd rather not get these emails, just reply and let us know.</span></div></
   </div>
 </section>
 
-<section class="beat b2" id="b-proof" aria-labelledby="h-proof">
-  <div class="stage">
-    <div class="grid100" aria-hidden="true"></div>
-    <p class="big" aria-hidden="true"><span class="n" id="n54">54</span><span class="pc">%</span></p>
-    <h2 class="h2" id="h-proof"><span class="sr">54% </span>Check Your Website After They Read Good Reviews</h2>
-    <p class="sub">Good reviews get them to your site. If your site doesn't win them over, they go back and pick someone else.</p>
-    <p class="src">Source: <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal, Local Consumer Review Survey 2026</a>, 1,002 US adults.</p>
-  </div>
-</section>
-
-<section class="beat bo" id="b-outlier" aria-labelledby="h-outlier">
-  <div class="stage">
-    <div class="split">
-      <div>
-        <h2 class="h2" id="h-outlier">From Statistic <em class="gs">To Outlier.</em></h2>
-        <p class="sub">Each of these numbers is a gap a lot of spas leave open. Close those gaps in order, starting with Speed, and you stop being a statistic and become the Market Leader.</p>
-      </div>
-      <figure class="op" aria-hidden="true">
-        <div class="op-in">
-          <span class="op-avg"></span>
-          <div class="op-dots"></div>
-          <span class="op-stem"></span>
-          <span class="op-you"><span class="op-tag" data-shop>Bellagio Med Spa</span></span>
-        </div>
-        <span class="op-lg"><i></i>Area Average</span>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="beat b6" id="b-order" aria-labelledby="h-order">
-  <div class="stage">
-    <div class="split ow">
-      <h2 class="h2 xl" id="h-order"><span class="ln">Most Agencies Sell Volume First.</span> <span class="ln">That&rsquo;s <span class="rc">Backwards.</span></span> <span class="ln"><em class="gs">We Start With Speed.</em></span></h2>
-      <figure class="ordr" role="img" aria-label="Speed, Quality, Volume"><ol aria-hidden="true"><li class="or os"><span class="or-w">Speed</span><i class="or-b"></i></li><li class="or oq"><span class="or-w">Quality</span><i class="or-b"></i></li><li class="or ov"><span class="or-w">Volume</span><i class="or-b"></i></li></ol></figure>
-    </div>
-  </div>
-</section>
-
-<section class="beat bv" id="b-speed" aria-labelledby="h-speed">
-  <div class="stage">
-    <div class="split vw">
-      <div>
-      <h2 class="h2 xl" id="h-speed"><span class="ln">Speed Is</span> <span class="ln"><em class="gs">Leverage.</em></span></h2>
-      <p class="sub pl">Let&rsquo;s get all of your leads answered quickly and worked thoroughly.</p>
-      <p class="sub">The faster you can produce a Desired Result, the Faster that Result can be Multiplied.</p>
-      <p class="lad" aria-label="Speed &gt; Quality &gt; Volume"><span class="lw on" aria-hidden="true">Speed</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg><span class="lw" aria-hidden="true">Quality</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg><span class="lw" aria-hidden="true">Volume</span></p>
-      <p class="stat">Reach a lead within an hour and you&rsquo;re <b>7x</b> more likely to qualify them than if you wait over an hour.</p>
-      <p class="src">Source: <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Harvard Business Review, The Short Life of Online Sales Leads</a>, 1.25 million leads, 2011.</p>
-      </div>
-      <figure class="lanes" aria-hidden="true">
-        <div class="lane lf"><span class="tk"><i class="fl"></i></span><span class="mx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="lane ls"><span class="tk"><i class="fl"></i></span><span class="mx"><i></i></span></div>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <section class="beat b5" id="b-booked" aria-labelledby="h-booked">
   <div class="stage">
     <div class="split">
       <div>
-        <h2 class="h2" id="h-booked">Get Booked. <em class="gs">Speed To Lead Safety Net.</em></h2>
+        <h2 class="h2" id="h-booked">Get Booked: <em class="gs">How Automation Works</em></h2>
         <p class="sub">Every lead you already have gets answered fast. An AI voice answers the calls you can&rsquo;t pick up and tries to book the appointment right on the call.</p>
         <p class="pcs-r">Four Pieces. One Result.<br>A Booked Visit That <em class="gs">Shows.</em></p>
         <ol class="pcs"><li><em class="gs">I</em><b>Speed To Lead</b><span>Get There Quickly</span></li><li><em class="gs">II</em><b>Nurture</b><span>Stay In Front Of Them</span></li><li><em class="gs">III</em><b>Re-Activation</b><span>Bring The Old Ones Back</span></li><li><em class="gs">IV</em><b>Book The Visit</b><span>Get Them On Your Calendar.</span></li></ol>
@@ -368,7 +398,7 @@ If you'd rather not get these emails, just reply and let us know.</span></div></
       <figure class="ph" role="img" aria-label="Texts after a missed call">
         <div class="ph-in">
           <div class="msd"><span class="msd-i"></span>Missed Call, 6:42 PM</div>
-          <div class="bub out t1">Hey, it&rsquo;s <span data-shop>Bellagio Med Spa</span>. We missed you. Reply here with what you&rsquo;re looking for.</div>
+          <div class="bub out t1">Hey, it&rsquo;s <span data-shop>Bellagio Med Spa</span>. We missed your call. Reply here with what you&rsquo;re looking for.</div>
           <div class="bub in t2">Do you have anything Tuesday morning?</div>
           <div class="bk t3"><span class="bk-d"></span>Booked for Tuesday, 9:00 AM</div>
           <div class="bub out t4">Thanks for coming in. Would you leave us a quick review?</div>
@@ -379,129 +409,26 @@ If you'd rather not get these emails, just reply and let us know.</span></div></
   </div>
 </section>
 
-<section class="beat bw" id="b-wrench" aria-labelledby="h-wrench">
+<section class="beat bt" id="b-steps" aria-labelledby="h-steps">
   <div class="stage">
-    <h2 class="h2 xl" id="h-wrench"><span class="ln">After We Establish Speed,</span> <span class="ln">We Work On <em class="gs">Quality.</em></span></h2>
-    <p class="lad" aria-label="Speed &gt; Quality &gt; Volume"><span class="lw dn" aria-hidden="true">Speed</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg><span class="lw on" aria-hidden="true">Quality</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg><span class="lw" aria-hidden="true">Volume</span></p>
-  </div>
-</section>
-
-<section class="beat bq" id="b-quality" aria-labelledby="h-quality">
-  <div class="stage">
-    <div class="split">
-      <div>
-        <h2 class="h2" id="h-quality">Quality Is <em class="gs">Being Picked.</em></h2>
-        <p class="sub pl">Let&rsquo;s make sure that when people find you, they pick you.</p>
-        <p class="sub">The better you use what you already have, the faster you can grow with what you add.</p>
-      </div>
-      <div class="q3w">
-        <p class="q3l">Most spas already have people finding them. The question is how many of them pick you. When more of the people already looking choose you, every lead you get goes further.</p>
-      </div>
-    </div>
-    <blockquote class="q3q"><p class="q3c">&ldquo;There are far more dollars being Wasted, than there are being Invested.&rdquo;</p><p class="q3a"><cite>From my upcoming course, Weapons of Mass Creation.</cite></p></blockquote>
-  </div>
-</section>
-
-<section class="beat b4" id="b-picked" aria-labelledby="h-picked">
-  <div class="stage">
-    <div class="split">
-      <div>
-        <h2 class="h2" id="h-picked"><em class="gs">Get Picked</em> At A Glance.</h2>
-        <p class="sub">More of the people already looking pick you.</p>
-        <ol class="pcs stk"><li><em class="gs">I</em><b>Your Real Work</b><span>Show What It&rsquo;s Like</span></li><li><em class="gs">II</em><b>Proof Up Front</b><span>Earn Their Trust</span></li><li><em class="gs">III</em><b>One Way To Book</b><span>Make The Next Step Easy</span></li><li><em class="gs">IV</em><b>Built For The Phone</b><span>Win On The Small Screen</span></li></ol>
-        <p class="pcs-r">Four Pieces. One Result.<br>An Interested Client Who <em class="gs">Picks You.</em></p>
-      </div>
-      <figure class="pg" role="img" aria-label="Page going from mixed details to one clear page">
-        <div class="pg-bar"><i></i><i></i><i></i></div>
-        <div class="pg-mess">
-          <span class="ms m1">(602) •••-••12</span>
-          <span class="ms m2">(602) •••-••40</span>
-          <span class="ms m3">Hydrafacial</span>
-          <span class="ms m4">Botox</span>
-          <span class="ms m5">(602) •••-••88</span>
-        </div>
-        <div class="pg-clean">
-          <i class="sk w60 lt"></i>
-          <div class="pg-film"><span class="sweep"></span><span class="pf-t">Your Real Work Here</span></div>
-          <div class="pg-row"><span class="pg-n">(602) •••-••12</span><span class="pg-s">★★★★★</span></div>
-          <span class="pg-b">Book a Time</span>
-        </div>
-        <span class="gl"></span>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="beat bsp bsc" id="b-picked-p" aria-labelledby="pz-real pz-proof pz-book pz-phone">
-  <div class="stage">
-    <div class="split sp-w">
-      <div>
-        <ol class="sp-l"><li class="sp-i on"><em class="gs sp-n">I</em><div class="sp-b"><h3 class="sp-t" id="pz-real">Your Real Work</h3><p class="sp-o">Win the people who need to see it before they call.</p><div class="sp-x"><div><p class="sp-p">People pick the business they can picture working with. So your site is built from your own footage, with real clients up front on every page instead of stock photos.</p></div></div></div></li><li class="sp-i"><em class="gs sp-n">II</em><div class="sp-b"><h3 class="sp-t" id="pz-proof">Proof Up Front</h3><p class="sp-o">Win the ones comparing you to the spa down the street.</p><div class="sp-x"><div><p class="sp-p">Most people check a few options before they reach out. Your reviews and real results are part of the site itself, so they don&rsquo;t have to leave it to trust you.</p></div></div></div></li><li class="sp-i"><em class="gs sp-n">III</em><div class="sp-b"><h3 class="sp-t" id="pz-book">One Way To Book</h3><p class="sp-o">Keep the ones who were ready to book.</p><div class="sp-x"><div><p class="sp-p">A visitor who can&rsquo;t find the next step leaves. So every page leads to the same next step: booking with you.</p></div></div></div></li><li class="sp-i"><em class="gs sp-n">IV</em><div class="sp-b"><h3 class="sp-t" id="pz-phone">Built For The Phone</h3><p class="sp-o">Win the people looking on their phone.</p><div class="sp-x"><div><p class="sp-p">A lot of people find a med spa on their phone. Your site gets a phone layout designed on its own, so your work, your proof and the way to book all fit the screen.</p></div></div></div></li></ol>
-      </div>
-      <figure class="sp-v" role="img" aria-label="Visuals: stock photo swapped for real work, reviews and real results, many buttons becoming one Book button, the page reflowing onto a phone">
-          <div class="sp-s vz-real on"><div class="vz-pg"><i class="sk w60 lt"></i><div class="vz-ph"><span class="vz-stock">Stock Photo</span><span class="vz-film"><span class="sweep"></span><span class="pf-t">Your Real Work</span></span></div><i class="sk w80"></i><i class="sk w40"></i></div></div>
-          <div class="sp-s vz-proof"><div class="vz-pg"><i class="sk w60 lt"></i><div class="vz-hero"></div><div class="vz-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="vz-jobs"><span><b>Real Client</b></span><span><b>Real Client</b></span><span><b>Real Client</b></span></div></div></div>
-          <div class="sp-s vz-book"><span class="vz-btn x1">Call Us</span><span class="vz-btn x2">Email Us</span><span class="vz-btn x3">Contact Form</span><span class="vz-btn x4">Get A Quote</span><span class="vz-btn x5">Message Us</span><span class="vz-bk">Book</span></div>
-          <div class="sp-s vz-phone"><div class="vz-desk"><i class="sk w60 lt"></i><div class="vz-cols"><span></span><span></span><span></span></div><i class="sk w80"></i></div><div class="vz-mob"><i class="sk w60 lt"></i><span class="vz-mf"></span><span class="vz-mb">Book</span><i class="sk w80"></i></div></div>
-        </figure>
-    </div>
-  </div>
-</section>
-
-<section class="beat bf" id="b-finish" aria-labelledby="h-finish">
-  <div class="stage">
-    <h2 class="h2 xl" id="h-finish"><span class="ln">We Always <em class="gs">FINISH</em></span> <span class="ln">With <em class="gs">Volume.</em></span></h2>
-    <p class="fsub"><span class="ln">Because More Leads Only Pay Off Once You Can Handle Them.</span></p>
-    <p class="lad" aria-label="Speed &gt; Quality &gt; Volume"><span class="lw dn" aria-hidden="true">Speed</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg><span class="lw dn" aria-hidden="true">Quality</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg><span class="lw on rd" aria-hidden="true">Volume</span></p>
-  </div>
-</section>
-
-<section class="beat bk2" id="b-scale" aria-labelledby="h-scale">
-  <div class="stage">
-    <div class="split">
-      <div>
-        <h2 class="h2" id="h-scale">Volume Is <em class="gs">Scale.</em></h2>
-        <p class="sub pl">Now that we&rsquo;re confident all of your leads are being answered quickly and worked thoroughly, and that when people find you they pick you, let&rsquo;s get you found by more people more often.</p>
-        <p class="sub">More clients sounds like more money. But if your front desk can&rsquo;t keep up, the extra bookings turn into no-shows, bad reviews and lost trust. That&rsquo;s why we finish here, once your leads are answered and people are picking you.</p>
-      </div>
-      <div class="gd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </div>
-</section>
-
-<section class="beat bsp bsf" id="b-found" aria-labelledby="h-found">
-  <div class="stage">
-    <div class="split sp-w">
-      <div>
-        <h2 class="h2" id="h-found"><em class="gs">Get Found</em> Where They Ask.</h2>
-        <p class="sub">More people looking in the first place. I ask ChatGPT, Gemini, Perplexity and Google&rsquo;s AI the questions your clients ask, fix what keeps you out, and show you the before and after.</p>
-        <ol class="sp-l"><li class="sp-i on"><em class="gs sp-n">I</em><div class="sp-b"><h3 class="sp-t" id="pz-first">Get Booked Comes First</h3><p class="sp-o">More calls only pay off when someone answers them.</p><div class="sp-x"><div><p class="sp-p">That&rsquo;s why Get Found is added after Get Booked is running. Extra calls are wasted on a spa that misses them, and paid clicks cost the same whether anyone answers or not.</p></div></div></div></li><li class="sp-i"><em class="gs sp-n">II</em><div class="sp-b"><h3 class="sp-t" id="pz-30">The First 30 Days</h3><p class="sp-o">Your profile, listings and pages, fixed.</p><div class="sp-x"><div><p class="sp-p">Before any work starts, I ask ChatGPT, Google AI Mode and AI Overviews, Gemini and Perplexity the questions your clients ask, several times each, and save screenshots next to your top competitors.</p></div></div></div></li><li class="sp-i"><em class="gs sp-n">III</em><div class="sp-b"><h3 class="sp-t" id="pz-day30">What You See At Day 30</h3><p class="sp-o">A report you can check yourself.</p></div></li><li class="sp-i"><em class="gs sp-n">IV</em><div class="sp-b"><h3 class="sp-t" id="pz-seo">SEO Comes With It</h3><p class="sp-o">Best-practice SEO is included as a bonus.</p><div class="sp-x"><div><p class="sp-p">I don&rsquo;t promise rankings, and no one can honestly say a ranking change came from one fix.</p></div></div></div></li></ol>
-        <p class="pcs-r">Four Pieces. One Result.<br>The Businesses That Show Up <em class="gs">Get The Call.</em></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="beat bt" id="b-tease" aria-labelledby="h-tease">
-  <div class="stage">
-    <h2 class="h2" id="h-tease">Three Steps, <em class="gs">In Order.</em></h2>
-    <ol class="ofs">
-      <li><a class="of" href="https://jarrettwroten.com/get-booked/"><span class="of-n gs">I</span><span class="of-b"><span class="of-t">Get Booked</span><span class="of-k">Speed To Lead Safety Net</span><span class="of-p">Every lead you already have gets answered fast.</span></span><span class="of-a" aria-hidden="true">&rarr;</span></a></li>
-      <li><a class="of" href="https://jarrettwroten.com/get-picked/"><span class="of-n gs">II</span><span class="of-b"><span class="of-t">Get Picked</span><span class="of-k">Cinematic Websites</span><span class="of-p">More of the people already looking pick you.</span></span><span class="of-a" aria-hidden="true">&rarr;</span></a></li>
-      <li><a class="of" href="https://jarrettwroten.com/get-found/"><span class="of-n gs">III</span><span class="of-b"><span class="of-t">Get Found</span><span class="of-k">AI Search Visibility</span><span class="of-p">More people looking in the first place.</span></span><span class="of-a" aria-hidden="true">&rarr;</span></a></li>
+    <h2 class="h2" id="h-steps">Always Solve In This <em class="gs">Order.</em></h2>
+    <ol class="ofs" aria-label="1. Get Booked, then 2. Get Picked, then 3. Get Found">
+      <li><a class="of" href="https://jarrettwroten.com/get-booked/"><span class="of-n gs">1</span><span class="of-b"><span class="of-t">Get Booked</span><span class="of-k">Speed To Lead Safety Net</span><span class="of-p">Every lead you already have gets answered fast.</span></span><span class="of-a" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="of" href="https://jarrettwroten.com/get-picked/"><span class="of-n gs">2</span><span class="of-b"><span class="of-t">Get Picked</span><span class="of-k">Cinematic Websites</span><span class="of-p">More of the people already looking pick you.</span></span><span class="of-a" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="of" href="https://jarrettwroten.com/get-found/"><span class="of-n gs">3</span><span class="of-b"><span class="of-t">Get Found</span><span class="of-k">AI Search Visibility</span><span class="of-p">More people looking in the first place.</span></span><span class="of-a" aria-hidden="true">&rarr;</span></a></li>
     </ol>
   </div>
 </section>
 
 <section class="beat b7" id="b-ask" aria-labelledby="h-ask">
   <div class="stage">
-    <h2 class="h2 xl" id="h-ask"><span class="ln">Free <em class="gs">Booked, Picked</em></span> <span class="ln"><em class="gs">and Found</em></span> <span class="ln">Consultation</span></h2>
-    <p class="sub">Start with a free 15-minute Google Meet look at how fast your leads get answered, how well your site wins them over, and where you show up on Google and in AI answers. More Clients, More Quickly &amp; More Consistently.</p>
+    <h2 class="h2 xl" id="h-ask"><span class="ln">Free <em class="gs">15-Minute</em></span> <span class="ln">Med Spa Revenue Audit</span></h2>
+    <p class="sub">On a free 15-minute Google Meet, I share my screen and walk you through Bellagio&rsquo;s own <span class="nw">5-Stage</span> Revenue Blueprint Scorecard. More Clients, More Quickly &amp; More Consistently.</p>
     <div class="cta-wrap">
       <svg class="cta-svg" aria-hidden="true"><rect class="cta-r" x="1" y="1" rx="40" ry="40"/></svg>
-      <a class="btn-gold" id="cta" href="https://jarrettwroten.com/book/">Schedule My Free Booked, Picked and Found Consultation</a>
+      <a class="btn-gold" id="cta" href="https://jarrettwroten.com/book/">Book My Free 15-Minute Med Spa Revenue Audit</a>
     </div>
-    <p class="cta-note">Not Ready for a Call? Send me a Message at <a href="mailto:jarrett@jarrettwroten.com">Jarrett@JarrettWroten.com</a></p>
+    <p class="cta-note">Not Ready for a Call? Send me a Message at <a href="mailto:jarrett@jarrettwroten.com">Jarrett@JarrettWroten.com</a> or call me at <a href="tel:+18587408245">(858) 740-8245</a>.</p>
     <footer class="ftr">
       <span class="mark sm">Jarrett Wroten</span>
       <a href="https://jarrettwroten.com/">jarrettwroten.com</a>
@@ -511,14 +438,16 @@ If you'd rather not get these emails, just reply and let us know.</span></div></
   </div>
 </section>
 
-
 </main>
 <div id="track" aria-hidden="true"></div>
 <button class="pause" id="pause" type="button" aria-pressed="false">Pause Animations</button>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="site.js?v=g7"></script>
+<script id="ac-js">(function(){var D=document;function set(b,open){var p=D.getElementById(b.getAttribute('aria-controls'));if(!p)return;b.setAttribute('aria-expanded',open?'true':'false');if(open){p.removeAttribute('hidden');}else{p.setAttribute('hidden','until-found');}var ac=b.closest('.ac');ac&&ac.classList.toggle('open',open);if(window.gtag&&open)window.gtag('event','gift_accordion_open',{panel:b.id});if(window.__acChange)window.__acChange(b);}
+D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ac-b');if(!b)return;set(b,b.getAttribute('aria-expanded')!=='true');});
+[].forEach.call(D.querySelectorAll('.ac-p'),function(p){p.addEventListener('beforematch',function(){var b=D.getElementById(p.getAttribute('aria-labelledby'));if(b)setTimeout(function(){set(b,true);},0);});});})();</script>
+<script src="site.js?v=gp3"></script>
 <script src="comet.js?v=r2"></script>
 <script src="gift.js?v=g2"></script>
 <script>window.JW_SHOP={"name": "Bellagio Med Spa", "trade": "med spa", "slug": "bellagio-med-spa"};</script>
