@@ -20,7 +20,7 @@ function measure(){
  slot.style.minHeight=r.height+'px';
  btn.classList.add('glide');document.body.appendChild(btn);btn.style.transform='translate(0,0)';
  dw=btn.offsetWidth;dh=btn.offsetHeight;
- probe.style.bottom=mqS.matches?'calc(46px + env(safe-area-inset-bottom,0px))':'calc(22px + env(safe-area-inset-bottom,0px))';
+ probe.style.bottom=mqS.matches?'calc(16px + env(safe-area-inset-bottom,0px))':'calc(22px + env(safe-area-inset-bottom,0px))';
  const pb=probe.getBoundingClientRect().top;
  dx=Math.round((innerWidth-dw)/2);dy=pb-dh;
  sc=dw?hw/dw:1;
@@ -39,7 +39,7 @@ function endCheck(){
 }
 /* r3 (Dec 12, 2026): reserved band. While the docked CTA is on screen, page content is clipped above a band that holds only the CTA, so the CTA never sits on copy. */
 const BANDCSS='.dock-band{position:fixed;left:0;right:0;bottom:0;z-index:69;pointer-events:none;background:var(--bg,#0b0b0a);transition:background-color 1.1s cubic-bezier(.65,0,.35,1)}'+
- '.dock-band::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bg,#0b0b0a),transparent)}'+
+ '.dock-band::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(226,191,114,.38) 22%,rgba(226,191,114,.38) 78%,transparent)}'+ /* r6: a hard framed edge, no fade over copy (juror6: the bar covered card text) */
  'html.dock-banded{clip-path:inset(0 0 var(--dockband,0px) 0)}'; /* r4 (Dec 12, 2026): clip the viewport bottom, so the band never sits over copy; the old rule clipped the bottom of the tall main box */
 let band=null,bandOn=false,bandH=0;
 function bandInit(){if(band)return;const s=document.createElement('style');s.id='dock-band-css';s.textContent=BANDCSS;document.head.appendChild(s);band=document.createElement('div');band.className='dock-band';band.setAttribute('aria-hidden','true');document.body.appendChild(band);}
