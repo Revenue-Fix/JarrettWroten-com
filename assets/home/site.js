@@ -90,15 +90,15 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pp
 const stackCards=$$('.card'),endW=$('.end-v-w'),bar=$('#bar');let last=0;
 function onScroll(){const vh=innerHeight,y=scrollY;
  const b=big.getBoundingClientRect();/* lights word by word from entering (top at 90% of the screen) to fully lit once its last line is above 70% (and its top above 45%), so the gold payoff is always fully lit at any resting position where the demo cards show below it */const lz0=vh*.9,lz1=Math.min(vh*.45,vh*.7-b.height);const p=Math.min(1,Math.max(0,(lz0-b.top)/Math.max(1,lz0-lz1)));const n=Math.round(p*wds.length);wds.forEach((w,i)=>w.classList.toggle('lit',i<n||paused));
- const r=work.getBoundingClientRect(),span=r.height-vh;/* r34: start the slide only once the pin locks (it sticks at minus the heading height, --wtH) */const o=Math.min(span-1,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wtH'))||0);const q=Math.min(1,Math.max(0,(-r.top-o)/(span-o)));
+ if(work&&track){const r=work.getBoundingClientRect(),span=r.height-vh;/* r34: start the slide only once the pin locks (it sticks at minus the heading height, --wtH) */const o=Math.min(span-1,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wtH'))||0);const q=Math.min(1,Math.max(0,(-r.top-o)/(span-o)));
  const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-q*max}px,0,0)`;wProg.style.width=(q*100)+'%';
- const center=innerWidth/2;let best=0,bd=1e9;cards.forEach((c,j)=>{const cr=c.getBoundingClientRect();const d=Math.abs(cr.left+cr.width/2-center);if(d<bd){bd=d;best=j}});if(matchMedia('(max-width:700px)').matches);else if(q>=.985)best=cards.length-1;else if(q<=.015)best=0;if(r.top<vh&&r.bottom>0)setCur(best);
+ const center=innerWidth/2;let best=0,bd=1e9;cards.forEach((c,j)=>{const cr=c.getBoundingClientRect();const d=Math.abs(cr.left+cr.width/2-center);if(d<bd){bd=d;best=j}});if(matchMedia('(max-width:700px)').matches);else if(q>=.985)best=cards.length-1;else if(q<=.015)best=0;if(r.top<vh&&r.bottom>0)setCur(best);}
  if(innerWidth>860)stackCards.forEach((c,i)=>{const nx=stackCards[i+1];if(!nx){c.style.transform='';return}const nr=nx.getBoundingClientRect(),cr=c.getBoundingClientRect();const k=Math.min(1,Math.max(0,(cr.bottom-nr.top)/cr.height));c.style.transform=`scale(${1-k*.06})`;c.style.filter=`brightness(${1-k*.35})`});
  const er=endW.getBoundingClientRect();const ep=Math.min(1,Math.max(0,(vh-er.top)/(vh*.9)));const ins=18*(1-ep);endW.style.clipPath=`inset(0 ${ins}% 0 ${ins}% round 8px)`;
  bar.classList.toggle('solid',y>vh*.85);last=y;
  if(y+vh>=document.documentElement.scrollHeight-40){root.classList.add('done');obs.forEach(o=>o.classList.add('in'))}}
 lenis.on('scroll',onScroll);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();setCur(0);
-{const wk=document.querySelector('.work');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){window.__wn=1;o.disconnect();const k=cur;cur=-1;setCur(k)}},{rootMargin:'100% 0px'}).observe(wk)}
+{const wk=document.querySelector('.work');if(wk)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){window.__wn=1;o.disconnect();const k=cur;cur=-1;setCur(k)}},{rootMargin:'100% 0px'}).observe(wk)}
 setInterval(()=>obs.forEach(o=>{if(o.getBoundingClientRect().top<innerHeight)o.classList.add('in')}),900);
 // pause
 const pp=$('#pp');pp.onclick=()=>{paused=!paused;pp.setAttribute('aria-pressed',paused);pp.setAttribute('aria-label',paused?'Play motion':'Pause motion');pp.querySelector('.pp-t').textContent=paused?'Play':'Pause';root.classList.toggle('paused',paused);
@@ -123,10 +123,10 @@ addEventListener('scroll',()=>{clearTimeout(snapT);if(snapping)return;snapT=setT
 // cursor
 const cur=$('#cur');let mx=-100,my=-100,x=-100,y=-100;
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('.pc'));cur.classList.toggle('hide',!e.target.closest('.pc')&&!!e.target.closest('a,button'))});
-{const tk=document.getElementById('track');const off=()=>cur.classList.remove('big');tk.addEventListener('pointerleave',off);document.documentElement.addEventListener('pointerleave',()=>cur.classList.remove('on','big'));addEventListener('scroll',()=>{const r=tk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!(document.elementFromPoint(mx,my)||document.body).closest('.pc'))cur.classList.remove('big')},{passive:true})}
+{const tk=document.getElementById('track');if(tk){const off=()=>cur.classList.remove('big');tk.addEventListener('pointerleave',off);document.documentElement.addEventListener('pointerleave',()=>cur.classList.remove('on','big'));addEventListener('scroll',()=>{const r=tk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!(document.elementFromPoint(mx,my)||document.body).closest('.pc'))cur.classList.remove('big')},{passive:true})}}
 (function c(){x+=(mx-x)*.18;y+=(my-y)*.18;cur.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(c)})();
 // drag strip
-let dn=false,sx=0,sy=0,moved=0,lx=0;
+if(tr){let dn=false,sx=0,sy=0,moved=0,lx=0;
 tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;lx=e.clientX;sy=scrollY;moved=0;tr.classList.add('drag');e.preventDefault()});
 addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;lx=e.clientX;moved=Math.max(moved,Math.abs(dx));const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;scrollTo(0,sy-dx*span/max)});
 addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.classList.remove('drag');
@@ -140,7 +140,7 @@ addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.classList.remove('dr
   let ti=dx<0?Math.max(near,Math.min(offs.length-1,i0+1)):Math.min(near,Math.max(0,i0-1));
   const target=scrollY+(offs[ti]-q)*span;clearTimeout(snapT);snapping=true;
   (L?L.scrollTo(target,{duration:.9,easing:t=>1-Math.pow(1-t,4),onComplete:()=>snapping=false}):(scrollTo({top:target,behavior:'smooth'}),setTimeout(()=>snapping=false,900)));setTimeout(()=>snapping=false,1100)});
-tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);}
 })();
 (()=>{const $=s=>document.querySelector(s);
 const W=[["prorok","Dylan Prorok","Tattoo Artist"]];/* Dec 13, 2026: non-clinic spec sites live on /portfolio/ */
