@@ -227,6 +227,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.fontshare.com/wf/MFQT7HFGCR2L5ULQTW6YXYZXXHMPKLJ3/YWQ244D6TACUX5JBKATPOW5I5MGJ3G73/7YY3ZAAE3TRV2LANYOLXNHTPHLXVWTKH.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.fontshare.com/wf/3RZHWSNONLLWJK3RLPEKUZOMM56GO4LJ/BPDRY7AHVI3MCDXXVXTQQ76H3UXA63S3/SB2OEB6IKZPRR6JT4GFJ2TFT6HBB6AZN.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.fontshare.com/wf/K46YRH762FH3QJ25IQM3VAXAKCHEXXW4/ISLWQPUZHZF33LRIOTBMFOJL57GBGQ4B/3ZLMEXZEQPLTEPMHTQDAUXP5ZZXCZAEN.woff2">
 <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=boska@400i,500i&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet"><link href="https://api.fontshare.com/v2/css?f[]=boska@400i,500i&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/home-type.css?v=20261017a">
+<style id="bk-h1-1214">/* Dec 14, 2026 item 4: the longer H1 gets its own measure so the copy block still fits the intro; the icon-only Pause button keeps a 44px square target */h1#booking-title{max-width:13ch;font-size:clamp(2.6rem,3.9vw,4.1rem);line-height:.98}@media (max-width:900px){h1#booking-title{font-size:clamp(2.4rem,6.6vw,3.2rem);max-width:13ch}}@media (max-width:520px){h1#booking-title{font-size:clamp(2rem,8.6vw,2.45rem);max-width:none}}.bk-pp{min-width:44px;justify-content:center}</style>
 </head>
 <body>
   <a class="skip-link" href="#calendar">Skip To Available Times</a>
@@ -236,10 +237,10 @@
       <div class="booking-wash" aria-hidden="true"></div>
       <header class="booking-header">
         <a class="wordmark" href="../" aria-label="Jarrett Wroten home">Jarrett Wroten</a>
-        <button class="bk-pp" id="bk-pp" type="button" aria-label="Pause motion"><span class="bk-pp-i" aria-hidden="true"></span><span class="bk-pp-t">Pause</span></button>
+        <button class="bk-pp" id="bk-pp" type="button" aria-label="Pause background video"><span class="bk-pp-i" aria-hidden="true"></span></button>
       </header>
       <div class="booking-copy">
-        <h1 id="booking-title">Pick A Time.</h1>
+        <h1 id="booking-title">Book Your Free <span style="white-space:nowrap">15-Minute</span> Med Spa Revenue Audit.</h1>
         <p class="booking-lead">Your Free 15-Minute Med Spa Revenue Audit is a call on Google Meet. I’ll show you how fast your leads get answered today, how well your site wins them over, where you show up on Google and in AI answers, and what to fix first.</p>
         <p class="booking-lead">Before we talk, I call your spa once after hours and send one web form through your site. On our call, I show you how fast each one got an answer.</p>
         <p class="booking-facts">15 Minutes · Google Meet · Pacific Time</p>
@@ -258,6 +259,6 @@
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </section>
   </main>
-  <script>(function(){var b=document.getElementById('bk-pp');if(!b)return;var h=document.documentElement,t=b.querySelector('.bk-pp-t');b.addEventListener('click',function(){var p=h.classList.toggle('bk-paused');b.setAttribute('aria-label',p?'Play motion':'Pause motion');t.textContent=p?'Play':'Pause'})})();</script>
+  <script>(function(){var b=document.getElementById('bk-pp');if(!b)return;var h=document.documentElement;b.addEventListener('click',function(){var p=h.classList.toggle('bk-paused');b.setAttribute('aria-label',p?'Play background video':'Pause background video')})})();</script>
 </body>
 </html>
