@@ -1,7 +1,7 @@
 /* Booked, Picked, Found demo. Motion always on (no reduced motion branch); one Pause control. */
 (function(){
 var D=document,H=D.documentElement,W=window;
-if(!W.gsap||!W.Lenis){return;} /* no libs: the page stays in plain readable flow */
+if(!W.gsap){return;} /* no GSAP: the page stays in plain readable flow. Lenis is optional: if it is missing or throws, motion and Pause run on native scroll (old Chrome and Safari). */
 H.classList.add('js');
 var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
@@ -81,7 +81,6 @@ T().from('.bp .h2',{y:40,opacity:0,duration:.14},0)
 var cns=$$('.bs .cn');
 T().from('.bs .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bs .sub',{y:20,opacity:0,duration:.1},.08)
-   .from('.bs .sl p',{y:14,opacity:0,duration:.08,stagger:.04},.1)
    .from('.bs .sc',{y:50,opacity:0,duration:.14,stagger:.07},.2);
 cns.forEach(function(c,i){var to=+c.getAttribute('data-to'),o={v:0};tls[tls.length-1].to(o,{v:to,duration:.26,ease:'power1.out',onUpdate:function(){c.textContent=Math.round(o.v);}},.24+i*.07);});
 tls[tls.length-1].from('.bs .sc-s',{opacity:0,duration:.08,stagger:.05},.5).to({},{duration:.22});
@@ -167,7 +166,7 @@ T().from('.bw .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
    .from('.bw .lad .on',{'--bar':0,duration:.18},.52).to({},{duration:.25});
 /* quality is efficiency: the line, then the three ways, then the close */
 T().from('.bq .h2',{y:40,opacity:0,duration:.12},0).from('.bq .sub',{y:24,opacity:0,duration:.12},.1)
-   .from('.bq .q3l',{opacity:0,y:14,duration:.1},.24).from('.bq .q3 li',{x:-30,opacity:0,duration:.1,stagger:.08},.32)
+   .from('.bq .q3l',{opacity:0,y:14,duration:.1},.24)
    .from('.bq .q3c',{opacity:0,y:16,duration:.12},.6).from('.bq .q3a',{opacity:0,duration:.1},.68).to({},{duration:.2});
 /* stepper: the active piece opens, its sample visual plays; scroll moves it on */
 function stepper(sel){var r=$(sel),it=$$('.sp-i',r),sc=$$('.sp-s',r),o={v:0},c=-1;
@@ -211,9 +210,9 @@ var dirt=(function(){var gd=$('.bk2 .gd'),cs=$$('.bk2 .gd i'),cv=D.createElement
   return {o:o,draw:draw};})();
 T().from('.bk2 .h2',{y:40,opacity:0,duration:.12},0).from('.bk2 .sub',{y:24,opacity:0,duration:.12},.08)
    .from('.bk2 .gd i',{scale:0,opacity:0,duration:.1,stagger:{each:.012,from:'random'}},.08)
-   .from('.bk2 .vl li',{y:16,opacity:0,duration:.1,stagger:.1},.24)
    .fromTo(dirt.o,{p:0},{p:1,duration:.5,ease:'none',onUpdate:dirt.draw},.36)
-   .from('.bk2 .q3c',{opacity:0,y:16,duration:.12},.8).to({},{duration:.14});
+   
+   .to({},{duration:.2}); /* pads the end to the length the removed q3c line gave it */
 /* get found: the same stepper as get picked */
 var spf=stepper('.bsf');
 T().from('.bsf .h2',{y:40,opacity:0,duration:.06},0).from('.bsf .sub',{y:20,opacity:0,duration:.06},.03)
@@ -268,8 +267,14 @@ function settle(){if(paused)return;var y=W.scrollY||0,n=stages.length,k=0,bd=1e9
 function reflow(y){if(settled){settled=false;killSettle();}render(y);lastY=W.scrollY||0;clearTimeout(idleT);idleT=setTimeout(settle,IDLE_MS);}
 function onScrollIdle(){var y=W.scrollY||0;if(y===lastY)return;clearTimeout(idleT);lastY=y;if(settled){settled=false;killSettle();render(y);}idleT=setTimeout(settle,IDLE_MS);}
 W.addEventListener('scroll',onScrollIdle,{passive:true});
-function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
-  lenis.on('scroll',function(e){if(settled&&Math.abs(e.scroll-(W.scrollY||0))<.5&&Math.abs(e.scroll-lastY)<.5){hdr(e.direction,e.scroll);return;}if(settled){settled=false;killSettle();}render(e.scroll);hdr(e.direction,e.scroll);});}
+var natOn=false;
+/* no Lenis (old browser, failed load or a throw): the same scenes run off native scroll */
+function nativeScroll(){if(natOn)return;natOn=true;W.addEventListener('scroll',function(){if(paused||lenis)return;var y=W.scrollY||0;if(settled){settled=false;killSettle();}render(y);hdr(0,y);},{passive:true});}
+function startLenis(){lenis=null;
+  if(W.Lenis){try{lenis=new W.Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
+    lenis.on('scroll',function(e){if(settled&&Math.abs(e.scroll-(W.scrollY||0))<.5&&Math.abs(e.scroll-lastY)<.5){hdr(e.direction,e.scroll);return;}if(settled){settled=false;killSettle();}render(e.scroll);hdr(e.direction,e.scroll);});}
+  catch(err){try{lenis&&lenis.destroy();}catch(e2){}lenis=null;}}
+  if(!lenis)nativeScroll();}
 var hd=$('#hdr');function hdr(){hd.classList.remove('up');}
 /* r34a16: publish the header's real rendered height so stages clear it (the button can change height with fonts and width) */
 (function(){function setH(){H.style.setProperty('--hdrH',Math.ceil(hd.getBoundingClientRect().height)+'px');}setH();addEventListener('resize',setH,{passive:true});addEventListener('load',setH);document.fonts&&document.fonts.ready.then(setH);if('ResizeObserver' in window)new ResizeObserver(setH).observe(hd);})();
@@ -282,14 +287,14 @@ function fit(){ss.forEach(function(st){st.style.removeProperty('--fz');});if(!mq
 window.__fit=fit;var tm;function q(){clearTimeout(tm);tm=setTimeout(fit,60);}
 fit();addEventListener('resize',q,{passive:true});addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);if('ResizeObserver' in window)new ResizeObserver(q).observe(hd);
 var pb=document.getElementById('pause');pb&&pb.addEventListener('click',function(){setTimeout(fit,30)});})();/* r34a11: header and its booking button float, always visible */
-g.ticker.add(function(t){if(lenis)lenis.raf(t*1000);});g.ticker.lagSmoothing(0);
+g.ticker.add(function(t){if(lenis){try{lenis.raf(t*1000);}catch(err){try{lenis.destroy();}catch(e2){}lenis=null;nativeScroll();}}});g.ticker.lagSmoothing(0);
 layout();startLenis();render(W.scrollY||0);lastW=W.innerWidth;
 addEventListener('load',function(){if(paused)return;layout();reflow(lenis?lenis.scroll:W.scrollY);});document.fonts&&document.fonts.ready.then(function(){if(paused)return;layout();reflow(lenis?lenis.scroll:W.scrollY);});
 W.addEventListener('resize',function(){var w=W.innerWidth;if(w===lastW&&Math.abs(H.clientHeight-vh)<120)return;lastW=w;if(paused)return;layout();sizeCta();render(lenis?lenis.scroll:W.scrollY);});
 
 /* in page jumps (skip link) */
 function goBeat(i){if(paused){beats[i].scrollIntoView();return;}var y=i===0?0:starts[i]+.55*(ends[i]-starts[i]);if(i===beats.length-1)y=total;
-  lenis.scrollTo(y,{duration:1.6,easing:function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}});}
+  if(lenis)lenis.scrollTo(y,{duration:1.6,easing:function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}});else W.scrollTo(0,y);}
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var el=D.getElementById(a.getAttribute('href').slice(1));var i=beats.indexOf(el&&el.closest('.beat'));if(i<0)return;e.preventDefault();goBeat(i);setTimeout(function(){btn.focus({preventScroll:true});},1700);});});
 
 /* ---------- Pause animations (WCAG 2.2.2): shows everything as plain screens ---------- */
@@ -304,7 +309,7 @@ pb.addEventListener('click',function(){
   }else{var at2=0,y=W.scrollY;beats.forEach(function(b,i){if(b.offsetTop<=y+H.clientHeight/2)at2=i;});
     paused=false;H.classList.remove('static');pb.setAttribute('aria-pressed','false');pb.textContent='Pause Animations';
     stages.forEach(function(s){s._v=undefined;});g.globalTimeline.resume();layout();startLenis();var ty=at2===0?0:starts[at2]+.55*(ends[at2]-starts[at2]);
-    W.scrollTo(0,ty);lenis.scrollTo(ty,{immediate:true});render(ty);}
+    W.scrollTo(0,ty);if(lenis)lenis.scrollTo(ty,{immediate:true});render(ty);}
 });
 W.__dd={render:render,starts:function(){return starts;},ends:function(){return ends;},total:function(){return total;}};
 })();

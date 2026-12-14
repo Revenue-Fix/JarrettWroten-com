@@ -598,3 +598,13 @@ html.static .gd i{visibility:hidden}
   .stage > .cta-wrap{zoom:1}
 }
 .op-tag.is-shop{max-width:none;overflow:visible}
+
+/* r6: header scrim when motion is off (Pause pressed, or no scripts); 44px tap areas for the inline source and mail links on phones, text and line rhythm unchanged */
+html.static .hdr,html:not(.js) .hdr{background:rgba(11,11,12,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:760px){
+  .sc-s a,.src a,.cta-note a{position:relative}
+  .sc-s a{padding:20px 6px 12px;margin:-20px -6px -12px}
+  .src a{padding:13px 0;margin:-13px 0}
+  .b5 .src a,.bv .src a{padding:21px 0 8px;margin:0}
+  .cta-note a{padding:14px 0}
+}
