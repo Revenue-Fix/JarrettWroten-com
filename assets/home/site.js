@@ -1,6 +1,7 @@
 (()=>{
-const W=[
-["prorok","Dylan Prorok","Japanese Tattoo Artist"],["wrapstar","Wrapstar","Wraps, Ceramic Coating And Tint"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Wedding And Event Venue"],["generations","Generations Kitchen","Hawaiian Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Hawaiian Caf\u00e9"],["rana","Rana Levy","Fine Jewelry And Lapidary"],["truheart","Tru Heart Consulting","Sales Team Consulting"]];
+/* Dec 13, 2026 (Jarrett spec item 5): the 7 non-clinic spec sites moved to /portfolio/. This carousel now holds only the featured med spa.
+   Aurelia plug-in: add ["aurelia","Aurelia Aesthetics","Med Spa"] here once aurelia-aesthetics-spec.html and its w-aurelia film are in, then unhide section.work in index.html. */
+const W=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 let paused=false;
 const touchFirst=matchMedia('(pointer:coarse)').matches;// touch phones scroll natively: Lenis's non-passive touch listeners made swipes stall (Oct 30 emulator walk)
@@ -58,7 +59,7 @@ setInterval(()=>{if(document.hidden||!root.classList.contains('ready'))return;[h
  v.__ok=0;v.__st=(v.__st||0)+1;if(v.paused||v.ended)ply(v);
  const buffering=!v.error&&v.readyState<3&&v.networkState===2;if(v.__st>=(buffering?12:4))fbShow(v)})},500);
 setInterval(()=>{if(paused||document.hidden)return;cards.forEach((c,j)=>{const v=c.querySelector('video');if(!v||!window.__wn||!live(c,j))return;if(v.paused||v.ended)ply(v);else if(v.readyState<2&&v.networkState===3)v.load()})},1000);
-function setCur(i){if(i===cur)return;cur=i;cards.forEach((c,j)=>{c.classList.toggle('on',j===i);const v=c.querySelector('video');if(!v||!window.__wn)return;if(live(c,j)){v.preload='auto';ply(v)}else v.pause()});wCount.textContent=String(i+1).padStart(2,'0');const wn=$('#wName');wn.querySelectorAll('.nm:not(.gone)').forEach(o=>{o.classList.remove('cur');o.classList.add('gone');setTimeout(()=>o.remove(),1000)});const sp=document.createElement('span');sp.className='nm';sp.innerHTML=W[i][1].replace(/(\S+)$/,'<em class="gs">$1</em>');wn.append(sp);sp.style.fontSize='';const aw=wn.clientWidth;if(sp.scrollWidth>aw){sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*aw/sp.scrollWidth*0.98)+'px'}requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('cur')))}
+function setCur(i){if(!W.length)return;/* Dec 13: carousel empty until the featured med spa plugs in */if(i===cur)return;cur=i;cards.forEach((c,j)=>{c.classList.toggle('on',j===i);const v=c.querySelector('video');if(!v||!window.__wn)return;if(live(c,j)){v.preload='auto';ply(v)}else v.pause()});wCount.textContent=String(i+1).padStart(2,'0');const wn=$('#wName');wn.querySelectorAll('.nm:not(.gone)').forEach(o=>{o.classList.remove('cur');o.classList.add('gone');setTimeout(()=>o.remove(),1000)});const sp=document.createElement('span');sp.className='nm';sp.innerHTML=W[i][1].replace(/(\S+)$/,'<em class="gs">$1</em>');wn.append(sp);sp.style.fontSize='';const aw=wn.clientWidth;if(sp.scrollWidth>aw){sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*aw/sp.scrollWidth*0.98)+'px'}requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('cur')))}
 {const cio=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;c.__vis=e.isIntersecting;const v=c.querySelector('video');if(v&&c.__vis&&window.__wn&&!paused){v.preload='auto';ply(v)}}));cards.forEach(c=>cio.observe(c))}
 // reveals
 const obs=$$('.fade,.mask,.me-p');
@@ -82,7 +83,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)p
 // counter: Dylan's real figure (within 30 days)
 const num=$('#dpNum');let counted=false;
 function count(){if(counted||!num)return;counted=true;const to=30,s=performance.now(),D=1600;(function f(t){const p=Math.min(1,(t-s)/D),e=1-Math.pow(1-p,4);num.textContent=Math.round(to*e);if(p<1&&!paused)requestAnimationFrame(f);else num.textContent='30'})(s)}
-if(num){num.textContent='0';new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();count()}},{rootMargin:'0px 0px -15% 0px'}).observe(num);setTimeout(()=>{if(!counted&&num.getBoundingClientRect().top<innerHeight)count()},4000)}
+if(num){/* static HTML and the pre-scroll DOM both read 30 (Dec 13, 2026); the count starts from 0 only when it plays */new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();count()}},{rootMargin:'0px 0px -15% 0px'}).observe(num);setTimeout(()=>{if(!counted&&num.getBoundingClientRect().top<innerHeight)count()},4000)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pp')&&paused&&num){counted=true;num.textContent='30'}});
 
 // stacked cards + end film + header
@@ -142,8 +143,8 @@ addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.classList.remove('dr
 tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
 })();
 (()=>{const $=s=>document.querySelector(s);
-const W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
-const ml=$('#menuL');W.forEach((w,i)=>{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';li.innerHTML=`<a href="${w[0]==='prorok'?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`}" target="_blank" rel="noopener">${w[1]}<span>${w[2]}</span></a>`;ml.append(li)});
+const W=[["prorok","Dylan Prorok","Tattoo Artist"]];/* Dec 13, 2026: non-clinic spec sites live on /portfolio/ */
+const ml=$('#menuL');W.forEach((w,i)=>{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';li.innerHTML=`<a href="${w[0]==='prorok'?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`}" target="_blank" rel="noopener">${w[1]}<span>${w[2]}</span></a>`;ml.append(li)});{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+W.length*0.03)+'s';li.innerHTML='<a href="/portfolio/">Portfolio<span>All Sites</span></a>';ml.append(li)}
 const menu=$('#menu'),mb=$('#mbtn'),mc=$('#mclose');let last=null;
 function open(){last=document.activeElement;menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('open'));mb.setAttribute('aria-expanded','true');window.__lenis&&window.__lenis.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>mc.focus(),50)}
 function close(){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');window.__lenis&&window.__lenis.start();document.documentElement.style.overflow='';setTimeout(()=>{menu.hidden=true},800);(last||mb).focus()}
