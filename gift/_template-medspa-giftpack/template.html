@@ -244,6 +244,7 @@ html.static .fx-c,html:not(.js) .fx-c{opacity:1!important;transform:none!importa
 /* B2-2 (Blind Review r2): on phones 560 wide and narrower the header booking button moves 7px down, so the name link's tap area reaches 44px */
 @media (max-width:560px){header.hdr .hdr-cta{margin-top:7px}}
 </style>
+<style id="pwc-mark-tap">/* Phone check Dec 14 2026: the header Jarrett Wroten home link measured 105x28 on phones (stacked header, link at 6px from the top, button 38px). Padding grows the box to 44px tall, 6px up to the screen top and 10px down, and the negative margin cancels it so nothing moves (same method as e05f4ef). The box overlaps the top 6px of the full-width button below it, so the link sits above it (z-index) and wins those 6px */@media (max-width:560px){.hdr .mark{padding-top:6px;padding-bottom:10px;margin-top:-6px;margin-bottom:-10px;position:relative;z-index:1}}</style>
 </head>
 <body>
 <a class="skip" href="#b-ask">Skip To Booking</a>
