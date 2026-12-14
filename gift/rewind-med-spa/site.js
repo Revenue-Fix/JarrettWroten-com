@@ -265,7 +265,8 @@ function settle(){if(paused)return;var y=W.scrollY||0,n=stages.length,k=0,bd=1e9
       if(j!==0){var p=sceneP(j,y);var tg=Math.max(p,SETTLE_FLOOR[j]);if(tls[j].progress()<tg-.01)settleTw.push(g.to(tls[j],{progress:tg,duration:.32,ease:'power2.out'}));}
       fx.forEach(function(f){if(f.i===j&&!f.on){f.on=true;f.t.restart();}});
     }else if(st._v!==0){settleTw.push(g.to(st,{opacity:0,duration:.22,ease:'power2.out',overwrite:true,onComplete:(function(s){return function(){if(settled){s.style.visibility='hidden';s._v=0;}};})(st)}));}}}
-function onScrollIdle(){clearTimeout(idleT);var y=W.scrollY||0;if(y===lastY)return;lastY=y;if(settled){settled=false;killSettle();render(y);}idleT=setTimeout(settle,IDLE_MS);}
+function reflow(y){if(settled){settled=false;killSettle();}render(y);lastY=W.scrollY||0;clearTimeout(idleT);idleT=setTimeout(settle,IDLE_MS);}
+function onScrollIdle(){var y=W.scrollY||0;if(y===lastY)return;clearTimeout(idleT);lastY=y;if(settled){settled=false;killSettle();render(y);}idleT=setTimeout(settle,IDLE_MS);}
 W.addEventListener('scroll',onScrollIdle,{passive:true});
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
   lenis.on('scroll',function(e){if(settled&&Math.abs(e.scroll-(W.scrollY||0))<.5&&Math.abs(e.scroll-lastY)<.5){hdr(e.direction,e.scroll);return;}if(settled){settled=false;killSettle();}render(e.scroll);hdr(e.direction,e.scroll);});}
@@ -283,7 +284,7 @@ fit();addEventListener('resize',q,{passive:true});addEventListener('load',fit);d
 var pb=document.getElementById('pause');pb&&pb.addEventListener('click',function(){setTimeout(fit,30)});})();/* r34a11: header and its booking button float, always visible */
 g.ticker.add(function(t){if(lenis)lenis.raf(t*1000);});g.ticker.lagSmoothing(0);
 layout();startLenis();render(W.scrollY||0);lastW=W.innerWidth;
-addEventListener('load',function(){if(paused)return;layout();render(lenis?lenis.scroll:W.scrollY);});document.fonts&&document.fonts.ready.then(function(){if(paused)return;layout();render(lenis?lenis.scroll:W.scrollY);});
+addEventListener('load',function(){if(paused)return;layout();reflow(lenis?lenis.scroll:W.scrollY);});document.fonts&&document.fonts.ready.then(function(){if(paused)return;layout();reflow(lenis?lenis.scroll:W.scrollY);});
 W.addEventListener('resize',function(){var w=W.innerWidth;if(w===lastW&&Math.abs(H.clientHeight-vh)<120)return;lastW=w;if(paused)return;layout();sizeCta();render(lenis?lenis.scroll:W.scrollY);});
 
 /* in page jumps (skip link) */
