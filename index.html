@@ -439,6 +439,10 @@ requestAnimationFrame(f);setTimeout(function(){if(!r.classList.contains("rv-sdon
     </div>
   </div>
 </section>
+<script id="eb-clear">/* Phone check Dec 13 2026: on the portrait film the call buttons (film px x 427-739, y 1038-1138, measured on every frame 0.9s to 2.0s, padded 8px) sit where the eyebrow line lands on phone-height screens. The line keeps its place in the flow, so nothing else moves, and slides up with position:relative only when its box would touch the button area: its bottom edge then stops 10px above the buttons. Same rule for the wide film (x 1430-1681, y 786-868 of 1920x1080). */
+(function(){var hero=document.querySelector(".hero"),hc=document.querySelector(".hero-c"),eb=document.querySelector(".hero-eb");if(!hero||!hc||!eb)return;var PH={w:1080,h:2340,x0:427,y0:1038,x1:739,y1:1138},WD={w:1920,h:1080,x0:1430,y0:786,x1:1681,y1:868},G=10,mq=matchMedia("(max-width: 700px) and (orientation: portrait)");
+function fit(){eb.style.top="0px";var F=mq.matches?PH:WD,W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/F.w,H/F.h),ox=(W-F.w*s)/2,oy=(H-F.h*s)/2,bl=ox+F.x0*s,br=ox+F.x1*s,bt=oy+F.y0*s,bb=oy+F.y1*s,l=hc.offsetLeft+eb.offsetLeft,r=l+eb.offsetWidth,t=hc.offsetTop+eb.offsetTop,b=t+eb.offsetHeight;if(r>bl&&l<br&&b>bt-G&&t<bb+G){var up=b-(bt-G);if(up>0)eb.style.top=(-up)+"px"}}
+eb.style.position="relative";fit();addEventListener("resize",fit);addEventListener("orientationchange",fit);addEventListener("load",fit);try{new ResizeObserver(fit).observe(hc)}catch(e){}if(mq.addEventListener)mq.addEventListener("change",fit)})();</script>
 
 </div>
 
