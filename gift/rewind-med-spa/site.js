@@ -251,8 +251,24 @@ function render(y){if(paused)return;var n=stages.length;
     tls[i].progress(clamp((y-starts[i])/(FAST(i)?Math.max(.05*vh,(ends[i]-starts[i])-h2-.1*vh):(ends[i]-starts[i])*.86)));
     if(o>.5){cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
 }
+/* r3 B2-1 (Blind Review r2): a scroll that stops between scenes, or early in a scene while its content is still building in, used to rest on a near black screen.
+   When scrolling rests, the scene nearest that resting point comes fully in and its build finishes, within about 400ms. Any scroll hands control straight back to render(). */
+var SETTLE_FLOOR=beats.map(function(){return .8;}),IDLE_MS=60,settled=false,idleT=0,settleTw=[],lastY=-1;
+function killSettle(){settleTw.forEach(function(t){t.kill();});settleTw=[];}
+function sceneP(i,y){var h2=(FAST(i)?.3*vh:W_)/2;return clamp((y-starts[i])/(FAST(i)?Math.max(.05*vh,(ends[i]-starts[i])-h2-.1*vh):(ends[i]-starts[i])*.86));}
+function settle(){if(paused)return;var y=W.scrollY||0,n=stages.length,k=0,bd=1e9;
+  for(var i=0;i<n;i++){var m=(starts[i]+ends[i])/2,d=Math.abs(y-m);if(d<bd){bd=d;k=i;}}
+  for(var q=0;q<n;q++)if(beats[q].id==="g-rules"&&GRo>0&&y>=starts[q]&&y<=ends[q]&&(+stages[q].style.opacity||0)>=.5)return; /* the accordion scene rides its open rules on scroll; leave it where the reader stopped */
+  killSettle();settled=true;
+  for(var j=0;j<n;j++){var st=stages[j];
+    if(j===k){st.style.visibility='visible';st._v=1;settleTw.push(g.to(st,{opacity:1,scale:1,duration:.3,ease:'power2.out',overwrite:true}));
+      if(j!==0){var p=sceneP(j,y);var tg=Math.max(p,SETTLE_FLOOR[j]);if(tls[j].progress()<tg-.01)settleTw.push(g.to(tls[j],{progress:tg,duration:.32,ease:'power2.out'}));}
+      fx.forEach(function(f){if(f.i===j&&!f.on){f.on=true;f.t.restart();}});
+    }else if(st._v!==0){settleTw.push(g.to(st,{opacity:0,duration:.22,ease:'power2.out',overwrite:true,onComplete:(function(s){return function(){if(settled){s.style.visibility='hidden';s._v=0;}};})(st)}));}}}
+function onScrollIdle(){clearTimeout(idleT);var y=W.scrollY||0;if(y===lastY)return;lastY=y;if(settled){settled=false;killSettle();render(y);}idleT=setTimeout(settle,IDLE_MS);}
+W.addEventListener('scroll',onScrollIdle,{passive:true});
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
-  lenis.on('scroll',function(e){render(e.scroll);hdr(e.direction,e.scroll);});}
+  lenis.on('scroll',function(e){if(settled&&Math.abs(e.scroll-(W.scrollY||0))<.5&&Math.abs(e.scroll-lastY)<.5){hdr(e.direction,e.scroll);return;}if(settled){settled=false;killSettle();}render(e.scroll);hdr(e.direction,e.scroll);});}
 var hd=$('#hdr');function hdr(){hd.classList.remove('up');}
 /* r34a16: publish the header's real rendered height so stages clear it (the button can change height with fonts and width) */
 (function(){function setH(){H.style.setProperty('--hdrH',Math.ceil(hd.getBoundingClientRect().height)+'px');}setH();addEventListener('resize',setH,{passive:true});addEventListener('load',setH);document.fonts&&document.fonts.ready.then(setH);if('ResizeObserver' in window)new ResizeObserver(setH).observe(hd);})();
