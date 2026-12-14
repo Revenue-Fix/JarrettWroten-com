@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://jarrettwroten.com/gift/rewind-med-spa/og.jpg?v=b1">
 <link rel="preload" href="fonts/gs-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gs-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=r36">
+<link rel="stylesheet" href="site.css?v=r37">
 <script>(function(w,d){var ID="G-T4DYFPXT70",done=0,prod=/(^|\.)jarrettwroten\.com$/.test(location.hostname),ev=["scroll","pointerdown","keydown"],o={passive:true,capture:true};w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};function go(){if(done||!prod)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go,o)});var s=d.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;d.head.appendChild(s);gtag("js",new Date());gtag("config",ID)}ev.forEach(function(e){w.addEventListener(e,go,o)});function idle(){w.requestIdleCallback?w.requestIdleCallback(go,{timeout:2500}):setTimeout(go,2500)}d.readyState==="complete"?setTimeout(idle,4000):w.addEventListener("load",function(){setTimeout(idle,4000)},{once:true})})(window,document);</script>
 <script type="text/javascript">(function(w,d){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};var done=0,prod=/(^|\.)jarrettwroten\.com$/.test(location.hostname),ev=["scroll","pointerdown","keydown"],o={passive:true,capture:true};function go(){if(done||!prod)return;done=1;ev.forEach(function(e){w.removeEventListener(e,go,o)});var t=d.createElement("script");t.async=1;t.src="https://www.clarity.ms/tag/yvve5xueah";var y=d.getElementsByTagName("script")[0];y.parentNode.insertBefore(t,y)}ev.forEach(function(e){w.addEventListener(e,go,o)});function idle(){w.requestIdleCallback?w.requestIdleCallback(go,{timeout:2500}):setTimeout(go,2500)}d.readyState==="complete"?setTimeout(idle,4000):w.addEventListener("load",function(){setTimeout(idle,4000)},{once:true})})(window,document);clarity("set","site","gift-pack");clarity("set","shop","rewind-med-spa");</script>
 <style id="pl-r34a22">/* r34a22: principle lead lines under the Speed, Quality, Volume headings (Jarrett, Nov 18 6:33 PM) */.sub.pl{color:var(--fg);font-weight:500;max-width:36ch}.sub.pl+.sub{margin-top:14px}@media (max-width:760px){.sub.pl+.sub{margin-top:8px}}.gown{font-size:15px;margin-top:14px}
@@ -132,6 +132,8 @@ html.static .gr-run,html:not(.js) .gr-run{transform:none!important}
 @media (max-width:560px){
  header.hdr{padding-top:0}
  header.hdr .mark{position:relative;padding:8px 0;margin:0 0 -4px}
+ header.hdr .mark{z-index:1}
+ header.hdr .mark::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-2px}
  header.hdr .hdr-cta{margin-top:1px}
 }
 </style>
