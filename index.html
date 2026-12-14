@@ -344,6 +344,11 @@ html.paused .sd-call.au-on .sd-wave i{animation-play-state:paused}
 @media (max-width:860px){.w2-row{grid-template-columns:1fr}}
 </style>
 <script>/* ms1213: framework stages rise in order once in view, with a fail-safe */(function(){function go(id){var e=document.getElementById(id);if(!e)return;function on(){e.classList.add('go')}if(!('IntersectionObserver' in window)){on();return}var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){on();o.disconnect()}},{threshold:.15});o.observe(e);setInterval(function(){if(e.getBoundingClientRect().top<innerHeight)on()},900)}addEventListener('DOMContentLoaded',function(){go('fwL');go('fwAnchor')})})();</script>
+<style id="bar-gap-fallback">/* Dec 14 2026: Chrome 83 and older ignore flexbox gap (Chrome 84+) and the inset shorthand (Chrome 87+). Without inset the fixed header shrinks to its content, so the name touches the Demo pill; without gap the Demo, Pause and Menu pills touch. top/left/right:0 give the same header box as inset:0 0 auto 0, and margins between the header buttons give the same spacing as the gap, with gap set to 0 so modern browsers are not spaced twice. */
+.bar{top:0;left:0;right:0}
+.bar .bar-r{gap:0}
+.bar .bar-r>*+*{margin-left:10px}
+@media (max-width:440px){.bar .bar-r>*+*{margin-left:6px}}</style>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
