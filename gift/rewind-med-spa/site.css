@@ -616,3 +616,44 @@ html.static .hdr,html:not(.js) .hdr{background:rgba(11,11,12,.94);-webkit-backdr
 html.nofg .msd-i,html.nofg .bk-d{margin-right:10px}
 html.nofg .nt-b>*+*{margin-left:10px}
 html.nofg .nt-i>*+*{margin-left:12px}
+
+/* r9c: remaining flex gap fallbacks for Chrome before 84, only under html.nofg (set by the inline test in index.html only when flex gap is missing, so modern browsers are untouched). Grid gap is supported there, so only flex containers get fallbacks. */
+html.nofg .ph-in>*+*{margin-top:12px}
+html.nofg .cue-l{margin-bottom:12px}
+html.nofg .nt>*+*{margin-top:10px}
+html.nofg .nt>.nt-x{margin-top:16px}
+html.nofg .pd{margin-right:16px}
+html.nofg .op-lg i{margin-right:8px}
+html.nofg .of>*+*{margin-top:18px}
+html.nofg .of>.of-a{margin-top:0}
+html.nofg .of-b>*+*{margin-top:8px}
+html.nofg .lk-t>*+*{margin-top:5px}
+html.nofg .lad>*+*{margin-left:18px}
+html.nofg .prc-k>em.gs+em.gs{margin-left:calc(.4em - .3em)}
+html.nofg .gcol>*+*{margin-top:clamp(14px,2vh,22px)}
+html.nofg .gr-list>*+*{margin-top:12px}
+html.nofg .gr-add>*+*{margin-top:8px}
+html.nofg .ftr>*{margin-top:4px;margin-bottom:4px;margin-right:14px;margin-left:14px}
+html.nofg .ftr{margin-left:-14px;margin-right:-14px;padding-top:14px;margin-bottom:-4px}
+html.nofg .ftr>.fine{margin-left:auto}
+@media (max-width:760px){
+html.nofg .ph-in>*+*{margin-top:8px}
+html.nofg .nt>*+*{margin-top:6px}
+html.nofg .nt>.nt-x{margin-top:8px}
+html.nofg .pd{margin-right:10px}
+html.nofg .of>*+*{margin-top:0;margin-left:14px}
+html.nofg .of-b>*+*{margin-top:4px}
+html.nofg .b1 .stage>*+*{margin-top:28px}
+html.nofg .gpk.g3c>*+*,html.nofg .gpk.one>*+*{margin-left:10px}
+html.nofg .gpk.one>.gcol>*+*{margin-top:10px;margin-left:0}
+html.nofg .hdr>*+*{margin-left:10px}
+html.nofg .ftr>*{margin-top:2px;margin-bottom:2px;margin-right:9px;margin-left:9px}
+html.nofg .ftr{margin-left:-9px;margin-right:-9px;padding-top:16px;margin-bottom:-2px}
+html.nofg .ftr>.fine{margin-left:9px}
+}
+@media (max-width:700px){
+html.nofg .lad>*+*{margin-left:12px}
+}
+@media (max-width:560px){
+html.nofg header.hdr>*+*{margin-left:0;margin-top:5px}
+}
