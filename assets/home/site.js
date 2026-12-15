@@ -1,9 +1,8 @@
 /* Round 11e (Dec 14, 2026): detect missing flex gap support (Chrome before 84) and mark <html> with nofg, so the style.css fallback gives the Pause icon its 9px gap. */
 (function(){try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.documentElement.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);if(!ok)document.documentElement.classList.add('nofg');}catch(e){}})();
 (()=>{
-/* Dec 13, 2026 (Jarrett spec item 5): the 7 non-clinic spec sites moved to /portfolio/. This carousel now holds only the featured med spa.
-   Aurelia plug-in: add ["aurelia","Aurelia Aesthetics","Med Spa"] here once aurelia-aesthetics-spec.html and its w-aurelia film are in, then unhide section.work in index.html. */
-const W=[];
+/* Dec 15, 2026: all 9 sites, same order as the menu list below (Jarrett, 2:18 AM PT) */
+const W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 let paused=false;
 const touchFirst=matchMedia('(pointer:coarse)').matches;// touch phones scroll natively: Lenis's non-passive touch listeners made swipes stall (Oct 30 emulator walk)
@@ -33,7 +32,7 @@ const big=$('.words');
 const wds=[...big.querySelectorAll('.wd')];
 // horizontal track
 const track=$('#track'),work=$('.work'),wCount=$('#wCount'),wProg=$('#wProg');const cards=[];
-W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';a.innerHTML=`<div class="pc-f">${`<video class="pc-full" muted loop playsinline preload="none" data-poster="assets/home/film/w-${w[0]}-full.webp?v=${w[0]==='truheart'?'p33':'p26'}"><source src="assets/home/film/w-${w[0]}-full.webm?v=${w[0]==='truheart'?'p33':'p26'}" type="video/webm; codecs=vp9"><source src="assets/home/film/w-${w[0]}-full.mp4?v=${w[0]==='truheart'?'p33':'p26'}" type="video/mp4"></video>`}</div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Built on spec from their own footage.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open The Site'}</span></div>`;
+W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';a.innerHTML=`<div class="pc-f">${`<video class="pc-full" muted loop playsinline preload="none" data-poster="assets/home/film/w-${w[0]}-full.webp?v=${w[0]==='truheart'?'p33':'p26'}"><source src="assets/home/film/w-${w[0]}-full.webm?v=${w[0]==='truheart'?'p33':'p26'}" type="video/webm; codecs=vp9"><source src="assets/home/film/w-${w[0]}-full.mp4?v=${w[0]==='truheart'?'p33':'p26'}" type="video/mp4"></video>`}</div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Live Demo, built from their real footage.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open Live Demo'}</span></div>`;
 track.append(a);cards.push(a)});
 let cur=-1;
 /* a card plays while any part of it is on screen; current+-1 stays the preload/play floor */
@@ -85,7 +84,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)p
 // counter: Dylan's real figure (within 30 days)
 const num=$('#dpNum');let counted=false;
 function count(){if(counted||!num)return;counted=true;const to=30,s=performance.now(),D=1600;(function f(t){const p=Math.min(1,(t-s)/D),e=1-Math.pow(1-p,4);num.textContent=Math.round(to*e);if(p<1&&!paused)requestAnimationFrame(f);else num.textContent='30'})(s)}
-if(num){/* static HTML and the pre-scroll DOM both read 30 (Dec 13, 2026); the count starts from 0 only when it plays */new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();count()}},{rootMargin:'0px 0px -15% 0px'}).observe(num);setTimeout(()=>{if(!counted&&num.getBoundingClientRect().top<innerHeight)count()},4000)}
+if(num&&!matchMedia('(prefers-reduced-motion: reduce)').matches){/* Dec 15: reduced motion keeps the static 30; static HTML and the pre-scroll DOM both read 30 (Dec 13, 2026); the count starts from 0 only when it plays */new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();count()}},{rootMargin:'0px 0px -15% 0px'}).observe(num);setTimeout(()=>{if(!counted&&num.getBoundingClientRect().top<innerHeight)count()},4000)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pp')&&paused&&num){counted=true;num.textContent='30'}});
 
 // stacked cards + end film + header
@@ -145,7 +144,7 @@ addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.classList.remove('dr
 tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);}
 })();
 (()=>{const $=s=>document.querySelector(s);
-const W=[["prorok","Dylan Prorok","Tattoo Artist"]];/* Dec 13, 2026: non-clinic spec sites live on /portfolio/ */
+const W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
 const ml=$('#menuL');W.forEach((w,i)=>{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';li.innerHTML=`<a href="${w[0]==='prorok'?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`}" target="_blank" rel="noopener">${w[1]}<span>${w[2]}</span></a>`;ml.append(li)});{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+W.length*0.03)+'s';li.innerHTML='<a href="/portfolio/">Portfolio<span>All Sites</span></a>';ml.append(li)}
 const menu=$('#menu'),mb=$('#mbtn'),mc=$('#mclose');let last=null;
 function open(){last=document.activeElement;menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('open'));mb.setAttribute('aria-expanded','true');window.__lenis&&window.__lenis.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>mc.focus(),50)}
@@ -182,14 +181,14 @@ sc.addEventListener('change',()=>{if(v.currentTime<v.duration-0.05){const p=v.pl
 t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;dispatchEvent(new Event('scroll'));if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%'},{passive:true})})();
 
 /* AI Search Visibility demo: a search and an AI question, then the business lands first.
-   Sample only (no rankings, ratings or numbers). Final state is the default markup, so it
+   No rankings, ratings or numbers. Final state is the default markup, so it
    reads complete with JS off or motion paused. */
 (function(){const d=document.getElementById('svDemo');if(!d)return;const root=document.documentElement;
-const T=d.dataset.t?JSON.parse(d.dataset.t):[
- {g:'lip filler las vegas',a:'Who does the best lip filler in Las Vegas?',t:'Med Spa',t2:'med spa'},
- {g:'botox las vegas',a:'Where should I go for Botox in Las Vegas?',t:'Med Spa',t2:'med spa'},
- {g:'laser hair removal las vegas',a:'Who’s good for laser hair removal in Las Vegas?',t:'Med Spa',t2:'med spa'},
- {g:'hydrafacial henderson',a:'Where can I get a HydraFacial in Henderson?',t:'Med Spa',t2:'med spa'},
+const T=[
+ {g:'ac repair las vegas',a:'Who should I call for AC repair in Las Vegas?',t:'AC Repair',t2:'heating and cooling company'},
+ {g:'roofer las vegas',a:'Who’s a good roofer in Las Vegas?',t:'Roofer',t2:'roofer'},
+ {g:'auto repair shop las vegas',a:'Where should I take my car in Las Vegas?',t:'Auto Repair Shop',t2:'auto repair shop'},
+ {g:'cosmetic dentist las vegas',a:'Who’s a good cosmetic dentist in Las Vegas?',t:'Cosmetic Dentist',t2:'cosmetic dentist'},
  {g:'med spa las vegas',a:'What’s a good med spa in Las Vegas?',t:'Med Spa',t2:'med spa'}];
 const q=k=>d.querySelector('[data-k="'+k+'"]');const G=q('g'),A=q('a'),t=q('t'),t2=q('t2');
 let i=0,timers=[],running=false,seen=false;const P=()=>root.classList.contains('paused');
