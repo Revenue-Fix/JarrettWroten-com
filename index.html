@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="assets/home/services.css?v=s7"><style id="step-demos">
 /* r23 (Nov 13 2026): How It Works step visuals I audit checks, II ring and pick up into a captioned call, III monthly report. Same card look as the Text Messages demo. Motion always on; the Pause pill shows every final state. */
 .card-f.sd{background:transparent;container-type:size;overflow:visible}
-.sd-p{position:absolute;inset:0;display:flex;flex-direction:column;background:#151513;border:1px solid rgba(238,232,221,.12);border-radius:10px;padding:clamp(14px,4.4cqh,30px) clamp(16px,3.6cqw,32px);color:#eee8dd;overflow:hidden;font-size:clamp(12.5px,3.9cqh,18px);line-height:1.4}
+.sd-p{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;background:#151513;border:1px solid rgba(238,232,221,.12);border-radius:10px;padding:clamp(14px,4.4cqh,30px) clamp(16px,3.6cqw,32px);color:#eee8dd;overflow:hidden;font-size:clamp(12.5px,3.9cqh,18px);line-height:1.4}
 html.light .sd-p{background:#15151a;border-color:rgba(238,232,221,.16)}
 .sd-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(8px,3.4cqh,18px)}
 .sd-h .sv-src{margin:0}
@@ -69,7 +69,7 @@ html.light .sd-p{background:#15151a;border-color:rgba(238,232,221,.16)}
 .sd-ring{position:absolute;left:0;right:0;top:50%;transform:translateY(-42%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease),transform .7s var(--ease)}
 .sd-ph{position:relative;width:clamp(56px,20cqh,84px);height:clamp(56px,20cqh,84px);border-radius:50%;display:grid;place-items:center;background:rgba(238,232,221,.08);color:#eee8dd;margin-bottom:10px;transition:background .4s var(--ease),color .4s var(--ease)}
 .sd-ph svg{width:42%;height:42%}
-.sd-ph i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(212,174,90,.6);opacity:0}
+.sd-ph i{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:50%;border:1.5px solid rgba(212,174,90,.6);opacity:0}
 .sd-rt{position:relative;font-weight:600;font-size:clamp(17px,5.4cqh,24px);letter-spacing:-.015em;margin:0;height:1.3em;width:100%}
 .sd-rt span{position:absolute;left:0;right:0;transition:opacity .35s var(--ease)}
 .sd-r2{opacity:0;color:var(--gold,#d4ae5a)}
@@ -121,7 +121,7 @@ html.light .sd-p{background:#15151a;border-color:rgba(238,232,221,.16)}
 /* phones and tablets: the visual takes its natural height instead of the 16:9 film frame */
 @media (max-width:860px){
   .card .card-f.sd{aspect-ratio:auto!important;min-height:0!important;height:auto!important;flex:none!important;container-type:inline-size}
-  .sd-p{position:relative;inset:auto;font-size:15px;padding:18px 16px}
+  .sd-p{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;font-size:15px;padding:18px 16px}
   .sd-h{margin-bottom:14px}
   .sd-au-g{grid-template-columns:1fr;gap:12px}
   .sd-cks{gap:8px}.sd-ck{padding:11px 13px}
@@ -182,7 +182,7 @@ html.paused .sd-call.au-on .sd-wave i{animation-play-state:paused}
 .sd-a .sd-ld{align-self:start;opacity:0;transition:opacity .45s var(--ease)}
 .sd-a .sd-ld i{position:relative;overflow:hidden}
 .sd-a .sd-ld i:nth-child(3){width:58%}.sd-a .sd-ld i:nth-child(4){width:38%;background:rgba(238,232,221,.07)}
-.sd-a .sd-ld i:after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(238,232,221,.16),transparent)}.sd-rep.anim .sd-ld i:after{animation:sdShim 1.4s ease-in-out infinite}
+.sd-a .sd-ld i:after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(238,232,221,.16),transparent)}.sd-rep.anim .sd-ld i:after{animation:sdShim 1.4s ease-in-out infinite}
 @keyframes sdShim{to{transform:translateX(100%)}}
 .sd-rep.anim .sd-ld{opacity:1}
 .sd-rep.anim .sd-ac>*,.sd-rep.anim .sd-ac li{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
@@ -298,7 +298,7 @@ html.paused .sd-call.au-on .sd-wave i{animation-play-state:paused}
 @media (max-width:560px){.inq-h{font-size:calc((100vw - 84px)/9.4)!important}.inq-f{grid-template-columns:1fr}.inq{padding:20px 16px}.inq-a .btn{min-width:0;width:100%}}
 </style>
 
-<style id="fe1122">.end-li{display:flex;justify-content:center;margin:6px 0 0}.dq{display:none!important}@media (max-width:480px){.stack .card:first-child .card-t h3{font-size:clamp(22px,6.4vw,28px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}}.pc-h .pc-l{display:block;margin-top:8px;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--gold,#d4ae5a)}.btn .cta-s{display:none}@media (max-width:760px){.btn.dock-btn .cta-l{transition:opacity .32s ease}.btn.dock-btn .cta-s{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;padding:0 18px;text-align:center;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .32s ease}.btn.dock-btn.dock-in .cta-l{opacity:0}.btn.dock-btn.dock-in .cta-s{opacity:1}html.paused .btn.dock-btn .cta-l,html.paused .btn.dock-btn .cta-s{transition:none}}</style>
+<style id="fe1122">.end-li{display:flex;justify-content:center;margin:6px 0 0}.dq{display:none!important}@media (max-width:480px){.stack .card:first-child .card-t h3{font-size:clamp(22px,6.4vw,28px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}}.pc-h .pc-l{display:block;margin-top:8px;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--gold,#d4ae5a)}.btn .cta-s{display:none}@media (max-width:760px){.btn.dock-btn .cta-l{transition:opacity .32s ease}.btn.dock-btn .cta-s{display:flex;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;align-items:center;justify-content:center;padding:0 18px;text-align:center;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .32s ease}.btn.dock-btn.dock-in .cta-l{opacity:0}.btn.dock-btn.dock-in .cta-s{opacity:1}html.paused .btn.dock-btn .cta-l,html.paused .btn.dock-btn .cta-s{transition:none}}</style>
 <style id="r3-taps">/* r3 (Dec 12, 2026): phone tap targets at least 44px. The portfolio link gets a 44px tall hit area; the inquiry inputs fill their 58px field so the input itself is the target. */@media (max-width:860px){.work-spec a{display:inline-block;padding:11px 2px;margin:-11px -2px}.inq .roi-x input{align-self:stretch;height:100%}}</style>
 <style id="work-spec">.work-spec{grid-column:1/-1;margin:14px 0 0;max-width:40em;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--mid,rgba(238,232,221,.72))}.work-spec a{color:var(--bone,#f4f1ea);text-underline-offset:.2em}</style>
 <style id="ms1213">/* Dec 13, 2026: med spa repositioning (Jarrett's spec). Hero eyebrow is his own line (spec item 1). */
@@ -837,12 +837,12 @@ f.addEventListener('submit',function(ev){ev.preventDefault();st.className='inq-s
 <style id="r6-end">/* r6 (Dec 12, 2026): the closing scene is drawn in code from the hero's treatment room (warm wall, round mirror, sconces, shelf, counter, bed), replacing the corridor film (juror6: off brand; footage-selection rule 12) */
 .es{position:relative;background:#120c07}
 .es-room{position:relative;width:100%;aspect-ratio:21/9;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#3a2614 0%,#22160b 46%,#120c07 100%)}
-.es-wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,220,160,.035) 0 2px,transparent 2px 9px),radial-gradient(60% 70% at 50% 30%,rgba(255,196,120,.16),transparent 70%);mix-blend-mode:screen}
+.es-wall{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:repeating-linear-gradient(90deg,rgba(255,220,160,.035) 0 2px,transparent 2px 9px),radial-gradient(60% 70% at 50% 30%,rgba(255,196,120,.16),transparent 70%);mix-blend-mode:screen}
 .es-mirror{position:absolute;left:50%;top:12%;width:min(34%,420px);aspect-ratio:1;transform:translateX(-50%)}
-.es-mirror i{position:absolute;inset:0;border-radius:50%}
-.es-halo{inset:-22%!important;background:radial-gradient(circle,rgba(255,200,120,.42) 30%,rgba(255,170,80,.12) 52%,transparent 70%);animation:esBreath 7s ease-in-out infinite}
+.es-mirror i{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:50%}
+.es-halo{top:-22%!important;right:-22%!important;bottom:-22%!important;left:-22%!important;inset:-22%!important;background:radial-gradient(circle,rgba(255,200,120,.42) 30%,rgba(255,170,80,.12) 52%,transparent 70%);animation:esBreath 7s ease-in-out infinite}
 .es-glass{background:radial-gradient(circle at 42% 38%,#2b1d12 0%,#170f09 58%,#0e0905 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.8)}
-.es-glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,236,200,.07) 44%,transparent 52%);animation:esSheen 9s ease-in-out infinite}
+.es-glass::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,236,200,.07) 44%,transparent 52%);animation:esSheen 9s ease-in-out infinite}
 .es-rim{box-shadow:0 0 0 2px rgba(240,200,130,.55),0 0 26px 4px rgba(255,190,110,.35),inset 0 0 18px rgba(255,190,110,.25)}
 .es-sconce{position:absolute;top:22%;width:6px;height:14%;border-radius:3px;background:linear-gradient(#fff3d6,#f2c97f);box-shadow:0 0 18px 6px rgba(255,200,120,.45),0 0 70px 26px rgba(255,170,80,.18);animation:esFlick 5.3s ease-in-out infinite}
 .es-s1{left:calc(50% - min(26%,330px))}.es-s2{left:calc(50% + min(26%,330px));animation-delay:-2.1s}
@@ -854,7 +854,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();st.className='inq-s
 .es-shelf b:nth-of-type(1){left:62%}.es-shelf b:nth-of-type(2){left:78%;height:22px}.es-shelf b:nth-of-type(2)::after{animation-delay:-1.3s}
 .es-counter{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#2a1b0e,#160e07);box-shadow:0 -1px 0 rgba(255,210,150,.16)}
 .es-bed{position:absolute;left:50%;bottom:14%;width:24%;height:9%;transform:translateX(-50%);border-radius:10px 10px 4px 4px;background:linear-gradient(#e8dcc6,#b9a789);box-shadow:0 12px 30px rgba(0,0,0,.55),0 -2px 18px rgba(255,200,130,.18)}
-.es-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.es-dust{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes esBreath{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
 @keyframes esSheen{0%,100%{transform:translateX(-18%)}50%{transform:translateX(18%)}}
 @keyframes esFlick{0%,100%{opacity:1}40%{opacity:.86}55%{opacity:.97}70%{opacity:.9}}

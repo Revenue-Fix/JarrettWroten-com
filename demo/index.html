@@ -30,7 +30,7 @@
 .bpr .h2{max-width:none}
 .prn{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(52px,7vh,84px);--p:1}
 .prn-l{position:absolute;top:calc(clamp(52px,7vh,84px) / -2);left:calc((100% - 2 * clamp(14px,1.6vw,24px)) / 6);right:calc((100% - 2 * clamp(14px,1.6vw,24px)) / 6);height:1px;pointer-events:none}
-.prn-l i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(212,174,90,.35),var(--gold) 50%,rgba(212,174,90,.35));transform:scaleX(var(--p));transform-origin:0 50%}
+.prn-l i{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(90deg,rgba(212,174,90,.35),var(--gold) 50%,rgba(212,174,90,.35));transform:scaleX(var(--p));transform-origin:0 50%}
 .prc{position:relative;display:block;background:#151513;border:1px solid rgba(238,232,221,.12);border-radius:12px;padding:clamp(20px,2.2vw,34px);color:var(--fg);text-decoration:none;transition:border-color .4s,box-shadow .4s}
 .prc:hover{border-color:rgba(212,174,90,.7);box-shadow:0 0 0 4px rgba(212,174,90,.1)}
 .prc::before{content:"";position:absolute;left:50%;top:calc(clamp(52px,7vh,84px) / -2 - 4.5px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,174,90,.14)}

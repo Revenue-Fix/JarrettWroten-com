@@ -33,9 +33,9 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 .rana-path h3,.case-title,.case-heading,.paina-word{overflow-wrap:anywhere}
 .paina-word{white-space:normal;line-height:1.05}
 .case-hero{display:flex;align-items:flex-end;padding:6rem var(--case-gutter) clamp(1.8rem,7vh,4.8rem)}
-.case-hero-copy{position:relative;inset:auto;width:100%}
+.case-hero-copy{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;width:100%}
 .booking-intro{display:flex;flex-direction:column;justify-content:flex-end;height:auto;min-height:max(42rem,100svh)}
-.booking-copy{position:relative;inset:auto;margin:0 var(--gutter);padding:8rem 0 2.25rem}
+.booking-copy{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;margin:0 var(--gutter);padding:8rem 0 2.25rem}
 .booking-header{flex-wrap:wrap}
 .booking-copy h1,.booking-note,.contact{overflow-wrap:anywhere}
 html.jw-readable #site-content,html.jw-readable #passage,html.jw-readable #process-lightbox{display:none!important}

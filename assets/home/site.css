@@ -65,7 +65,7 @@
 .dp-h .ml:nth-child(3)>span{transition-delay:.2s}
 .dp-f{grid-column:1/8}
 .dp-film{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#000;box-shadow:0 30px 80px -40px rgba(0,0,0,.6)}
-.dp-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dp-film video{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:cover}
 .dp-t{grid-column:9/13}
 .dp-who{font-size:clamp(18px,1.4vw,22px);line-height:1.45;font-weight:500}
 .dp-n{margin-top:18px;font-weight:500;letter-spacing:-.045em;line-height:.9;font-size:clamp(72px,9vw,160px);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -141,7 +141,7 @@ html.light .sv-pane{background:#15101a}
 @media (max-width:860px){.hero-f .btn{padding:15px 24px}}
 
 /* Dylan card: crisp still photo instead of video (no scale/parallax, so it stays pixel-sharp) */
-.pc-f img.pc-still{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:68% 50%;display:block;transform:none!important}
+.pc-f img.pc-still{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:68% 50%;display:block;transform:none!important}
 
 /* Docked CTA: the same gold button, fixed bottom-center once past the hero (replaces the header CTA so only one shows) */
 .bar .bar-cta{display:none!important}
@@ -157,7 +157,7 @@ html.light .sv-pane{background:#15101a}
 @media (hover:hover){.menu .menu-cta:hover::after{transform:none}}
 
 /* Purple comet v2 (canvas, drawn in app.js) around gold CTAs; inside the pill edge, never intercepts taps */
-.btn canvas.comet2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+.btn canvas.comet2{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
 .btn.dock-btn,.end-a .btn,.menu .menu-cta{box-shadow:0 0 18px rgba(226,180,96,.30),0 8px 26px rgba(0,0,0,.35)}
 
 /* Shared emphasis: gold Playfair Display Italic 500 (hero "Cinematic." and loader "Web Design" stay Pinyon Script) */
@@ -172,11 +172,11 @@ em.gs,.gs{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-st
 .mask .ml:has(.gs){padding-bottom:.16em;margin-bottom:-.08em}
 
 /* Portfolio cards: each card shows the live site's full hero (short looping clip) */
-.pc-f video.pc-full{inset:0!important;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:50% 50%;transform:none!important;transition:none}
+.pc-f video.pc-full{top:0!important;right:0!important;bottom:0!important;left:0!important;inset:0!important;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:50% 50%;transform:none!important;transition:none}
 .pc:hover .pc-f video.pc-full{transform:none!important}
 
 /* Portfolio cards: each card shows the live site's full hero (short looping clip) */
-.pc-f video.pc-full{inset:0!important;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:50% 50%;transform:none!important;transition:none}
+.pc-f video.pc-full{top:0!important;right:0!important;bottom:0!important;left:0!important;inset:0!important;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:50% 50%;transform:none!important;transition:none}
 .pc:hover .pc-f video.pc-full{transform:none!important}
 @media (min-width:861px){.sv-lead em.gs{white-space:nowrap}}
 
@@ -195,7 +195,7 @@ em.gs,.gs{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-st
 .hero-f .btn,.btn.dock-btn,.menu .menu-cta,.end-a .btn{font:700 17px/1.25 var(--sans)!important;letter-spacing:.012em!important;text-transform:none!important;color:#0b0b0a!important}
 
 /* animated-WebP fallback frames (shown only if a <video> will not advance) */
-.dp-film img.vfb,.card-f img.vfb,.pc-f img.vfb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.dp-film img.vfb,.card-f img.vfb,.pc-f img.vfb{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .vfb{-webkit-user-drag:none}
 
 /* footage plays untouched: no scrim, tint, blur or filter over any video (the shared style.css draws a gradient over the hero; this removes it) */
@@ -220,7 +220,7 @@ em.gs,.gs{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-st
 
 /* p32: Free Search Audit card shows the live Boomerang diagram (ported SVG/SMIL from an earlier audit). Always plays. */
 .card-f.bm{background:#0a0710}
-.bm-p{position:absolute;inset:0;overflow:hidden;border-radius:inherit;border:1px solid rgba(217,208,234,.14);box-sizing:border-box;background:linear-gradient(160deg,rgba(139,61,255,.12),transparent 60%),#0a0710}
+.bm-p{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;overflow:hidden;border-radius:inherit;border:1px solid rgba(217,208,234,.14);box-sizing:border-box;background:linear-gradient(160deg,rgba(139,61,255,.12),transparent 60%),#0a0710}
 .bm-in{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;padding:34px 36px;transform-origin:0 0;color:#d9d0ea;font:400 18px/1.62 'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bm-e{font:600 15px/1 'General Sans',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9d0ea;margin:0 0 16px}
 .bm-h{font:800 34px/1.08 Syne,'General Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#fff;margin:0 0 8px;text-wrap:balance}
@@ -231,7 +231,7 @@ em.gs,.gs{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-st
 @media (min-width:861px) and (max-width:1200px){.bm-in{padding:22px 20px}.bm-e{font-size:13px;margin-bottom:12px}.bm-h{font-size:28px}.bm-t{font-size:15px;margin-bottom:12px}.bm-d text[font-size="15"]{font-size:18px}.bm-d text[font-size="16"]{font-size:19px}.bm-d text[font-size="14"]{font-size:16px}.bm-d text[font-size="12.5"]{font-size:15px}}
 @media (max-width:860px){
   .card .card-f.bm{aspect-ratio:auto!important;min-height:0!important;height:auto!important;flex:none!important}
-  .card-f.bm .bm-p{position:relative;inset:auto}
+  .card-f.bm .bm-p{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto}
   .card-f.bm .bm-in{position:relative;transform:none!important;width:auto!important;padding:clamp(18px,4vw,32px)}
   .bm-h{font-size:clamp(22px,4.6vw,32px)}
   .bm-t{font-size:clamp(15px,2.4vw,18px)}

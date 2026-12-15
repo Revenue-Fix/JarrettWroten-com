@@ -59,7 +59,7 @@
 
   .portfolio-world-stack{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:1;
     pointer-events:none;
   }
@@ -67,7 +67,7 @@
   .portfolio-mobile-scene-plate{
     display:none;
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:10;
     width:100%;
     height:100%;
@@ -88,7 +88,7 @@
 
   .portfolio-layer{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     overflow:hidden;
   }
 
@@ -100,12 +100,12 @@
   .portfolio-generations-media,
   .portfolio-paina-media{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
   }
   .portfolio-generations-poster,
   .portfolio-generations-video{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     width:100%;
     height:100%;
     max-width:none;
@@ -115,7 +115,7 @@
   .portfolio-paina-poster,
   .portfolio-paina-video{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     width:100%;
     height:100%;
     max-width:none;
@@ -138,7 +138,7 @@
 
   .portfolio-generations-site-chrome{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:10;
     opacity:calc(var(--portfolio-generations-hold) * max(0, 1 - var(--portfolio-paina-open) * 2));
     color:#ffb515;
@@ -223,7 +223,7 @@
   }
   .portfolio-paina-wash{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     background:
       linear-gradient(102deg, rgba(4,12,11,.64) 0%, rgba(4,12,11,.22) 28%, transparent 54%),
@@ -270,14 +270,14 @@
   .portfolio-rana-media,
   .portfolio-prorok-media{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
   }
   .portfolio-prorok-media{
     isolation:isolate;
   }
   .portfolio-media-fill{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     width:100%;
     height:100%;
     object-fit:contain;
@@ -296,7 +296,7 @@
   }
   .portfolio-rana-opening{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     width:100%;
     height:100%;
     object-fit:contain;
@@ -308,7 +308,7 @@
   .portfolio-rana-ring-stage{
     /* The Alexandrite film follows only after the all-rings master naturally ends. */
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     width:100%;
     height:100%;
     opacity:0;
@@ -329,7 +329,7 @@
   }
   .portfolio-rana-bloom{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     opacity:calc(.14 + var(--portfolio-rana-hold) * .22);
     background:
@@ -339,7 +339,7 @@
   }
   .portfolio-rana-wash{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     background:
       linear-gradient(100deg, rgba(4,10,12,.62) 0%, rgba(4,10,12,.2) 32%, rgba(4,10,12,.04) 56%, rgba(4,10,12,.38) 100%),
@@ -420,7 +420,7 @@
   }
   .portfolio-prorok-seal{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:3;
     pointer-events:none;
     opacity:calc(.35 + var(--portfolio-prorok-hold) * .45);
@@ -431,7 +431,7 @@
   }
   .portfolio-prorok-wash{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:4;
     pointer-events:none;
     /* Edge negative for copy only — world darkness comes from graded media. */
@@ -491,7 +491,7 @@
   }
   .portfolio-terminal-return{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     width:100%;
     height:100%;
     object-fit:contain;
@@ -505,7 +505,7 @@
   }
   .portfolio-terminal-energy{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     opacity:calc(.45 + var(--portfolio-terminal-hold) * .5);
     background:
@@ -516,7 +516,7 @@
   }
   .portfolio-terminal-threshold{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     opacity:calc(.4 + var(--portfolio-terminal-hold) * .6);
     background:
@@ -526,7 +526,7 @@
   }
   .portfolio-terminal-vignette{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     background:
       radial-gradient(ellipse 82% 72% at 50% 46%, transparent 28%, rgba(4,10,12,.22) 68%, rgba(4,10,12,.72) 100%);
@@ -535,7 +535,7 @@
   /* Soft edge for passage copy only — leave the doorway world legible. */
   .portfolio-terminal-wash{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     pointer-events:none;
     background:
       linear-gradient(100deg, rgba(4,10,12,.58) 0%, rgba(4,10,12,.22) 26%, rgba(4,10,12,.04) 48%, transparent 64%),
@@ -545,7 +545,7 @@
 
   .portfolio-grain{
     position:absolute;
-    inset:-20%;
+    top:-20%;right:-20%;bottom:-20%;left:-20%;inset:-20%;
     z-index:6;
     pointer-events:none;
     opacity:calc((1 - var(--portfolio-generations-hold)) * .1 + var(--portfolio-prorok-open) * .06 + var(--portfolio-terminal-hold) * .04);
@@ -555,7 +555,7 @@
 
   .portfolio-enter-veil{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:7;
     pointer-events:none;
     background:var(--portfolio-void);
@@ -565,7 +565,7 @@
   /* ── UI chrome ── */
   .portfolio-ui{
     position:absolute;
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     z-index:20;
     pointer-events:none;
   }
@@ -669,7 +669,7 @@
   }
   .portfolio-scene-copy--terminal{
     color:var(--portfolio-ink);
-    inset:0;
+    top:0;right:0;bottom:0;left:0;inset:0;
     max-width:none;
     opacity:var(--portfolio-terminal-hold);
     transform:translate3d(0, calc((1 - var(--portfolio-terminal-hold)) * 1.2rem), 0);
@@ -1084,7 +1084,7 @@
       filter:none;
     }
     .portfolio-scene-copy--terminal{
-      inset:0;
+      top:0;right:0;bottom:0;left:0;inset:0;
       opacity:var(--portfolio-copy-terminal);
       transform:translate3d(0, calc((1 - var(--portfolio-copy-terminal)) * 1.2rem), 0);
       filter:none;
@@ -1097,7 +1097,7 @@
     }
     .portfolio-rana-opening{object-position:50% 50%}
     .portfolio-rana-ring-stage{
-      inset:0;
+      top:0;right:0;bottom:0;left:0;inset:0;
       right:auto;
       bottom:auto;
       width:100%;
