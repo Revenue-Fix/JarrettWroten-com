@@ -6,7 +6,7 @@ H.classList.add('js');
 var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
-var LEN=[0.7,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.4,1.2].map(function(l,i){return i===0?l:Math.max(.95,l*.72);}); /* r3 (Dec 12, 2026): tighter pacing, every beat keeps its full content and its whole timeline; beats that step through several items keep at least 0.95 screens */ /* b-timed (1.4) added before the ask, Dec 11, 2026 */ /* scroll per beat, in screens */
+var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.4,1.2].map(function(l,i){return i===0?l:Math.max(.95,l*.72);}); /* r3 (Dec 12, 2026): tighter pacing, every beat keeps its full content and its whole timeline; beats that step through several items keep at least 0.95 screens */ /* b-timed (1.4) added before the ask, Dec 11, 2026 */ /* scroll per beat, in screens */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -37,6 +37,7 @@ lks.forEach(function(r,i){var f=$('.lk-f',r),d=$('.lk-d',r),seg=g.timeline();
 heroTl.to({},{duration:.4});
 var heroIn=g.timeline({delay:.05});
 heroIn.from('.h1 .w',{yPercent:110,duration:.9,ease:E,stagger:.08})
+      .from('.srch',{y:16,opacity:0,duration:.45,ease:E},0)
       .from('.cue',{opacity:0,duration:1,ease:E},.9);
 
 /* ---------- per beat scroll timelines (normalized) ---------- */
@@ -44,8 +45,7 @@ var tls=[];
 function T(){var t=g.timeline({paused:true,defaults:{ease:'power2.out'}});tls.push(t);return t;}
 /* 1 hook drifts on the way out */
 var phn=matchMedia('(max-width:760px)').matches;/* r34a16: on phones the headline drifts down, away from the floating header */
-T().to('.b1 .hook-copy',{y:phn?10:-30,duration:1},0).to('.b1 .srch',{y:phn?-6:-16,duration:1},0)
-   .fromTo('.b1 .srch',{opacity:0,yPercent:18},{opacity:1,yPercent:0,duration:.5,ease:'power2.out'},.08); /* r5: the film opens the hook, the leak panel rises over it on the first scroll */
+T().to('.b1 .hook-copy',{y:phn?10:-30,duration:1},0).to('.b1 .srch',{y:phn?-6:-16,duration:1},0);
 /* r34a34 principles: Speed, then Quality, then Volume, with the gold line drawing between them */
 {T().from('.bpr .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bpr .prc:nth-of-type(1)',{y:36,opacity:0,duration:.14},.1)
@@ -285,14 +285,14 @@ $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){va
 var pb=$('#pause');
 pb.addEventListener('click',function(){
   if(!paused){var at=Math.max(cur,0);paused=true;H.classList.add('static');pb.setAttribute('aria-pressed','true');pb.textContent='Play Animations';
-    g.globalTimeline.pause();heroIn.progress(1);$$('video').forEach(function(v){v.pause();});tls.forEach(function(t){t.progress(1);});fx.forEach(function(f){f.on=true;f.t.progress(1).pause();});
+    g.globalTimeline.pause();heroIn.progress(1);tls.forEach(function(t){t.progress(1);});fx.forEach(function(f){f.on=true;f.t.progress(1).pause();});
     lks.forEach(function(r){r.style.opacity='1';});$$('.b1 .lk-f').forEach(function(x){x.style.transform='scaleX(.38)';});$$('.b1 .lk-d').forEach(function(x){x.style.opacity='0';});
     if(lenis){lenis.destroy();lenis=null;}
     stages.forEach(function(s){s.style.cssText='';s._v=undefined;});hd.classList.remove('up');
     beats[at].scrollIntoView();cur=at;
   }else{var at2=0,y=W.scrollY;beats.forEach(function(b,i){if(b.offsetTop<=y+H.clientHeight/2)at2=i;});
     paused=false;H.classList.remove('static');pb.setAttribute('aria-pressed','false');pb.textContent='Pause Animations';
-    stages.forEach(function(s){s._v=undefined;});g.globalTimeline.resume();layout();$$('video').forEach(function(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});startLenis();var ty=at2===0?0:starts[at2]+.55*(ends[at2]-starts[at2]);
+    stages.forEach(function(s){s._v=undefined;});g.globalTimeline.resume();layout();startLenis();var ty=at2===0?0:starts[at2]+.55*(ends[at2]-starts[at2]);
     W.scrollTo(0,ty);lenis.scrollTo(ty,{immediate:true});render(ty);}
 });
 W.__dd={render:render,starts:function(){return starts;},ends:function(){return ends;},total:function(){return total;}};
