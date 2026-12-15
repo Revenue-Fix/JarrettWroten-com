@@ -77,7 +77,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 window.__wn=1;
 {const cio=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;c.__vis=e.isIntersecting;const v=c.querySelector('video');if(v&&c.__vis&&!P()){v.preload='auto';ply(v)}}));cards.forEach(c=>cio.observe(c))}
 (function(){const t=track,pg=wProg;const mq=matchMedia('(max-width:700px)');
- t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%'},{passive:true})})();
+ let tk=false;t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%';/* Round 11c (Dec 14, 2026): on phones the counter follows the swiped card, the one whose center is closest to the track center */if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;if(!mq.matches)return;const tr=t.getBoundingClientRect(),cx=tr.left+tr.width/2;let best=0,bd=1e9;[...t.children].forEach((c,j)=>{const cr=c.getBoundingClientRect();const d=Math.abs(cr.left+cr.width/2-cx);if(d<bd){bd=d;best=j}});setCur(best)})},{passive:true})})();
 const f=()=>{root.style.setProperty('--trackH',track.clientHeight+'px')};f();addEventListener('resize',f,{passive:true});
 const pp=document.getElementById('pp');
 if(pp)pp.addEventListener('click',()=>setTimeout(()=>{if(P()){cards.forEach(c=>{const v=c.querySelector('video');if(v)v.pause()})}else{cards.forEach((c,j)=>{const v=c.querySelector('video');if(v&&live(c,j))ply(v)})}},0));
