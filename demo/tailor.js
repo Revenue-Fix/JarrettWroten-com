@@ -4,8 +4,8 @@
    Pause Animations (html.static) stops the rotation; it resumes on Play. */
 (function(){
 var D=document,H=D.documentElement,cfg=window.JW_SHOP||{};
-try{var q=new URLSearchParams(location.search);var sp=q.get('spa')||q.get('shop');if(sp)cfg={name:sp,trade:q.get('trade')||cfg.trade||'med spa'};else if(q.get('trade'))cfg.trade=q.get('trade');}catch(e){}
-function clean(s){return String(s||'').replace(/<[^>]*>/g,'').replace(/[\u0000-\u001f<>{}\[\]"\\]/g,'').replace(/\s+/g,' ').trim().slice(0,60)}
+try{var q=new URLSearchParams(location.search);if(q.get('shop'))cfg={name:q.get('shop'),trade:q.get('trade')||cfg.trade};else if(q.get('trade'))cfg.trade=q.get('trade');}catch(e){}
+function clean(s){return String(s||'').replace(/[\u0000-\u001f<>{}]/g,'').replace(/\s+/g,' ').trim().slice(0,60)}
 var name=clean(cfg.name),trade=clean(cfg.trade);
 if(name)[].forEach.call(D.querySelectorAll('[data-shop]'),function(el){el.textContent=name;el.title=name;el.classList.add('is-shop')});
 var tr=[].slice.call(D.querySelectorAll('[data-trade]'));if(!tr.length)return;

@@ -6,7 +6,7 @@ H.classList.add('js');
 var g=W.gsap,E='expo.out';
 var beats=[].slice.call(D.querySelectorAll('.beat'));
 var stages=beats.map(function(b){return b.querySelector('.stage');});
-var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.4,1.2].map(function(l,i){return i===0?l:Math.max(.95,l*.72);}); /* r3 (Dec 12, 2026): tighter pacing, every beat keeps its full content and its whole timeline; beats that step through several items keep at least 0.95 screens */ /* b-timed (1.4) added before the ask, Dec 11, 2026 */ /* scroll per beat, in screens */
+var LEN=[0.3,1.4,1.5,1.9,1.8,1.6,1.6,1.9,1.5,1.1,1.7,1.7,3.2,1.2,2.4,3.6,1.5,1.2]; /* scroll per beat, in screens */
 var vh=0,starts=[],ends=[],total=0,W_=0,lenis=null,paused=false,lastW=0,cur=0;
 function $(s,r){return (r||D).querySelector(s);} function $$(s,r){return [].slice.call((r||D).querySelectorAll(s));}
 function clamp(v){return v<0?0:v>1?1:v;} function sm(t){t=clamp(t);return t*t*(3-2*t);}
@@ -55,7 +55,7 @@ T().to('.b1 .hook-copy',{y:phn?10:-30,duration:1},0).to('.b1 .srch',{y:phn?-6:-1
    .from('.bpr .prc:nth-of-type(3)',{y:36,opacity:0,duration:.14},.58)
    .to({},{duration:.25});}
 /* pain: the ways leads slip away, one at a time */
-T().from('.bp .h2',{y:-28,opacity:0,duration:.14},0) /* r4 (Dec 12, 2026): the heading drops in from above; rising from below carried it across the first list line */
+T().from('.bp .h2',{y:40,opacity:0,duration:.14},0)
    .from('.bp .pain li',{x:-24,opacity:0,duration:.1,stagger:.1},.12)
    .from('.bp .pd',{scale:0,duration:.08,stagger:.1,ease:'back.out(3)'},.16)
    .from('.bp .nt',{y:50,opacity:0,duration:.14},.04)
@@ -105,9 +105,9 @@ FX(6,g.timeline({paused:true,defaults:{ease:'power2.out'}}))
    .fromTo('.b6 .h2 .ln:nth-child(1)',{y:50,opacity:0},{y:0,opacity:1,duration:.6},0)
    .fromTo('.b6 .h2 .ln:nth-child(2)',{y:50,opacity:0},{y:0,opacity:1,duration:.6},.25)
    .fromTo('.b6 .h2 .ln:nth-child(3)',{y:50,opacity:0},{y:0,opacity:0,duration:.01},0)
-   .fromTo('.b6 .ov',{opacity:0,x:30,y:function(){return -2*ost();}},{opacity:1,x:0,y:function(){return -2*ost();},duration:.4},.05)
-   .fromTo('.b6 .oq',{opacity:0,x:30},{opacity:1,x:0,duration:.4},.12)
-   .fromTo('.b6 .os',{opacity:0,x:30,y:function(){return 2*ost();},'--lit':0,'--pulse':0},{opacity:1,x:0,y:function(){return 2*ost();},'--lit':0,'--pulse':0,duration:.4},.19)
+   .fromTo('.b6 .ov',{opacity:0,x:30,y:function(){return -2*ost();}},{opacity:1,x:0,y:function(){return -2*ost();},duration:.5},.2)
+   .fromTo('.b6 .oq',{opacity:0,x:30},{opacity:1,x:0,duration:.5},.35)
+   .fromTo('.b6 .os',{opacity:0,x:30,y:function(){return 2*ost();},'--lit':0,'--pulse':0},{opacity:1,x:0,y:function(){return 2*ost();},'--lit':0,'--pulse':0,duration:.5},.5)
    /* hold the agency order, then one move at a time: Speed climbs two places, then Quality and Volume settle */
    .add(sw('.b6 .os',function(){return ost();},'.b6 .oq',function(){return ost();}),1.3)
    .add(sw('.b6 .os',0,'.b6 .ov',function(){return -ost();}),2.3)
@@ -153,7 +153,7 @@ T().from('.bw .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.08},0)
 /* quality is efficiency: the line, then the three ways, then the close */
 T().from('.bq .h2',{y:40,opacity:0,duration:.12},0).from('.bq .sub',{y:24,opacity:0,duration:.12},.1)
    .from('.bq .q3l',{opacity:0,y:14,duration:.1},.24).from('.bq .q3 li',{x:-30,opacity:0,duration:.1,stagger:.08},.32)
-   .to({},{duration:.2});
+   .from('.bq .q3c',{opacity:0,y:16,duration:.12},.6).from('.bq .q3a',{opacity:0,duration:.1},.68).to({},{duration:.2});
 /* 4 picked: mixed details scatter, the gold line sweeps in one clear page */
 var ms=$$('.b4 .ms');
 T().from('.b4 .h2',{y:40,opacity:0,duration:.14},0)
@@ -222,6 +222,7 @@ T().from('.bk2 .h2',{y:40,opacity:0,duration:.12},0).from('.bk2 .sub',{y:24,opac
 var spf=stepper('.bsf');
 T().from('.bsf .h2',{y:40,opacity:0,duration:.06},0).from('.bsf .sub',{y:20,opacity:0,duration:.06},.03)
    .from('.bsf .sp-l',{opacity:0,duration:.05},.06).from('.bsf .sp-i',{x:-24,duration:.05,stagger:.02},.06)
+   .from('.bsf .sp-v',{y:40,opacity:0,duration:.07},.06)
    .fromTo(spf.o,{v:0},{v:3.999,duration:.74,ease:'none',onUpdate:spf.upd},.16)
    .from('.bsf .pcs-r',{y:16,opacity:0,duration:.06},.84).to({},{duration:.06});
 /* tease: the three offers, in order */
@@ -229,14 +230,11 @@ T().from('.bt .h2',{y:40,opacity:0,duration:.12},0)
    .from('.bt .of',{y:50,opacity:0,duration:.14,stagger:.09},.1)
    .from('.bt .of-n',{opacity:0,scale:.7,duration:.1,stagger:.09},.16)
    .to({},{duration:.3});
-/* timed: how fast your spa answers today (Dec 11, 2026) */
-T().from('.bm .h2',{y:40,opacity:0,duration:.12},0).from('.bm .sub',{y:20,opacity:0,duration:.1},.08)
-   .from('.bm .sc',{y:50,opacity:0,duration:.14,stagger:.09},.16).to({},{duration:.3});
 /* 7 ask: the gold line draws round the button */
 var rect=$('.cta-r'),svg=$('.cta-svg'),btn=$('#cta'),rlen=1;
 function sizeCta(){var w=btn.offsetWidth+14,h=btn.offsetHeight+14;svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
  rect.setAttribute('x',.8);rect.setAttribute('y',.8);rect.setAttribute('width',w-1.6);rect.setAttribute('height',h-1.6);var rr=Math.min((h-1.6)/2,40);rect.setAttribute('rx',rr);rect.setAttribute('ry',rr);
- rlen=2*(w+h);try{if(rect.getTotalLength){var L=rect.getTotalLength();if(L>0)rlen=L;}}catch(e){}rect.style.strokeDasharray=rlen;}
+ rlen=rect.getTotalLength?rect.getTotalLength():2*(w+h);rect.style.strokeDasharray=rlen;}
 sizeCta();
 T().from('.b7 .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.06},0)
    .from('.b7 .sub',{opacity:0,y:20,duration:.12},.2)
@@ -246,17 +244,16 @@ T().from('.b7 .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.06},0)
 
 /* ---------- layout + render ---------- */
 var track=$('#track');
-function layout(){vh=H.clientHeight;W_=.24*vh; /* r3: shorter hand-off window */var y=0;starts=[];ends=[];
+function layout(){vh=H.clientHeight;W_=.42*vh;var y=0;starts=[];ends=[];
   LEN.forEach(function(l){starts.push(y);y+=l*vh;ends.push(y);});total=y;track.style.height=(total+vh)+'px';}
 function render(y){if(paused)return;var n=stages.length;
   for(var i=0;i<n;i++){
-    /* r4 (Dec 12, 2026): hard cut at the beat boundary. A fade out followed by a fade in leaves empty frames, and a crossfade stacks two headlines, so the outgoing slide stays whole until the boundary and the incoming slide takes over whole. */
-    var on=(i===0||y>=starts[i])&&(i===n-1||y<ends[i]);
-    var o=on?1:0,s=1,st=stages[i];
+    var h2=W_/2,en=i===0?1:sm((y-starts[i])/h2),ex=i===n-1?1:1-sm((y-(ends[i]-h2))/h2);
+    var o=Math.min(en,ex),s=en<1?.94+.06*en:(ex<1?1+.06*(1-ex):1),st=stages[i];
     if(o<=.001){if(st._v!==0){st.style.visibility='hidden';st.style.opacity=0;st._v=0;}fx.forEach(function(f){if(f.i===i&&f.on){f.on=false;f.t.pause(0);}});continue;}
     st.style.visibility='visible';st.style.opacity=o;st.style.transform=s===1?'':'scale('+s+')';st._v=1;
-    var rr=clamp((y-starts[i])/((ends[i]-starts[i])*.86));tls[i].progress(.06+.94*(1-(1-rr)*(1-rr))); /* r5 (Dec 12, 2026): reveals land in the first third of a slide, so no screen sits half empty while the scroll catches up */ /* r4 (Dec 12, 2026): a slide arrives with its headline already coming in, so the hard cut never lands on an empty frame */
-    if(o>.5){if(cur!==i||H._lt===undefined){H._lt=/\b(bw|bt|b6)\b/.test(beats[i].className);H.classList.toggle('lt',H._lt);}cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
+    tls[i].progress(clamp((y-starts[i])/((ends[i]-starts[i])*.86)));
+    if(o>.5){cur=i;fx.forEach(function(f){if(f.i===i&&!f.on){f.on=true;f.t.restart();}});}}
 }
 function startLenis(){lenis=new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1});
   lenis.on('scroll',function(e){render(e.scroll);hdr(e.direction,e.scroll);});}
@@ -296,18 +293,4 @@ pb.addEventListener('click',function(){
     W.scrollTo(0,ty);lenis.scrollTo(ty,{immediate:true});render(ty);}
 });
 W.__dd={render:render,starts:function(){return starts;},ends:function(){return ends;},total:function(){return total;}};
-})();
-
-/* r4 (Dec 12, 2026): phone menu, same behavior as the home header menu */
-(function(){
-  var menu=document.getElementById('menu'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');if(!menu||!mb||!mc)return;
-  var W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
-  var ml=document.getElementById('menuL');
-  W.forEach(function(w,i){var li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';var a=document.createElement('a');a.href=w[0]==='prorok'?'https://www.dylanprorok.com/':'https://'+w[0]+'.jarrettwroten.com/';a.target='_blank';a.rel='noopener';a.appendChild(document.createTextNode(w[1]));var sp=document.createElement('span');sp.textContent=w[2];a.appendChild(sp);li.appendChild(a);ml.appendChild(li);});
-  var last=null;
-  function open(){last=document.activeElement;menu.hidden=false;requestAnimationFrame(function(){menu.classList.add('open')});mb.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';setTimeout(function(){mc.focus()},50)}
-  function close(){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';document.body.style.overflow='';setTimeout(function(){menu.hidden=true},800);(last||mb).focus()}
-  mb.onclick=open;mc.onclick=close;
-  addEventListener('keydown',function(e){if(menu.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){var f=[].slice.call(menu.querySelectorAll('a,button'));var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setTimeout(close,100)})});
 })();

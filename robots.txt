@@ -1,21 +1,9 @@
+User-agent: LinkedInBot
+Allow: /demo/
+
 User-agent: *
 Allow: /
 Disallow: /audit/
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /audit/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /audit/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /audit/
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /audit/
+Disallow: /demo/
 
 Sitemap: https://jarrettwroten.com/sitemap.xml
