@@ -1,3 +1,5 @@
+/* Round 11e (Dec 14, 2026): detect missing flex gap support (Chrome before 84) and mark <html> with nofg, so the style.css fallback gives the Pause icon its 9px gap. */
+(function(){try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.documentElement.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);if(!ok)document.documentElement.classList.add('nofg');}catch(e){}})();
 (()=>{
 /* Dec 13, 2026 (Jarrett spec item 5): the 7 non-clinic spec sites moved to /portfolio/. This carousel now holds only the featured med spa.
    Aurelia plug-in: add ["aurelia","Aurelia Aesthetics","Med Spa"] here once aurelia-aesthetics-spec.html and its w-aurelia film are in, then unhide section.work in index.html. */

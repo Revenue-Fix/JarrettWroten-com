@@ -1,3 +1,5 @@
+/* Round 11e (Dec 14, 2026): detect missing flex gap support (Chrome before 84) and mark <html> with nofg, so the style.css fallback gives the Pause icon its 9px gap. */
+(function(){try{var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.documentElement.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);if(!ok)document.documentElement.classList.add('nofg');}catch(e){}})();
 /* Subpage motion: same Lenis, header, menu, Pause, reveals and purple comet as the homepage (site.js), without homepage-only sections. Full motion always plays. */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
