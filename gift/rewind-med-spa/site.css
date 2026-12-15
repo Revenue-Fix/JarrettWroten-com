@@ -611,3 +611,7 @@ html.static .hdr,html:not(.js) .hdr{background:rgba(11,11,12,.94);-webkit-backdr
 
 /* r8: square dots where aspect-ratio is not supported (Chrome before 88) */
 @supports not (aspect-ratio:1){.grid100 i,.mx i,.gd i{height:0;padding-top:100%}}
+
+/* r9: flex gap fallback for Chrome before 84. The .msd and .bk pills and .nt-b use gap:10px. html.nofg is set by the inline test in index.html only when flex gap is missing, so modern browsers are untouched. */
+html.nofg .msd-i,html.nofg .bk-d{margin-right:10px}
+html.nofg .nt-b>*+*{margin-left:10px}
