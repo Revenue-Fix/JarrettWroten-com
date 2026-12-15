@@ -77,7 +77,7 @@ function at(g,s){
  if(s<S)return[ins+r+S-s,ins+2*r,Math.PI];s-=S;
  const a=Math.PI/2+s/r;return[ins+r+Math.cos(a)*r,ins+r+Math.sin(a)*r,a+Math.PI/2]}
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-const C0=[255,247,226],C1=[240,206,138],C2=[150,104,44];/* r6: champagne to bronze, on palette (was lavender) */
+const C0=[236,224,255],C1=[167,123,255],C2=[124,74,230];/* Dec 15, 2026: purple comet restored from dcb993a (Jarrett, 12:06 AM PT: fix only how the buttons look) */
 function col(u){return u<.18?mix(C0,C1,u/.18):mix(C1,C2,Math.min(1,(u-.18)/.82))}
 function draw(it,now){
  const g=it.geo||geo(it),c=it.ctx,d=it.dpr;if(!it.w)return;
@@ -97,7 +97,7 @@ function draw(it,now){
    c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.stroke()}}
  /* head: tapered bloom leading into the tail, three soft blurred layers + a tight white-lavender core (no hard dot) */
  const H=at(g,sh);
- const L=[[-9,30,9.5,'176,126,52',.6],[-4,16,6.5,'236,200,130',.7],[-1.2,6.2,3.1,'255,248,232',.95]];
+ const L=[[-9,30,9.5,'139,92,246',.72],[-4,16,6.5,'196,162,255',.7],[-1.2,6.2,3.1,'243,234,255',.95]];
  L.forEach(l=>{c.save();c.translate(H[0],H[1]);c.rotate(H[2]);c.translate(l[0],0);c.scale(l[1]/l[2],1);
   const gr=c.createRadialGradient(0,0,0,0,0,l[2]);gr.addColorStop(0,'rgba('+l[3]+','+l[4]+')');gr.addColorStop(.45,'rgba('+l[3]+','+(l[4]*.4).toFixed(3)+')');gr.addColorStop(1,'rgba('+l[3]+',0)');
   c.fillStyle=gr;c.beginPath();c.arc(0,0,l[2],0,Math.PI*2);c.fill();c.restore()});
