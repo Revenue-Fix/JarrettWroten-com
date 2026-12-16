@@ -60,7 +60,7 @@ setInterval(()=>{if(document.hidden||!root.classList.contains('ready'))return;[h
  v.__ok=0;v.__st=(v.__st||0)+1;if(v.paused||v.ended)ply(v);
  const buffering=!v.error&&v.readyState<3&&v.networkState===2;if(v.__st>=(buffering?12:4))fbShow(v)})},500);
 setInterval(()=>{if(paused||document.hidden)return;cards.forEach((c,j)=>{const v=c.querySelector('video');if(!v||!window.__wn||!live(c,j))return;if(v.paused||v.ended)ply(v);else if(v.readyState<2&&v.networkState===3)v.load()})},1000);
-function setCur(i){if(!W.length)return;/* Dec 13: carousel empty until the featured med spa plugs in */if(i===cur)return;cur=i;cards.forEach((c,j)=>{c.classList.toggle('on',j===i);const v=c.querySelector('video');if(!v||!window.__wn)return;if(live(c,j)){v.preload='auto';ply(v)}else v.pause()});wCount.textContent=String(i+1).padStart(2,'0');const wn=$('#wName');wn.querySelectorAll('.nm:not(.gone)').forEach(o=>{o.classList.remove('cur');o.classList.add('gone');setTimeout(()=>o.remove(),1000)});const sp=document.createElement('span');sp.className='nm';sp.innerHTML=W[i][1].replace(/(\S+)$/,'<em class="gs">$1</em>');wn.append(sp);sp.style.fontSize='';const aw=wn.clientWidth;if(sp.scrollWidth>aw){sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*aw/sp.scrollWidth*0.98)+'px'}requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('cur')))}
+function setCur(i){if(i===cur)return;cur=i;cards.forEach((c,j)=>{c.classList.toggle('on',j===i);const v=c.querySelector('video');if(!v||!window.__wn)return;if(live(c,j)){v.preload='auto';ply(v)}else v.pause()});wCount.textContent=String(i+1).padStart(2,'0');const wn=$('#wName');wn.querySelectorAll('.nm:not(.gone)').forEach(o=>{o.classList.remove('cur');o.classList.add('gone');setTimeout(()=>o.remove(),1000)});const sp=document.createElement('span');sp.className='nm';sp.innerHTML=W[i][1].replace(/(\S+)$/,'<em class="gs">$1</em>');wn.append(sp);sp.style.fontSize='';const aw=wn.clientWidth;if(sp.scrollWidth>aw){sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*aw/sp.scrollWidth*0.98)+'px'}requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('cur')))}
 {const cio=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;c.__vis=e.isIntersecting;const v=c.querySelector('video');if(v&&c.__vis&&window.__wn&&!paused){v.preload='auto';ply(v)}}));cards.forEach(c=>cio.observe(c))}
 // reveals
 const obs=$$('.fade,.mask,.me-p');
@@ -84,22 +84,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)p
 // counter: Dylan's real figure (within 30 days)
 const num=$('#dpNum');let counted=false;
 function count(){if(counted||!num)return;counted=true;const to=30,s=performance.now(),D=1600;(function f(t){const p=Math.min(1,(t-s)/D),e=1-Math.pow(1-p,4);num.textContent=Math.round(to*e);if(p<1&&!paused)requestAnimationFrame(f);else num.textContent='30'})(s)}
-if(num&&!matchMedia('(prefers-reduced-motion: reduce)').matches){/* Dec 15: reduced motion keeps the static 30; static HTML and the pre-scroll DOM both read 30 (Dec 13, 2026); the count starts from 0 only when it plays */new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();count()}},{rootMargin:'0px 0px -15% 0px'}).observe(num);setTimeout(()=>{if(!counted&&num.getBoundingClientRect().top<innerHeight)count()},4000)}
+if(num){num.textContent='0';new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();count()}},{rootMargin:'0px 0px -15% 0px'}).observe(num);setTimeout(()=>{if(!counted&&num.getBoundingClientRect().top<innerHeight)count()},4000)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pp')&&paused&&num){counted=true;num.textContent='30'}});
 
 // stacked cards + end film + header
 const stackCards=$$('.card'),endW=$('.end-v-w'),bar=$('#bar');let last=0;
 function onScroll(){const vh=innerHeight,y=scrollY;
  const b=big.getBoundingClientRect();/* lights word by word from entering (top at 90% of the screen) to fully lit once its last line is above 70% (and its top above 45%), so the gold payoff is always fully lit at any resting position where the demo cards show below it */const lz0=vh*.9,lz1=Math.min(vh*.45,vh*.7-b.height);const p=Math.min(1,Math.max(0,(lz0-b.top)/Math.max(1,lz0-lz1)));const n=Math.round(p*wds.length);wds.forEach((w,i)=>w.classList.toggle('lit',i<n||paused));
- if(work&&track){const r=work.getBoundingClientRect(),span=r.height-vh;/* r34: start the slide only once the pin locks (it sticks at minus the heading height, --wtH) */const o=Math.min(span-1,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wtH'))||0);const q=Math.min(1,Math.max(0,(-r.top-o)/(span-o)));
+ const r=work.getBoundingClientRect(),span=r.height-vh;/* r34: start the slide only once the pin locks (it sticks at minus the heading height, --wtH) */const o=Math.min(span-1,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wtH'))||0);const q=Math.min(1,Math.max(0,(-r.top-o)/(span-o)));
  const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-q*max}px,0,0)`;wProg.style.width=(q*100)+'%';
- const center=innerWidth/2;let best=0,bd=1e9;cards.forEach((c,j)=>{const cr=c.getBoundingClientRect();const d=Math.abs(cr.left+cr.width/2-center);if(d<bd){bd=d;best=j}});if(matchMedia('(max-width:700px)').matches);else if(q>=.985)best=cards.length-1;else if(q<=.015)best=0;if(r.top<vh&&r.bottom>0)setCur(best);}
+ const center=innerWidth/2;let best=0,bd=1e9;cards.forEach((c,j)=>{const cr=c.getBoundingClientRect();const d=Math.abs(cr.left+cr.width/2-center);if(d<bd){bd=d;best=j}});if(matchMedia('(max-width:700px)').matches);else if(q>=.985)best=cards.length-1;else if(q<=.015)best=0;if(r.top<vh&&r.bottom>0)setCur(best);
  if(innerWidth>860)stackCards.forEach((c,i)=>{const nx=stackCards[i+1];if(!nx){c.style.transform='';return}const nr=nx.getBoundingClientRect(),cr=c.getBoundingClientRect();const k=Math.min(1,Math.max(0,(cr.bottom-nr.top)/cr.height));c.style.transform=`scale(${1-k*.06})`;c.style.filter=`brightness(${1-k*.35})`});
  const er=endW.getBoundingClientRect();const ep=Math.min(1,Math.max(0,(vh-er.top)/(vh*.9)));const ins=18*(1-ep);endW.style.clipPath=`inset(0 ${ins}% 0 ${ins}% round 8px)`;
- /* Dec 15: solid at 80px like the inner pages, so the hero headline never scrolls under a see-through bar on phones */bar.classList.toggle('solid',y>80);last=y;
+ bar.classList.toggle('solid',y>vh*.85);last=y;
  if(y+vh>=document.documentElement.scrollHeight-40){root.classList.add('done');obs.forEach(o=>o.classList.add('in'))}}
 lenis.on('scroll',onScroll);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();setCur(0);
-{const wk=document.querySelector('.work');if(wk)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){window.__wn=1;o.disconnect();const k=cur;cur=-1;setCur(k)}},{rootMargin:'100% 0px'}).observe(wk)}
+{const wk=document.querySelector('.work');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){window.__wn=1;o.disconnect();const k=cur;cur=-1;setCur(k)}},{rootMargin:'100% 0px'}).observe(wk)}
 setInterval(()=>obs.forEach(o=>{if(o.getBoundingClientRect().top<innerHeight)o.classList.add('in')}),900);
 // pause
 const pp=$('#pp');pp.onclick=()=>{paused=!paused;pp.setAttribute('aria-pressed',paused);pp.setAttribute('aria-label',paused?'Play motion':'Pause motion');pp.querySelector('.pp-t').textContent=paused?'Play':'Pause';root.classList.toggle('paused',paused);
@@ -118,34 +118,24 @@ function loop(){const vh=innerHeight;
 loop();
 // snap the strip to the nearest card when scrolling settles inside it (inertia from Lenis, then snap)
 const L=window.__lenis;
-addEventListener('scroll',()=>{clearTimeout(snapT);if(snapping)return;snapT=setTimeout(()=>{if(work&&tr){const r=work.getBoundingClientRect(),vh=innerHeight,span=r.height-vh;if(r.top>0||r.bottom<vh)return;const q=-r.top/span,max=tr.scrollWidth-innerWidth;
+addEventListener('scroll',()=>{clearTimeout(snapT);if(snapping)return;snapT=setTimeout(()=>{const r=work.getBoundingClientRect(),vh=innerHeight,span=r.height-vh;if(r.top>0||r.bottom<vh)return;const q=-r.top/span,max=tr.scrollWidth-innerWidth;
  const offs=cards.map(c=>Math.min(1,Math.max(0,(c.offsetLeft+c.offsetWidth/2-innerWidth/2)/max)));let best=offs[0];offs.forEach(o=>{if(Math.abs(o-q)<Math.abs(best-q))best=o});
- const target=scrollY+(best-q)*span;if(Math.abs(target-scrollY)<4)return;snapping=true;(L?L.scrollTo(target,{duration:.9,easing:t=>1-Math.pow(1-t,4),onComplete:()=>snapping=false}):(scrollTo({top:target,behavior:'smooth'}),setTimeout(()=>snapping=false,900)));setTimeout(()=>snapping=false,1100)}},160)},{passive:true});
+ const target=scrollY+(best-q)*span;if(Math.abs(target-scrollY)<4)return;snapping=true;(L?L.scrollTo(target,{duration:.9,easing:t=>1-Math.pow(1-t,4),onComplete:()=>snapping=false}):(scrollTo({top:target,behavior:'smooth'}),setTimeout(()=>snapping=false,900)));setTimeout(()=>snapping=false,1100)},160)},{passive:true});
 // cursor
 const cur=$('#cur');let mx=-100,my=-100,x=-100,y=-100;
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('.pc'));cur.classList.toggle('hide',!e.target.closest('.pc')&&!!e.target.closest('a,button'))});
-{const tk=document.getElementById('track');if(tk){const off=()=>cur.classList.remove('big');tk.addEventListener('pointerleave',off);document.documentElement.addEventListener('pointerleave',()=>cur.classList.remove('on','big'));addEventListener('scroll',()=>{const r=tk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!(document.elementFromPoint(mx,my)||document.body).closest('.pc'))cur.classList.remove('big')},{passive:true})}}
+{const tk=document.getElementById('track');const off=()=>cur.classList.remove('big');tk.addEventListener('pointerleave',off);document.documentElement.addEventListener('pointerleave',()=>cur.classList.remove('on','big'));addEventListener('scroll',()=>{const r=tk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!(document.elementFromPoint(mx,my)||document.body).closest('.pc'))cur.classList.remove('big')},{passive:true})}
 (function c(){x+=(mx-x)*.18;y+=(my-y)*.18;cur.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(c)})();
 // drag strip
-if(tr){let dn=false,sx=0,sy=0,moved=0,lx=0;
-tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;lx=e.clientX;sy=scrollY;moved=0;tr.classList.add('drag');e.preventDefault()});
-addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;lx=e.clientX;moved=Math.max(moved,Math.abs(dx));const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;scrollTo(0,sy-dx*span/max)});
-addEventListener('pointerup',()=>{if(!dn)return;dn=false;tr.classList.remove('drag');
-  /* r4 (Dec 12, 2026): a drag past 40px settles on the next card in the drag direction; the nearest-card snap used to pull a short drag back to the card it started on */
-  const dx=lx-sx;if(Math.abs(dx)<40)return;const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;if(span<=0||max<=0)return;
-  const r=work.getBoundingClientRect();if(r.top>0||r.bottom<innerHeight)return;
-  const offs=cards.map(c=>Math.min(1,Math.max(0,(c.offsetLeft+c.offsetWidth/2-innerWidth/2)/max)));
-  const q0=Math.min(1,Math.max(0,(sy-(scrollY+r.top))/span));
-  let i0=0;offs.forEach((o,i)=>{if(Math.abs(o-q0)<Math.abs(offs[i0]-q0))i0=i});
-  const q=-r.top/span;let near=0;offs.forEach((o,i)=>{if(Math.abs(o-q)<Math.abs(offs[near]-q))near=i});
-  let ti=dx<0?Math.max(near,Math.min(offs.length-1,i0+1)):Math.min(near,Math.max(0,i0-1));
-  const target=scrollY+(offs[ti]-q)*span;clearTimeout(snapT);snapping=true;
-  (L?L.scrollTo(target,{duration:.9,easing:t=>1-Math.pow(1-t,4),onComplete:()=>snapping=false}):(scrollTo({top:target,behavior:'smooth'}),setTimeout(()=>snapping=false,900)));setTimeout(()=>snapping=false,1100)});
-tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);}
+let dn=false,sx=0,sy=0,moved=0;
+tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sy=scrollY;moved=0;tr.classList.add('drag');e.preventDefault()});
+addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));const span=work.offsetHeight-innerHeight,max=tr.scrollWidth-innerWidth;scrollTo(0,sy-dx*span/max)});
+addEventListener('pointerup',()=>{dn=false;tr.classList.remove('drag')});
+tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
 })();
 (()=>{const $=s=>document.querySelector(s);
 const W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
-const ml=$('#menuL');W.forEach((w,i)=>{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';li.innerHTML=`<a href="${w[0]==='prorok'?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`}" target="_blank" rel="noopener">${w[1]}<span>${w[2]}</span></a>`;ml.append(li)});{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+W.length*0.03)+'s';li.innerHTML='<a href="/portfolio/">Portfolio<span>All Sites</span></a>';ml.append(li)}
+const ml=$('#menuL');W.forEach((w,i)=>{const li=document.createElement('li');li.className='m-in';li.style.transitionDelay=(0.12+i*0.03)+'s';li.innerHTML=`<a href="${w[0]==='prorok'?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`}" target="_blank" rel="noopener">${w[1]}<span>${w[2]}</span></a>`;ml.append(li)});
 const menu=$('#menu'),mb=$('#mbtn'),mc=$('#mclose');let last=null;
 function open(){last=document.activeElement;menu.hidden=false;requestAnimationFrame(()=>menu.classList.add('open'));mb.setAttribute('aria-expanded','true');window.__lenis&&window.__lenis.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>mc.focus(),50)}
 function close(){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');window.__lenis&&window.__lenis.start();document.documentElement.style.overflow='';setTimeout(()=>{menu.hidden=true},800);(last||mb).focus()}
@@ -181,7 +171,7 @@ sc.addEventListener('change',()=>{if(v.currentTime<v.duration-0.05){const p=v.pl
 t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;dispatchEvent(new Event('scroll'));if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%'},{passive:true})})();
 
 /* AI Search Visibility demo: a search and an AI question, then the business lands first.
-   No rankings, ratings or numbers. Final state is the default markup, so it
+   Sample only (no rankings, ratings or numbers). Final state is the default markup, so it
    reads complete with JS off or motion paused. */
 (function(){const d=document.getElementById('svDemo');if(!d)return;const root=document.documentElement;
 const T=[
@@ -202,7 +192,7 @@ function run(){if(P()){final();running=false;return}running=true;clear();const c
  at(g1+150,()=>d.classList.add('s-g'));          // results area appears
  at(g1+500,()=>d.classList.add('s-r'));          // other results load
  at(g1+1100,()=>d.classList.add('s-y'));         // your business lands first
- const a0=300;type(A,c.a,a0,pa); /* r5: the ChatGPT question types alongside the Google query so neither pane sits empty */const a1=a0+c.a.length*pa;
+ const a0=g1+700;type(A,c.a,a0,pa);const a1=a0+c.a.length*pa;
  at(a1+200,()=>d.classList.add('s-a'));
  at(a1+700,()=>d.classList.add('s-ans'));
  at(Math.max(g1+1100,a1+700)+3600,()=>{i=(i+1)%T.length;d.classList.add('s-out');at(600,run)})}
@@ -218,7 +208,7 @@ if(!btn||!slot||!hero)return;
 const mqS=matchMedia('(max-width:860px)');
 const probe=document.createElement('div');probe.setAttribute('aria-hidden','true');
 probe.style.cssText='position:fixed;left:0;width:0;height:0;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
-let BIG=null,BIGt=0,hdT=0;let ax=0,ay=0,hw=0,dw=0,dh=0,dx=0,dy=0,sc=1,P=300,pd=0,tp=0,raf=0,last=0,ready=false,off=false,lf=0,fb=0;
+let ax=0,ay=0,hw=0,dw=0,dh=0,dx=0,dy=0,sc=1,P=300,pd=0,tp=0,raf=0,last=0,ready=false,off=false,lf=0,fb=0;
 btn.classList.add('dock-btn');
 function ty(){if(!hc)return 0;const t=getComputedStyle(hc).transform;if(!t||t==='none')return 0;const m=t.match(/matrix(3d)?\(([^)]+)\)/);if(!m)return 0;const v=m[2].split(',').map(parseFloat);return m[1]?v[13]:v[5]}
 function measure(){
@@ -231,7 +221,7 @@ function measure(){
  slot.style.minHeight=r.height+'px';
  btn.classList.add('glide');document.body.appendChild(btn);btn.style.transform='translate(0,0)';
  dw=btn.offsetWidth;dh=btn.offsetHeight;
- probe.style.bottom=mqS.matches?'calc(16px + env(safe-area-inset-bottom,0px))':'calc(22px + env(safe-area-inset-bottom,0px))';
+ probe.style.bottom=mqS.matches?'calc(46px + env(safe-area-inset-bottom,0px))':'calc(22px + env(safe-area-inset-bottom,0px))';
  const pb=probe.getBoundingClientRect().top;
  dx=Math.round((innerWidth-dw)/2);dy=pb-dh;
  sc=dw?hw/dw:1;
@@ -246,30 +236,9 @@ function docked(){if(!ready||!dw)return false;const r=btn.getBoundingClientRect(
 function endCheck(){
  /* steps aside (fades, untappable) wherever it would sit on the search section's headline, demo cards or copy, so it never covers text or the demo's Call/Website buttons */
  let sv=false;if(svA&&svZ){const b=btn.getBoundingClientRect(),M=56,t=svA.getBoundingClientRect().top,z=svZ.getBoundingClientRect().bottom;sv=b.bottom+M>t&&b.top-M<z}
- /* r5 (Dec 12, 2026): it also steps aside while a display heading passes through its band, so the band never clips a headline (fresh juror: 'Get Booked' cut off) */
- let hd=false;if(pd>.5){if(!BIG||BIGt<Date.now()-4000){BIG=[...document.querySelectorAll('h1,h2,h3,.big,[class*="chap"],[class*="ttl"]')].filter(e=>parseFloat(getComputedStyle(e).fontSize)>=44);BIGt=Date.now()}const bz=innerHeight-(dh+64);hd=BIG.some(e=>{const r=e.getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>bz})}
- if(hd){hdT=Date.now();clearTimeout(window.__hdto);window.__hdto=setTimeout(endCheck,420)}const hold=Date.now()-hdT<350;
- const o=sv||hd||hold||(pd>.98&&!!end&&end.getBoundingClientRect().top<innerHeight*.75);
+ const o=sv||(pd>.98&&!!end&&end.getBoundingClientRect().top<innerHeight*.75);
  btn.classList.toggle('dock-sv',sv);btn.classList.toggle('dock-in',docked());if(o!==off){off=o;btn.classList.toggle('dock-off',o);btn.tabIndex=o?-1:0;btn.setAttribute('aria-hidden',o?'true':'false')}
- bandUpdate();
 }
-/* r3 (Dec 12, 2026): reserved band. While the docked CTA is on screen, page content is clipped above a band that holds only the CTA, so the CTA never sits on copy. */
-const BANDCSS='.dock-band{position:fixed;left:0;right:0;bottom:0;z-index:69;pointer-events:none;background:var(--bg,#0b0b0a);transition:background-color 1.1s cubic-bezier(.65,0,.35,1)}'+
- '.dock-band::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(226,191,114,.38) 22%,rgba(226,191,114,.38) 78%,transparent)}'+ /* r6: a hard framed edge, no fade over copy (juror6: the bar covered card text) */
- 'html.dock-banded{clip-path:inset(0 0 var(--dockband,0px) 0)}'; /* r4 (Dec 12, 2026): clip the viewport bottom, so the band never sits over copy; the old rule clipped the bottom of the tall main box */
-let band=null,bandOn=false,bandH=0;
-function bandInit(){if(band)return;const s=document.createElement('style');s.id='dock-band-css';s.textContent=BANDCSS;document.head.appendChild(s);band=document.createElement('div');band.className='dock-band';band.setAttribute('aria-hidden','true');document.body.appendChild(band);}
-function bandUpdate(){
- bandInit();
- const r=btn.getBoundingClientRect(),cs=getComputedStyle(btn);
- const shown=ready&&!off&&cs.visibility!=='hidden'&&parseFloat(cs.opacity)>.05&&scrollY>2;
- const h=shown?Math.max(0,Math.round(innerHeight-r.top+12)):0;
- if(h!==bandH){bandH=h;band.style.height=h+'px';document.documentElement.style.setProperty('--dockband',h+'px');}
- if((h>0)!==bandOn){bandOn=h>0;document.documentElement.classList.toggle('dock-banded',bandOn);}
-}
-/* r4 (Dec 12, 2026): the CTA fades back in over .3s after it steps aside; when that fade ends no frame runs, so recheck the band when the fade finishes */
-btn.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'||e.propertyName==='visibility')bandUpdate()});
-btn.addEventListener('transitioncancel',()=>bandUpdate());
 function frame(t){
  raf=0;lf=performance.now();const dt=Math.min(64,t-(last||t));last=t;
  tp=Math.min(1,Math.max(0,scrollY/P));
@@ -319,7 +288,7 @@ function at(g,s){
  if(s<S)return[ins+r+S-s,ins+2*r,Math.PI];s-=S;
  const a=Math.PI/2+s/r;return[ins+r+Math.cos(a)*r,ins+r+Math.sin(a)*r,a+Math.PI/2]}
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-const C0=[236,224,255],C1=[167,123,255],C2=[124,74,230];/* Dec 15, 2026: purple comet restored from dcb993a (Jarrett, 12:06 AM PT: fix only how the buttons look) */
+const C0=[236,224,255],C1=[167,123,255],C2=[124,74,230];
 function col(u){return u<.18?mix(C0,C1,u/.18):mix(C1,C2,Math.min(1,(u-.18)/.82))}
 function draw(it,now){
  const g=it.geo||geo(it),c=it.ctx,d=it.dpr;if(!it.w)return;

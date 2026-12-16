@@ -222,7 +222,6 @@ T().from('.bk2 .h2',{y:40,opacity:0,duration:.12},0).from('.bk2 .sub',{y:24,opac
 var spf=stepper('.bsf');
 T().from('.bsf .h2',{y:40,opacity:0,duration:.06},0).from('.bsf .sub',{y:20,opacity:0,duration:.06},.03)
    .from('.bsf .sp-l',{opacity:0,duration:.05},.06).from('.bsf .sp-i',{x:-24,duration:.05,stagger:.02},.06)
-   .from('.bsf .sp-v',{y:40,opacity:0,duration:.07},.06)
    .fromTo(spf.o,{v:0},{v:3.999,duration:.74,ease:'none',onUpdate:spf.upd},.16)
    .from('.bsf .pcs-r',{y:16,opacity:0,duration:.06},.84).to({},{duration:.06});
 /* tease: the three offers, in order */
@@ -234,7 +233,7 @@ T().from('.bt .h2',{y:40,opacity:0,duration:.12},0)
 var rect=$('.cta-r'),svg=$('.cta-svg'),btn=$('#cta'),rlen=1;
 function sizeCta(){var w=btn.offsetWidth+14,h=btn.offsetHeight+14;svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
  rect.setAttribute('x',.8);rect.setAttribute('y',.8);rect.setAttribute('width',w-1.6);rect.setAttribute('height',h-1.6);var rr=Math.min((h-1.6)/2,40);rect.setAttribute('rx',rr);rect.setAttribute('ry',rr);
- rlen=rect.getTotalLength?rect.getTotalLength():2*(w+h);rect.style.strokeDasharray=rlen;}
+ rlen=2*(w+h);try{if(rect.getTotalLength){var L=rect.getTotalLength();if(L>0)rlen=L;}}catch(e){}rect.style.strokeDasharray=rlen;}
 sizeCta();
 T().from('.b7 .h2 .ln',{y:50,opacity:0,duration:.16,stagger:.06},0)
    .from('.b7 .sub',{opacity:0,y:20,duration:.12},.2)

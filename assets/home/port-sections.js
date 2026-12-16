@@ -46,13 +46,13 @@ if(pp)pp.addEventListener('click',()=>setTimeout(()=>{if(P()){final();running=fa
 })();
 
 (function(){
-const W=[["prorok","Dylan Prorok","Tattoo Artist"],["wrapstar","Wrapstar","Wraps And Coating"],["starbase","Starbase Wraps","Tesla Wraps"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Event Venue"],["generations","Generations Kitchen","Restaurant"],["paina","P\u0101\u2018ina Caf\u00e9","Caf\u00e9"],["rana","Rana Levy","Fine Jewelry"],["truheart","Tru Heart Consulting","Sales Team"]];
+const W=[["prorok","Dylan Prorok","Japanese Tattoo Artist"],["wrapstar","Wrapstar","Wraps, Ceramic Coating And Tint"],["rainbow","Rainbow Gardens","Wedding Venue"],["stirling","Stirling Club","Wedding And Event Venue"],["generations","Generations Kitchen","Hawaiian Restaurant"],["paina","Pāʻina Café","Hawaiian Café"],["rana","Rana Levy","Fine Jewelry And Lapidary"],["truheart","Tru Heart Consulting","Sales Team Consulting"]];
 const track=document.getElementById('track'),work=document.querySelector('section.work'),wCount=document.getElementById('wCount'),wProg=document.getElementById('wProg');
 if(!track||!work)return;
 const cards=[];
 W.forEach((w,i)=>{const a=document.createElement('a');a.className='pc';const live_=w[0]==='prorok';a.href=live_?'https://www.dylanprorok.com/':`https://${w[0]}.jarrettwroten.com/`;a.target='_blank';a.rel='noopener';
  const ver=w[0]==='truheart'?'p33':'p26';
- a.innerHTML=`<div class="pc-f"><video class="pc-full" muted loop playsinline preload="none" data-poster="/assets/home/film/w-${w[0]}-full.webp?v=${ver}"><source src="/assets/home/film/w-${w[0]}-full.webm?v=${ver}" type="video/webm; codecs=vp9"><source src="/assets/home/film/w-${w[0]}-full.mp4?v=${ver}" type="video/mp4"></video></div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Live Demo, built from their real footage.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open Live Demo'}</span></div>`;
+ a.innerHTML=`<div class="pc-f"><video class="pc-full" muted loop playsinline preload="none" data-poster="/assets/home/film/w-${w[0]}-full.webp?v=${ver}"><source src="/assets/home/film/w-${w[0]}-full.webm?v=${ver}" type="video/webm; codecs=vp9"><source src="/assets/home/film/w-${w[0]}-full.mp4?v=${ver}" type="video/mp4"></video></div><div class="pc-i"><span class="pc-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="pc-h">${w[1]}<span class="pc-c">${w[2]}</span><span class="pc-l">${live_?'Client Site, Live':'Concept, built on spec.'}</span></span><span class="pc-o">${live_?'Open The Live Site':'Open The Concept'}</span></div>`;
  track.append(a);cards.push(a)});
 let cur=-1;
 const live=(c,j)=>Math.abs(j-cur)<=1||!!c.__vis;
@@ -77,7 +77,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 window.__wn=1;
 {const cio=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;c.__vis=e.isIntersecting;const v=c.querySelector('video');if(v&&c.__vis&&!P()){v.preload='auto';ply(v)}}));cards.forEach(c=>cio.observe(c))}
 (function(){const t=track,pg=wProg;const mq=matchMedia('(max-width:700px)');
- let tk=false;t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%';/* Round 11c (Dec 14, 2026): on phones the counter follows the swiped card, the one whose center is closest to the track center */if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;if(!mq.matches)return;const tr=t.getBoundingClientRect(),cx=tr.left+tr.width/2;let best=0,bd=1e9;[...t.children].forEach((c,j)=>{const cr=c.getBoundingClientRect();const d=Math.abs(cr.left+cr.width/2-cx);if(d<bd){bd=d;best=j}});setCur(best)})},{passive:true})})();
+ t.addEventListener('scroll',()=>{if(!mq.matches)return;const m=t.scrollWidth-t.clientWidth;if(pg&&m>0)pg.style.width=(t.scrollLeft/m*100)+'%'},{passive:true})})();
 const f=()=>{root.style.setProperty('--trackH',track.clientHeight+'px')};f();addEventListener('resize',f,{passive:true});
 const pp=document.getElementById('pp');
 if(pp)pp.addEventListener('click',()=>setTimeout(()=>{if(P()){cards.forEach(c=>{const v=c.querySelector('video');if(v)v.pause()})}else{cards.forEach((c,j)=>{const v=c.querySelector('video');if(v&&live(c,j))ply(v)})}},0));
