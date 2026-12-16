@@ -303,7 +303,7 @@ html.paused .sd-call.au-on .sd-wave i{animation-play-state:paused}
 <style id="fe1122">.end-li{display:flex;justify-content:center;margin:6px 0 0}.dq{display:none!important}@media (max-width:480px){.stack .card:first-child .card-t h3{font-size:clamp(22px,6.4vw,28px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}}.pc-h .pc-l{display:block;margin-top:8px;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--gold,#d4ae5a)}.btn .cta-s{display:none}@media (max-width:760px){.btn.dock-btn .cta-l{transition:opacity .32s ease}.btn.dock-btn .cta-s{display:flex;position:absolute;top:0;right:0;bottom:0;left:0;inset:0;align-items:center;justify-content:center;padding:0 18px;text-align:center;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .32s ease}.btn.dock-btn.dock-in .cta-l{opacity:0}.btn.dock-btn.dock-in .cta-s{opacity:1}html.paused .btn.dock-btn .cta-l,html.paused .btn.dock-btn .cta-s{transition:none}}</style>
 <style id="work-spec">.work-spec{grid-column:1/-1;margin:14px 0 0;max-width:40em;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--mid,rgba(238,232,221,.72))}.work-spec a{color:var(--bone,#f4f1ea);text-underline-offset:.2em}</style>
 <style id="convfix-1215">
-#wName.work-name{display:none!important}/* Dec 15, 2026 (Jarrett 2:18 AM PT brief): voice player and Test It Live in Get Booked, tight Fixes card, hero call link, Med Spas pill. Margins instead of flex gap for Chrome 83. */
+/* Dec 15, 2026 (Jarrett 2:18 AM PT brief): voice player and Test It Live in Get Booked, tight Fixes card, hero call link, Med Spas pill. Margins instead of flex gap for Chrome 83. */
 .gb-more{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:14px;column-gap:14px;margin:14px var(--pad) 0}
 .gb-more>*{grid-column:auto!important;grid-row:auto!important;margin:0!important}
 .gb-vc{position:relative;height:clamp(360px,30vw,420px)!important;aspect-ratio:auto!important;min-height:0!important;flex:none!important;width:auto!important;justify-self:stretch!important;align-self:stretch!important;background:transparent!important;overflow:visible!important}
@@ -515,8 +515,8 @@ requestAnimationFrame(f);setTimeout(function(){if(!r.classList.contains("rv-sdon
     <div class="work-top grid">
       <h3 class="fcb-h mask"><span class="ml"><span>Get Picked</span></span></h3>
       <h2 class="h2 mask"><span class="ml"><span>More Of The People Already Looking</span></span><span class="ml"><span><em class="gs">Pick You.</em></span></span></h2>
-      <p class="work-spec">The live site of Dylan Prorok, a tattoo artist and client, plus live demo sites built for real shops from their own footage. <a href="/portfolio/">See them all in the portfolio</a>.</p>
-      <p class="work-meta"><span class="w-swipe" aria-hidden="true"><span>Swipe Left</span><span>To See More</span></span><span id="wCount">01</span> <em class="gs">of</em> <span id="wTotal">9</span></p>
+      <p class="work-spec">The live site of Dylan Prorok, a tattoo artist and client, plus concept sites built on spec for real shops from their own footage. <a href="/portfolio/">See them all in the portfolio</a>.</p>
+      <p class="work-meta"><span class="w-swipe" aria-hidden="true"><span>Swipe Left</span><span>To See More</span></span><span id="wCount">01</span> <em class="gs">of</em> <span id="wTotal">8</span></p>
     </div>
     <div class="track" id="track"></div>
     <div class="work-name" id="wName" aria-hidden="true"></div>
@@ -673,7 +673,7 @@ requestAnimationFrame(f);setTimeout(function(){if(!r.classList.contains("rv-sdon
 <script>(function(){function p(){document.querySelectorAll("video[data-poster]").forEach(function(v){v.poster=v.getAttribute("data-poster");v.removeAttribute("data-poster")})}if(document.readyState==="complete")p();else addEventListener("load",p,{once:true});setTimeout(p,2500)})();</script>
 <script src="/assets/vendor/lenis-1.1.13.min.js"></script>
 
-<script src="assets/home/site.js?v=cf1215b"></script><style id="carousel-frame-fix">/* r23 (Nov 13 2026): on desktop the carousel films were sized from what was left of the window height under the heading, so short windows squashed them to strips or nothing. The heading now scrolls away first (the pinned frame is window height plus heading height, stuck at minus the heading height, with the bar clearance moved above the track), and every film keeps a real 16:9 frame sized from the track that is left, capped at 58vw. Phones (<=860px) are unchanged. */
+<script src="assets/home/site.js?v=car1215"></script><style id="carousel-frame-fix">/* r23 (Nov 13 2026): on desktop the carousel films were sized from what was left of the window height under the heading, so short windows squashed them to strips or nothing. The heading now scrolls away first (the pinned frame is window height plus heading height, stuck at minus the heading height, with the bar clearance moved above the track), and every film keeps a real 16:9 frame sized from the track that is left, capped at 58vw. Phones (<=860px) are unchanged. */
 @media (min-width:861px){
   .work-pin{height:calc(100svh + var(--wtH,0px))!important;top:calc(-1 * var(--wtH,0px))!important}
   .track{align-items:center;margin-top:var(--wtP,0px)}
